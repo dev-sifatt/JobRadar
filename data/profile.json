@@ -1,0 +1,74 @@
+{
+  "id": "user-default",
+  "name": "Alex Morgan",
+  "title": "Full Stack Software Engineer",
+  "email": "alex@example.com",
+  "bio": "Passionate engineer building fast, modern web and mobile apps with React, Next.js, and Node.",
+  "yearsOfExperience": 1,
+  "seniorityLevel": "junior",
+  "currentLocation": "Worldwide",
+  "preferredCountries": [],
+  "remotePreference": "remote",
+  "expectedSalaryMin": 85000,
+  "expectedSalaryMax": 140000,
+  "salaryCurrency": "USD",
+  "employmentTypes": [
+    "full-time",
+    "contract"
+  ],
+  "preferredTitles": [
+    "Frontend Developer",
+    "Full Stack Engineer",
+    "React Engineer",
+    "Next.js Developer",
+    "Software Engineer"
+  ],
+  "preferredIndustries": [
+    "SaaS",
+    "AI / ML",
+    "Fintech",
+    "Developer Tools"
+  ],
+  "languages": [
+    "English"
+  ],
+  "noticePeriod": "2 weeks",
+  "skills": [
+    {
+      "id": "sk-669yn",
+      "name": "devops",
+      "confidence": 8,
+      "category": "Frontend",
+      "sortOrder": 1
+    },
+    {
+      "id": "sk-bi635",
+      "name": "nodejs",
+      "confidence": 8,
+      "category": "Frontend",
+      "sortOrder": 2
+    },
+    {
+      "id": "sk-xfv2k",
+      "name": "python",
+      "confidence": 8,
+      "category": "Frontend",
+      "sortOrder": 3
+    },
+    {
+      "id": "sk-u5uta",
+      "name": "next.js",
+      "confidence": 8,
+      "category": "Frontend",
+      "sortOrder": 4
+    },
+    {
+      "id": "sk-wwkur",
+      "name": "mongodb",
+      "confidence": 8,
+      "category": "Frontend",
+      "sortOrder": 5
+    }
+  ],
+  "updatedAt": "2026-09-02T17:10:44.795Z"
+}
