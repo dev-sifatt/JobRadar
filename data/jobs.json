@@ -1,6 +1,314 @@
 [
   {
-    "id": "job-w2utsrb1ueo",
+    "id": "job-4m2vcqtb5us",
+    "title": "Senior Microsoft Dynamics 365 Business Central Specialist (gn)",
+    "company": "Workidentity",
+    "companyLogo": null,
+    "location": "Hamburg",
+    "country": "Germany",
+    "remoteType": "hybrid",
+    "employmentType": "full-time",
+    "seniorityLevel": "senior",
+    "salaryMin": 80000,
+    "salaryMax": 130000,
+    "salaryCurrency": "EUR",
+    "salaryPeriod": "yearly",
+    "description": "Einleitung Gestalte die digitale Zukunft eines international erfolgreichen Familienunternehmens Du möchtest Verantwortung übernehmen, Prozesse aktiv verbessern und die Weiterentwicklung einer modernen ERP-Landschaft vorantreiben? Dann könnte diese Position genau das Richtige für dich sein. Unser Auftraggeber ist eine international tätige Unternehmensgruppe mit einer langen Erfolgsgeschichte, hoher wirtschaftlicher Stabilität und einem starken Wachstumskurs. Durch die Vielfalt seiner Geschäftsbereiche verbindet das Unternehmen Tradition und Innovation auf einzigartige Weise. Dich erwartet ein Umfeld mit kurzen Entscheidungswegen, großem Gestaltungsspielraum und spannenden internationalen Projekten. Deine Aufgaben Du bist die zentrale Schnittstelle zwischen Fachbereichen und IT mit Fokus auf Microsoft Dynamics 365 Business Central Du analysierst Anforderungen aus dem Business und übersetzt diese in praktikable ERP-Lösungen Du übernimmst die fachliche Verantwortung für die Weiterentwicklung von Business Central und priorisierst Anforderungen sowie Optimierungen Du steuerst Anpassungen, internationale Rollouts und Implementierungsprojekte Du identifizierst Potenziale zur Digitalisierung und Optimierung von Geschäftsprozessen Du arbeitest eng mit Key Usern, Fachabteilungen und weiteren Stakeholdern zusammen Du entwickelst Automatisierungslösungen mit Power Automate und Power Apps weiter Du treibst die kontinuierliche Verbesserung der ERP-Systemlandschaft aktiv voran Dein Profil Ei",
+    "requiredSkills": [
+      "TypeScript",
+      "React.js",
+      "Node.js"
+    ],
+    "preferredSkills": [],
+    "experienceMin": null,
+    "experienceMax": null,
+    "postedAt": "2026-09-02T17:09:33.000Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
+    "status": "NEW",
+    "sourceName": "Arbeitnow",
+    "sourceUrl": "https://www.arbeitnow.com/jobs/companies/workidentity/senior-microsoft-dynamics-365-business-central-specialist-gn-hamburg-433245",
+    "sourceJobId": "senior-microsoft-dynamics-365-business-central-specialist-gn-hamburg-433245",
+    "allSources": [
+      {
+        "sourceName": "Arbeitnow",
+        "sourceUrl": "https://www.arbeitnow.com/jobs/companies/workidentity/senior-microsoft-dynamics-365-business-central-specialist-gn-hamburg-433245",
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
+      }
+    ],
+    "match": {
+      "overallScore": 71,
+      "skillScore": 60,
+      "experienceScore": 80,
+      "locationScore": 75,
+      "preferenceScore": 85,
+      "seniorityScore": 65,
+      "strongMatches": [
+        "TypeScript",
+        "Node.js"
+      ],
+      "partialMatches": [],
+      "missingSkills": [
+        "React.js"
+      ],
+      "matchReasons": [
+        "Role requests 2+ years vs your 1 years of experience."
+      ],
+      "aiExplanation": "Strong fit for Senior Microsoft Dynamics 365 Business Central Specialist (gn) at Workidentity. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.627Z"
+    }
+  },
+  {
+    "id": "job-3clrkl1b5us",
+    "title": "Senior IT & OT Systems Specialist (gn)",
+    "company": "Workidentity",
+    "companyLogo": null,
+    "location": "Hamburg",
+    "country": "Germany",
+    "remoteType": "hybrid",
+    "employmentType": "full-time",
+    "seniorityLevel": "senior",
+    "salaryMin": 80000,
+    "salaryMax": 130000,
+    "salaryCurrency": "EUR",
+    "salaryPeriod": "yearly",
+    "description": "Einleitung Du möchtest die Verbindung zwischen Produktion und IT aktiv gestalten und dabei moderne Technologien, Automatisierung und Industrie-4.0-Lösungen vorantreiben? Dann könnte diese Position genau dein nächster Karriereschritt sein. Unser Auftraggeber ist eine international erfolgreiche Unternehmensgruppe mit weltweiten Produktions- und Vertriebsstandorten. Innovation, Digitalisierung und kontinuierliche Weiterentwicklung sind fest in der Unternehmenskultur verankert. Dich erwartet ein engagiertes IT-Team, spannende Projekte und die Möglichkeit, nachhaltigen Einfluss auf die digitale Transformation komplexer Produktionsprozesse zu nehmen. Deine Aufgaben Du fungierst als zentrale Schnittstelle zwischen Produktionsbereichen, OT und IT. Du betreust und entwickelst MES-Systeme sowie produktionsnahe Anwendungen und deren Peripherie kontinuierlich weiter. Du analysierst neue Anforderungen aus den Werken und setzt diese gemeinsam mit internen sowie externen Partnern erfolgreich um. Du übernimmst das Customizing und die Optimierung produktionsrelevanter Systeme. Du entwickelst gemeinsam mit dem Security-Team Konzepte für eine sichere und zukunftsfähige OT-Landschaft. Du planst, koordinierst und implementierst neue Systeme sowie technische Änderungen im Produktionsumfeld. Du identifizierst Potenziale für Standardisierung, Digitalisierung und Automatisierung internationaler Produktionsprozesse. Du steuerst externe Dienstleister und sorgst für eine nachhaltige Dokumentation der Sy",
+    "requiredSkills": [
+      "TypeScript",
+      "React.js",
+      "Node.js"
+    ],
+    "preferredSkills": [],
+    "experienceMin": null,
+    "experienceMax": null,
+    "postedAt": "2026-09-02T17:09:33.000Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
+    "status": "NEW",
+    "sourceName": "Arbeitnow",
+    "sourceUrl": "https://www.arbeitnow.com/jobs/companies/workidentity/senior-it-ot-systems-specialist-gn-hamburg-412053",
+    "sourceJobId": "senior-it-ot-systems-specialist-gn-hamburg-412053",
+    "allSources": [
+      {
+        "sourceName": "Arbeitnow",
+        "sourceUrl": "https://www.arbeitnow.com/jobs/companies/workidentity/senior-it-ot-systems-specialist-gn-hamburg-412053",
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
+      }
+    ],
+    "match": {
+      "overallScore": 71,
+      "skillScore": 60,
+      "experienceScore": 80,
+      "locationScore": 75,
+      "preferenceScore": 85,
+      "seniorityScore": 65,
+      "strongMatches": [
+        "TypeScript",
+        "Node.js"
+      ],
+      "partialMatches": [],
+      "missingSkills": [
+        "React.js"
+      ],
+      "matchReasons": [
+        "Role requests 2+ years vs your 1 years of experience."
+      ],
+      "aiExplanation": "Strong fit for Senior IT & OT Systems Specialist (gn) at Workidentity. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.769Z"
+    }
+  },
+  {
+    "id": "job-tl04y2gb5us",
+    "title": "Senior Azure Cloud Engineer (gn)",
+    "company": "Workidentity",
+    "companyLogo": null,
+    "location": "Hamburg",
+    "country": "Germany",
+    "remoteType": "hybrid",
+    "employmentType": "full-time",
+    "seniorityLevel": "senior",
+    "salaryMin": 80000,
+    "salaryMax": 130000,
+    "salaryCurrency": "EUR",
+    "salaryPeriod": "yearly",
+    "description": "Einleitung Du möchtest nicht nur Cloud-Infrastrukturen betreiben, sondern die Azure-Landschaft eines international tätigen Unternehmens aktiv weiterentwickeln? Du schätzt technische Verantwortung, kurze Entscheidungswege und ein Team, das Herausforderungen gemeinsam angeht? Dann könnte diese Position genau zu dir passen. Für ein wirtschaftlich erfolgreiches Unternehmen mit Sitz in Hamburg suche ich einen erfahrenen Azure Cloud Engineer (gn), der Verantwortung für die Weiterentwicklung der Azure-Plattform übernimmt und seine Ideen aktiv einbringen möchte. Dich erwartet ein modernes IT-Umfeld mit einer hohen Investitionsbereitschaft in Cloud-Technologien, viel Gestaltungsspielraum und einer Unternehmenskultur, die von Vertrauen, Wertschätzung und Zusammenarbeit geprägt ist. Deine Aufgaben Du verantwortest den Betrieb und die kontinuierliche Weiterentwicklung der konzernweiten Microsoft-Azure-Umgebung (IaaS, PaaS und SaaS). Du bringst deine Ideen bei der Weiterentwicklung der Cloud-Strategie ein und gestaltest technische Entscheidungen aktiv mit. Du bewertest neue Technologien, Architekturen und Migrationsszenarien und entwickelst zukunftsfähige Betriebskonzepte. Du stellst sicher, dass Security-, Governance- und Compliance-Anforderungen in der Cloud berücksichtigt werden. Du analysierst Performance und Verfügbarkeit der Cloud-Services und optimierst diese kontinuierlich. Du unterstützt deine Kolleginnen und Kollegen bei technischen Fragestellungen und bringst dein Know-how in s",
+    "requiredSkills": [
+      "TypeScript",
+      "React.js",
+      "Node.js"
+    ],
+    "preferredSkills": [],
+    "experienceMin": null,
+    "experienceMax": null,
+    "postedAt": "2026-09-02T17:09:33.000Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
+    "status": "NEW",
+    "sourceName": "Arbeitnow",
+    "sourceUrl": "https://www.arbeitnow.com/jobs/companies/workidentity/senior-azure-cloud-engineer-gn-hamburg-164514",
+    "sourceJobId": "senior-azure-cloud-engineer-gn-hamburg-164514",
+    "allSources": [
+      {
+        "sourceName": "Arbeitnow",
+        "sourceUrl": "https://www.arbeitnow.com/jobs/companies/workidentity/senior-azure-cloud-engineer-gn-hamburg-164514",
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
+      }
+    ],
+    "match": {
+      "overallScore": 71,
+      "skillScore": 60,
+      "experienceScore": 80,
+      "locationScore": 75,
+      "preferenceScore": 85,
+      "seniorityScore": 65,
+      "strongMatches": [
+        "TypeScript",
+        "Node.js"
+      ],
+      "partialMatches": [],
+      "missingSkills": [
+        "React.js"
+      ],
+      "matchReasons": [
+        "Role requests 2+ years vs your 1 years of experience."
+      ],
+      "aiExplanation": "Strong fit for Senior Azure Cloud Engineer (gn) at Workidentity. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.884Z"
+    }
+  },
+  {
+    "id": "job-sp6hvs3b5us",
+    "title": "Senior Finanzbuchhalter (m/w/d)",
+    "company": "Ee Fabrik",
+    "companyLogo": null,
+    "location": "Berlin",
+    "country": "Germany",
+    "remoteType": "hybrid",
+    "employmentType": "full-time",
+    "seniorityLevel": "senior",
+    "salaryMin": 80000,
+    "salaryMax": 130000,
+    "salaryCurrency": "EUR",
+    "salaryPeriod": "yearly",
+    "description": "Deine Mission bei EEF Als Senior Finanzbuchhalter:in sorgst du dafür, dass unsere Geschäftsvorfälle vollständig und korrekt abgebildet und unsere Monats- und Jahresabschlüsse zuverlässig, präzise und fristgerecht erstellt werden. Du übernimmst eigenständig Verantwortung für zentrale Accounting-Prozesse und schaffst damit eine belastbare Grundlage für die finanzielle Steuerung von EEF. Mit deiner langjährigen Erfahrung bringst du Struktur in komplexe Sachverhalte, entwickelst bestehende Abläufe weiter und bist eine verlässliche Ansprechperson für das Finance-Team und angrenzende Fachbereiche. Deine Aufgaben Finanzbuchhaltung verantworten: Du betreust eigenverantwortlich die laufende Finanzbuchhaltung mehrerer Gesellschaften und stellst sicher, dass sämtliche Geschäftsvorfälle vollständig, korrekt und termingerecht erfasst werden. Monats- und Jahresabschlüsse erstellen: Du erstellst Monats- und Jahresabschlüsse nach HGB und sorgst für eine präzise, vollständige und fristgerechte Abschlusserstellung. Kreditoren- und Debitorenbuchhaltung steuern: Du verantwortest die Kreditoren- und Debitorenbuchhaltung, klärst Konten und stellst eine hohe Qualität der laufenden Buchhaltungsprozesse sicher. Zahlungsverkehr durchführen: Du bereitest Zahlläufe vor, prüfst und führst diese durch und koordinierst bei Bedarf die Abstimmung mit Banken und externen Dienstleistern. Reise- und Kreditkartenabrechnungen bearbeiten: Du stellst die ordnungsgemäße Abwicklung von Reisekosten- und Kreditkartenab",
+    "requiredSkills": [
+      "TypeScript",
+      "React.js",
+      "Node.js"
+    ],
+    "preferredSkills": [],
+    "experienceMin": null,
+    "experienceMax": null,
+    "postedAt": "2026-09-02T17:09:28.000Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
+    "status": "NEW",
+    "sourceName": "Arbeitnow",
+    "sourceUrl": "https://www.arbeitnow.com/jobs/companies/ee-fabrik/senior-finanzbuchhalter-berlin-141210",
+    "sourceJobId": "senior-finanzbuchhalter-berlin-141210",
+    "allSources": [
+      {
+        "sourceName": "Arbeitnow",
+        "sourceUrl": "https://www.arbeitnow.com/jobs/companies/ee-fabrik/senior-finanzbuchhalter-berlin-141210",
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
+      }
+    ],
+    "match": {
+      "overallScore": 71,
+      "skillScore": 60,
+      "experienceScore": 80,
+      "locationScore": 75,
+      "preferenceScore": 85,
+      "seniorityScore": 65,
+      "strongMatches": [
+        "TypeScript",
+        "Node.js"
+      ],
+      "partialMatches": [],
+      "missingSkills": [
+        "React.js"
+      ],
+      "matchReasons": [
+        "Role requests 2+ years vs your 1 years of experience."
+      ],
+      "aiExplanation": "Strong fit for Senior Finanzbuchhalter (m/w/d) at Ee Fabrik. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.756Z"
+    }
+  },
+  {
+    "id": "job-9j9lgidb5us",
+    "title": "DevOps Engineer Application Management Services (m/w/d)",
+    "company": "European IT Consultancy EITCO GmbH",
+    "companyLogo": null,
+    "location": "Berlin/Bonn/Essen",
+    "country": "Germany",
+    "remoteType": "hybrid",
+    "employmentType": "full-time",
+    "seniorityLevel": "mid",
+    "salaryMin": 55000,
+    "salaryMax": 85000,
+    "salaryCurrency": "EUR",
+    "salaryPeriod": "yearly",
+    "description": "Wir suchen Du möchtest nicht nur Pipelines betreiben, sondern komplette Betriebs- und Deploymentplattformen gestalten? Du möchtest Verantwortung für produktive Kundenumgebungen übernehmen und moderne DevOps-Praktiken vom Build bis zum Rollout umsetzen? Dann werde Teil unseres Application Management Services Teams. Wir betreiben und entwickeln für unsere eitco Lösungen im Umfeld der gesetzlichen Unfallversicherung moderne DevOps-Plattformen und unterstützen unsere Kunden beim Betrieb, führen Rollouts durch und übernehmen den Third-Level-Support. Dabei setzen wir konsequent auf Automatisierung, Infrastructure as Code und GitOps. Deine Aufgaben Umsetzung und Optimierung automatisierter Build-, Test- und Deployment-Prozesse Entwicklung eigener Puppet-Module und Automatisierungslösungen Durchführung von Rollouts in Kundenumgebungen Unterstützung bei Architektur- und Betriebsfragen unserer Entwicklungsteams Analyse und Behebung komplexer Betriebsstörungen im Third-Level-Support Aufbau und Weiterentwicklung von Monitoring-, Logging- und Observability-Lösungen Mitarbeit bei Betrieb und Weiterentwicklung unserer CI/CD-Plattform Betrieb und Weiterentwicklung von Kubernetes-Plattformen Mitarbeit an modernen GitOps- und Cloud-Native-Konzepten Unsere Technologien CI/CD &amp; Software Delivery Jenkins Bitbucket Maven Gradle npm Sonatype Nexus Configuration Management &amp; Automatisierung Puppet / Bolt r10k Terraform Bash PowerShell Ruby Container &amp; Kubernetes Kubernetes Cluster API Ar",
+    "requiredSkills": [
+      "DevOps",
+      "CI/CD",
+      "Git",
+      "Kubernetes",
+      "Docker"
+    ],
+    "preferredSkills": [
+      "Linux",
+      "Application Management Services (AMS) 12",
+      "Monitoring",
+      "Automation"
+    ],
+    "experienceMin": null,
+    "experienceMax": null,
+    "postedAt": "2026-09-02T17:09:03.000Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
+    "status": "NEW",
+    "sourceName": "Arbeitnow",
+    "sourceUrl": "https://www.arbeitnow.com/jobs/companies/european-it-consultancy-eitco-gmbh/devops-engineer-application-management-services-berlin-bonn-essen-91056",
+    "sourceJobId": "devops-engineer-application-management-services-berlin-bonn-essen-91056",
+    "allSources": [
+      {
+        "sourceName": "Arbeitnow",
+        "sourceUrl": "https://www.arbeitnow.com/jobs/companies/european-it-consultancy-eitco-gmbh/devops-engineer-application-management-services-berlin-bonn-essen-91056",
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
+      }
+    ],
+    "match": {
+      "overallScore": 51,
+      "skillScore": 9,
+      "experienceScore": 80,
+      "locationScore": 75,
+      "preferenceScore": 85,
+      "seniorityScore": 65,
+      "strongMatches": [
+        "DevOps"
+      ],
+      "partialMatches": [],
+      "missingSkills": [
+        "CI/CD",
+        "Git",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "Application Management Services (AMS) 12",
+        "Monitoring",
+        "Automation"
+      ],
+      "matchReasons": [
+        "Role requests 2+ years vs your 1 years of experience."
+      ],
+      "aiExplanation": "This job fits the candidate well as it requires strong DevOps skills, which the candidate has demonstrated through their proficiency in devops, nodejs, python, next.js, and mongodb. However, the candidate should highlight their experience with automation, infrastructure as code, and gitops, as these are key areas where they can contribute to the Application Management Services team at EITCO GmbH. Focus on showcasing your automation skills and how they align with the company's use of GitOps and Puppet.",
+      "computedAt": "2026-09-02T19:46:22.865Z"
+    }
+  },
+  {
+    "id": "job-we5s9qhb5us",
     "title": "Werkstudent (m/w/d) im Verkauf Mode und Bekleidung",
     "company": "KULT | OLYMP & HADES",
     "companyLogo": null,
@@ -13,7 +321,7 @@
     "salaryMax": 85000,
     "salaryCurrency": "EUR",
     "salaryPeriod": "yearly",
-    "description": "***GRAND OPENING*** Fashion ist deine Passion? Du sprühst vor Kreativität und arbeitest gerne mit Menschen? Dann suchen WIR genau DICH für unsere neue Filiale! In unseren Filialen OLYMP &amp; HADES sowie KULT erlebst Du die Vielfalt angesagter Styles und arbeitest mit aufstrebenden Newcomern und Labels zusammen. Wir begrüßen ausdrücklich Bewerbungen von Menschen mit Behinderung und berücksichtigen diese bei gleicher Qualifikation bevorzugt. Das erwartet Dich: Aktiver Verkauf und Outfitberatung Kassenmanagement Warenannahme &amp; Kontrolle Auffüllen und Sortieren der Ware auf der Fläche Unterstützung bei Inventuren Mithilfe im Bereich Visual Merchandising / Warenpräsentation Das bringst Du mit: Motivation und Lernbereitschaft Du bist auch an Samstagen einsatzbereit Du liebst Fashion und hast ein Gespür für Trends Du bist volljährig und an einer Universität eingeschrieben Das bieten wir: Ein gutes Betriebsklima in einem dynamischen Team Raum für Eigeninitiative und persönliche Weiterbildung Flache Hierarchien Benefits: Hohe Personalrabatte Firmenrabatt beim Urban Sports Club Corporate Benefits für Rabatte bei über 800 Top-Anbietern Urlaubs- und Weihnachtsgeld Betriebliche Altersvorsorge Vermögenswirksame Leistungen Das klingt alles passend für Dich? Dann bewirb Dich online oder persönlich im Store. Wir freuen uns darauf, Dich kennenzulernen! Find more English Speaking Jobs in Germany on Arbeitnow",
+    "description": "***GRAND OPENING*** Fashion ist deine Passion? Du sprühst vor Kreativität und arbeitest gerne mit Menschen? Dann suchen WIR genau DICH für unsere neue Filiale! In unseren Filialen OLYMP &amp; HADES sowie KULT erlebst Du die Vielfalt angesagter Styles und arbeitest mit aufstrebenden Newcomern und Labels zusammen. Wir begrüßen ausdrücklich Bewerbungen von Menschen mit Behinderung und berücksichtigen diese bei gleicher Qualifikation bevorzugt. Das erwartet Dich: Aktiver Verkauf und Outfitberatung Kassenmanagement Warenannahme &amp; Kontrolle Auffüllen und Sortieren der Ware auf der Fläche Unterstützung bei Inventuren Mithilfe im Bereich Visual Merchandising / Warenpräsentation Das bringst Du mit: Motivation und Lernbereitschaft Du bist auch an Samstagen einsatzbereit Du liebst Fashion und hast ein Gespür für Trends Du bist volljährig und an einer Universität eingeschrieben Das bieten wir: Ein gutes Betriebsklima in einem dynamischen Team Raum für Eigeninitiative und persönliche Weiterbildung Flache Hierarchien Benefits: Hohe Personalrabatte Firmenrabatt beim Urban Sports Club Corporate Benefits für Rabatte bei über 800 Top-Anbietern Urlaubs- und Weihnachtsgeld Betriebliche Altersvorsorge Vermögenswirksame Leistungen Das klingt alles passend für Dich? Dann bewirb Dich online oder persönlich im Store. Wir freuen uns darauf, Dich kennenzulernen! Find Jobs in Germany on Arbeitnow",
     "requiredSkills": [
       "TypeScript",
       "React.js",
@@ -23,8 +331,8 @@
     "experienceMin": null,
     "experienceMax": null,
     "postedAt": "2026-09-02T14:30:26.000Z",
-    "discoveredAt": "2026-09-02T19:11:00.912Z",
-    "lastCheckedAt": "2026-09-02T19:11:00.912Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
     "status": "NEW",
     "sourceName": "Arbeitnow",
     "sourceUrl": "https://www.arbeitnow.com/jobs/companies/kult-olymp-hades/werkstudent-im-verkauf-mode-und-bekleidung-plauen-333417",
@@ -33,33 +341,33 @@
       {
         "sourceName": "Arbeitnow",
         "sourceUrl": "https://www.arbeitnow.com/jobs/companies/kult-olymp-hades/werkstudent-im-verkauf-mode-und-bekleidung-plauen-333417",
-        "discoveredAt": "2026-09-02T19:11:00.912Z"
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
       }
     ],
     "match": {
-      "overallScore": 58,
-      "skillScore": 27,
+      "overallScore": 71,
+      "skillScore": 60,
       "experienceScore": 80,
       "locationScore": 75,
       "preferenceScore": 85,
       "seniorityScore": 65,
       "strongMatches": [
+        "TypeScript",
         "Node.js"
       ],
       "partialMatches": [],
       "missingSkills": [
-        "TypeScript",
         "React.js"
       ],
       "matchReasons": [
         "Role requests 2+ years vs your 1 years of experience."
       ],
-      "aiExplanation": "Strong fit for Werkstudent (m/w/d) im Verkauf Mode und Bekleidung at KULT | OLYMP & HADES. You have 1 core primary skill matches (Node.js) with high confidence. Highlight your ability to quickly adapt to TypeScript & React.js.",
-      "computedAt": "2026-09-02T19:11:09.232Z"
+      "aiExplanation": "Strong fit for Werkstudent (m/w/d) im Verkauf Mode und Bekleidung at KULT | OLYMP & HADES. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.964Z"
     }
   },
   {
-    "id": "job-q52osp51ueo",
+    "id": "job-6bnnt1lb5us",
     "title": "Messtechniker / Qualitätsingenieur (m/w/d) – CMM / KMG & Qualitätssicherung",
     "company": "PolyTALENT GmbH",
     "companyLogo": null,
@@ -82,8 +390,8 @@
     "experienceMin": null,
     "experienceMax": null,
     "postedAt": "2026-09-02T14:30:21.000Z",
-    "discoveredAt": "2026-09-02T19:11:00.912Z",
-    "lastCheckedAt": "2026-09-02T19:11:00.912Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
     "status": "NEW",
     "sourceName": "Arbeitnow",
     "sourceUrl": "https://www.arbeitnow.com/jobs/companies/polytalent-gmbh/messtechniker-qualitatsingenieur-cmm-kmg-qualitatssicherung-hamburg-311773",
@@ -92,33 +400,33 @@
       {
         "sourceName": "Arbeitnow",
         "sourceUrl": "https://www.arbeitnow.com/jobs/companies/polytalent-gmbh/messtechniker-qualitatsingenieur-cmm-kmg-qualitatssicherung-hamburg-311773",
-        "discoveredAt": "2026-09-02T19:11:00.912Z"
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
       }
     ],
     "match": {
-      "overallScore": 58,
-      "skillScore": 27,
+      "overallScore": 71,
+      "skillScore": 60,
       "experienceScore": 80,
       "locationScore": 75,
       "preferenceScore": 85,
       "seniorityScore": 65,
       "strongMatches": [
+        "TypeScript",
         "Node.js"
       ],
       "partialMatches": [],
       "missingSkills": [
-        "TypeScript",
         "React.js"
       ],
       "matchReasons": [
         "Role requests 2+ years vs your 1 years of experience."
       ],
-      "aiExplanation": "This job at PolyTALENT GmbH in Hamburg, Germany, does not fit the candidate's skill set and experience as it primarily requires expertise in messtechnik, CMM, and quality assurance, areas where the candidate lacks experience. A key tip for the candidate would be to focus on highlighting relevant experience or skills in quality assurance, programming, and testing, while also considering additional training or certifications in messtechnik to better align with the job requirements.",
-      "computedAt": "2026-09-02T19:11:03.968Z"
+      "aiExplanation": "Strong fit for Messtechniker / Qualitätsingenieur (m/w/d) – CMM / KMG & Qualitätssicherung at PolyTALENT GmbH. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.947Z"
     }
   },
   {
-    "id": "job-ujwvjuw1ueo",
+    "id": "job-cimsoxgb5us",
     "title": "Produktentwickler:in (w/m/d)",
     "company": "emma & noah GmbH",
     "companyLogo": null,
@@ -141,8 +449,8 @@
     "experienceMin": null,
     "experienceMax": null,
     "postedAt": "2026-09-02T14:09:48.000Z",
-    "discoveredAt": "2026-09-02T19:11:00.912Z",
-    "lastCheckedAt": "2026-09-02T19:11:00.912Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
     "status": "NEW",
     "sourceName": "Arbeitnow",
     "sourceUrl": "https://www.arbeitnow.com/jobs/companies/emma-noah-gmbh/produktentwicklerin-dusseldorf-353567",
@@ -151,33 +459,33 @@
       {
         "sourceName": "Arbeitnow",
         "sourceUrl": "https://www.arbeitnow.com/jobs/companies/emma-noah-gmbh/produktentwicklerin-dusseldorf-353567",
-        "discoveredAt": "2026-09-02T19:11:00.912Z"
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
       }
     ],
     "match": {
-      "overallScore": 58,
-      "skillScore": 27,
+      "overallScore": 71,
+      "skillScore": 60,
       "experienceScore": 80,
       "locationScore": 75,
       "preferenceScore": 85,
       "seniorityScore": 65,
       "strongMatches": [
+        "TypeScript",
         "Node.js"
       ],
       "partialMatches": [],
       "missingSkills": [
-        "TypeScript",
         "React.js"
       ],
       "matchReasons": [
         "Role requests 2+ years vs your 1 years of experience."
       ],
-      "aiExplanation": "Strong fit for Produktentwickler:in (w/m/d) at emma & noah GmbH. You have 1 core primary skill matches (Node.js) with high confidence. Highlight your ability to quickly adapt to TypeScript & React.js.",
-      "computedAt": "2026-09-02T19:11:09.443Z"
+      "aiExplanation": "Strong fit for Produktentwickler:in (w/m/d) at emma & noah GmbH. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.617Z"
     }
   },
   {
-    "id": "job-fxn338u1ueo",
+    "id": "job-gie5grlb5us",
     "title": "Werkstudent:in Founders Associate (m/w/d) - voll remote oder vor Ort",
     "company": "Digital Career Institute",
     "companyLogo": null,
@@ -200,8 +508,8 @@
     "experienceMin": null,
     "experienceMax": null,
     "postedAt": "2026-09-02T14:09:26.000Z",
-    "discoveredAt": "2026-09-02T19:11:00.912Z",
-    "lastCheckedAt": "2026-09-02T19:11:00.912Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
     "status": "NEW",
     "sourceName": "Arbeitnow",
     "sourceUrl": "https://www.arbeitnow.com/jobs/companies/digital-career-institute/werkstudentin-founders-associate-voll-remote-oder-vor-ort-deutschlandweit-germany-wide-327149",
@@ -210,33 +518,33 @@
       {
         "sourceName": "Arbeitnow",
         "sourceUrl": "https://www.arbeitnow.com/jobs/companies/digital-career-institute/werkstudentin-founders-associate-voll-remote-oder-vor-ort-deutschlandweit-germany-wide-327149",
-        "discoveredAt": "2026-09-02T19:11:00.912Z"
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
       }
     ],
     "match": {
-      "overallScore": 58,
-      "skillScore": 27,
+      "overallScore": 71,
+      "skillScore": 60,
       "experienceScore": 80,
       "locationScore": 75,
       "preferenceScore": 85,
       "seniorityScore": 65,
       "strongMatches": [
+        "TypeScript",
         "Node.js"
       ],
       "partialMatches": [],
       "missingSkills": [
-        "TypeScript",
         "React.js"
       ],
       "matchReasons": [
         "Role requests 2+ years vs your 1 years of experience."
       ],
-      "aiExplanation": "Strong fit for Werkstudent:in Founders Associate (m/w/d) - voll remote oder vor Ort at Digital Career Institute. You have 1 core primary skill matches (Node.js) with high confidence. Highlight your ability to quickly adapt to TypeScript & React.js.",
-      "computedAt": "2026-09-02T19:11:09.149Z"
+      "aiExplanation": "Strong fit for Werkstudent:in Founders Associate (m/w/d) - voll remote oder vor Ort at Digital Career Institute. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.983Z"
     }
   },
   {
-    "id": "job-gd8aebs1ueo",
+    "id": "job-hub9m10b5us",
     "title": "AI Engineer - Dealflow (m/w/d)",
     "company": "Flex Capital Management Gmbh",
     "companyLogo": null,
@@ -259,8 +567,8 @@
     "experienceMin": null,
     "experienceMax": null,
     "postedAt": "2026-09-02T14:09:12.000Z",
-    "discoveredAt": "2026-09-02T19:11:00.912Z",
-    "lastCheckedAt": "2026-09-02T19:11:00.912Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
     "status": "NEW",
     "sourceName": "Arbeitnow",
     "sourceUrl": "https://www.arbeitnow.com/jobs/companies/flex-capital-management-gmbh/ai-engineer-dealflow-berlin-92502",
@@ -269,33 +577,33 @@
       {
         "sourceName": "Arbeitnow",
         "sourceUrl": "https://www.arbeitnow.com/jobs/companies/flex-capital-management-gmbh/ai-engineer-dealflow-berlin-92502",
-        "discoveredAt": "2026-09-02T19:11:00.912Z"
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
       }
     ],
     "match": {
-      "overallScore": 58,
-      "skillScore": 27,
+      "overallScore": 71,
+      "skillScore": 60,
       "experienceScore": 80,
       "locationScore": 75,
       "preferenceScore": 85,
       "seniorityScore": 65,
       "strongMatches": [
+        "TypeScript",
         "Node.js"
       ],
       "partialMatches": [],
       "missingSkills": [
-        "TypeScript",
         "React.js"
       ],
       "matchReasons": [
         "Role requests 2+ years vs your 1 years of experience."
       ],
-      "aiExplanation": "Strong fit for AI Engineer - Dealflow (m/w/d) at Flex Capital Management Gmbh. You have 1 core primary skill matches (Node.js) with high confidence. Highlight your ability to quickly adapt to TypeScript & React.js.",
-      "computedAt": "2026-09-02T19:11:09.203Z"
+      "aiExplanation": "Strong fit for AI Engineer - Dealflow (m/w/d) at Flex Capital Management Gmbh. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.643Z"
     }
   },
   {
-    "id": "job-k2z27bi1ueo",
+    "id": "job-e8fg9k1b5us",
     "title": "Software Engineer, Platform - Munich, Germany",
     "company": "Speechify",
     "companyLogo": null,
@@ -318,8 +626,8 @@
     "experienceMin": null,
     "experienceMax": null,
     "postedAt": "2026-09-02T13:45:28.000Z",
-    "discoveredAt": "2026-09-02T19:11:00.912Z",
-    "lastCheckedAt": "2026-09-02T19:11:00.912Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
     "status": "NEW",
     "sourceName": "Arbeitnow",
     "sourceUrl": "https://www.arbeitnow.com/jobs/companies/speechify/software-engineer-platform-munich-germany-477527",
@@ -328,34 +636,34 @@
       {
         "sourceName": "Arbeitnow",
         "sourceUrl": "https://www.arbeitnow.com/jobs/companies/speechify/software-engineer-platform-munich-germany-477527",
-        "discoveredAt": "2026-09-02T19:11:00.912Z"
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
       }
     ],
     "match": {
-      "overallScore": 59,
-      "skillScore": 27,
+      "overallScore": 73,
+      "skillScore": 60,
       "experienceScore": 80,
       "locationScore": 75,
       "preferenceScore": 100,
       "seniorityScore": 65,
       "strongMatches": [
+        "TypeScript",
         "Node.js"
       ],
       "partialMatches": [],
       "missingSkills": [
-        "TypeScript",
         "React.js"
       ],
       "matchReasons": [
         "Role requests 2+ years vs your 1 years of experience.",
         "Matches your targeted title: \"Software Engineer\"."
       ],
-      "aiExplanation": "Strong fit for Software Engineer, Platform - Munich, Germany at Speechify. You have 1 core primary skill matches (Node.js) with high confidence. Highlight your ability to quickly adapt to TypeScript & React.js.",
-      "computedAt": "2026-09-02T19:11:09.444Z"
+      "aiExplanation": "Strong fit for Software Engineer, Platform - Munich, Germany at Speechify. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.650Z"
     }
   },
   {
-    "id": "job-klibr871ueo",
+    "id": "job-9c51j38b5us",
     "title": "Software Engineer, Data Infrastructure & Acquisition - Frankfurt, Germany",
     "company": "Speechify",
     "companyLogo": null,
@@ -378,8 +686,8 @@
     "experienceMin": null,
     "experienceMax": null,
     "postedAt": "2026-09-02T13:45:28.000Z",
-    "discoveredAt": "2026-09-02T19:11:00.912Z",
-    "lastCheckedAt": "2026-09-02T19:11:00.912Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
     "status": "NEW",
     "sourceName": "Arbeitnow",
     "sourceUrl": "https://www.arbeitnow.com/jobs/companies/speechify/software-engineer-data-infrastructure-acquisition-frankfurt-germany-297787",
@@ -388,34 +696,34 @@
       {
         "sourceName": "Arbeitnow",
         "sourceUrl": "https://www.arbeitnow.com/jobs/companies/speechify/software-engineer-data-infrastructure-acquisition-frankfurt-germany-297787",
-        "discoveredAt": "2026-09-02T19:11:00.912Z"
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
       }
     ],
     "match": {
-      "overallScore": 59,
-      "skillScore": 27,
+      "overallScore": 73,
+      "skillScore": 60,
       "experienceScore": 80,
       "locationScore": 75,
       "preferenceScore": 100,
       "seniorityScore": 65,
       "strongMatches": [
+        "TypeScript",
         "Node.js"
       ],
       "partialMatches": [],
       "missingSkills": [
-        "TypeScript",
         "React.js"
       ],
       "matchReasons": [
         "Role requests 2+ years vs your 1 years of experience.",
         "Matches your targeted title: \"Software Engineer\"."
       ],
-      "aiExplanation": "Strong fit for Software Engineer, Data Infrastructure & Acquisition - Frankfurt, Germany at Speechify. You have 1 core primary skill matches (Node.js) with high confidence. Highlight your ability to quickly adapt to TypeScript & React.js.",
-      "computedAt": "2026-09-02T19:11:09.313Z"
+      "aiExplanation": "Strong fit for Software Engineer, Data Infrastructure & Acquisition - Frankfurt, Germany at Speechify. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.632Z"
     }
   },
   {
-    "id": "job-eu8peor1ueo",
+    "id": "job-5caxwc1b5us",
     "title": "Software Engineer, Data Infrastructure & Acquisition - Berlin, Germany",
     "company": "Speechify",
     "companyLogo": null,
@@ -438,8 +746,8 @@
     "experienceMin": null,
     "experienceMax": null,
     "postedAt": "2026-09-02T13:45:28.000Z",
-    "discoveredAt": "2026-09-02T19:11:00.912Z",
-    "lastCheckedAt": "2026-09-02T19:11:00.912Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
     "status": "NEW",
     "sourceName": "Arbeitnow",
     "sourceUrl": "https://www.arbeitnow.com/jobs/companies/speechify/software-engineer-data-infrastructure-acquisition-berlin-germany-91842",
@@ -448,34 +756,34 @@
       {
         "sourceName": "Arbeitnow",
         "sourceUrl": "https://www.arbeitnow.com/jobs/companies/speechify/software-engineer-data-infrastructure-acquisition-berlin-germany-91842",
-        "discoveredAt": "2026-09-02T19:11:00.912Z"
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
       }
     ],
     "match": {
-      "overallScore": 59,
-      "skillScore": 27,
+      "overallScore": 73,
+      "skillScore": 60,
       "experienceScore": 80,
       "locationScore": 75,
       "preferenceScore": 100,
       "seniorityScore": 65,
       "strongMatches": [
+        "TypeScript",
         "Node.js"
       ],
       "partialMatches": [],
       "missingSkills": [
-        "TypeScript",
         "React.js"
       ],
       "matchReasons": [
         "Role requests 2+ years vs your 1 years of experience.",
         "Matches your targeted title: \"Software Engineer\"."
       ],
-      "aiExplanation": "Strong fit for Software Engineer, Data Infrastructure & Acquisition - Berlin, Germany at Speechify. You have 1 core primary skill matches (Node.js) with high confidence. Highlight your ability to quickly adapt to TypeScript & React.js.",
-      "computedAt": "2026-09-02T19:11:09.192Z"
+      "aiExplanation": "Strong fit for Software Engineer, Data Infrastructure & Acquisition - Berlin, Germany at Speechify. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.800Z"
     }
   },
   {
-    "id": "job-4rswhzb1ueo",
+    "id": "job-k23dhjbb5us",
     "title": "Senior Software Engineer, Windows/Desktop Applications - Cologne, Germany",
     "company": "Speechify",
     "companyLogo": null,
@@ -498,8 +806,8 @@
     "experienceMin": null,
     "experienceMax": null,
     "postedAt": "2026-09-02T13:45:28.000Z",
-    "discoveredAt": "2026-09-02T19:11:00.912Z",
-    "lastCheckedAt": "2026-09-02T19:11:00.912Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
     "status": "NEW",
     "sourceName": "Arbeitnow",
     "sourceUrl": "https://www.arbeitnow.com/jobs/companies/speechify/senior-software-engineer-windows-desktop-applications-cologne-germany-423898",
@@ -508,34 +816,34 @@
       {
         "sourceName": "Arbeitnow",
         "sourceUrl": "https://www.arbeitnow.com/jobs/companies/speechify/senior-software-engineer-windows-desktop-applications-cologne-germany-423898",
-        "discoveredAt": "2026-09-02T19:11:00.912Z"
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
       }
     ],
     "match": {
-      "overallScore": 59,
-      "skillScore": 27,
+      "overallScore": 73,
+      "skillScore": 60,
       "experienceScore": 80,
       "locationScore": 75,
       "preferenceScore": 100,
       "seniorityScore": 65,
       "strongMatches": [
+        "TypeScript",
         "Node.js"
       ],
       "partialMatches": [],
       "missingSkills": [
-        "TypeScript",
         "React.js"
       ],
       "matchReasons": [
         "Role requests 2+ years vs your 1 years of experience.",
         "Matches your targeted title: \"Software Engineer\"."
       ],
-      "aiExplanation": "Strong fit for Senior Software Engineer, Windows/Desktop Applications - Cologne, Germany at Speechify. You have 1 core primary skill matches (Node.js) with high confidence. Highlight your ability to quickly adapt to TypeScript & React.js.",
-      "computedAt": "2026-09-02T19:11:09.267Z"
+      "aiExplanation": "Strong fit for Senior Software Engineer, Windows/Desktop Applications - Cologne, Germany at Speechify. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.664Z"
     }
   },
   {
-    "id": "job-yaqbl671ueo",
+    "id": "job-833505xb5us",
     "title": "Senior Software Engineer, Windows/Desktop Applications - Berlin, Germany",
     "company": "Speechify",
     "companyLogo": null,
@@ -558,8 +866,8 @@
     "experienceMin": null,
     "experienceMax": null,
     "postedAt": "2026-09-02T13:45:28.000Z",
-    "discoveredAt": "2026-09-02T19:11:00.912Z",
-    "lastCheckedAt": "2026-09-02T19:11:00.912Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
     "status": "NEW",
     "sourceName": "Arbeitnow",
     "sourceUrl": "https://www.arbeitnow.com/jobs/companies/speechify/senior-software-engineer-windows-desktop-applications-berlin-germany-201939",
@@ -568,34 +876,34 @@
       {
         "sourceName": "Arbeitnow",
         "sourceUrl": "https://www.arbeitnow.com/jobs/companies/speechify/senior-software-engineer-windows-desktop-applications-berlin-germany-201939",
-        "discoveredAt": "2026-09-02T19:11:00.912Z"
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
       }
     ],
     "match": {
-      "overallScore": 59,
-      "skillScore": 27,
+      "overallScore": 73,
+      "skillScore": 60,
       "experienceScore": 80,
       "locationScore": 75,
       "preferenceScore": 100,
       "seniorityScore": 65,
       "strongMatches": [
+        "TypeScript",
         "Node.js"
       ],
       "partialMatches": [],
       "missingSkills": [
-        "TypeScript",
         "React.js"
       ],
       "matchReasons": [
         "Role requests 2+ years vs your 1 years of experience.",
         "Matches your targeted title: \"Software Engineer\"."
       ],
-      "aiExplanation": "The candidate's skills in Node.js align well with the role at Speechify, but they may need to enhance their knowledge in TypeScript and React.js to fully meet the requirements. A key tip would be to highlight relevant Node.js projects and demonstrate how they can be applied in a Windows/desktop applications context.",
-      "computedAt": "2026-09-02T19:11:05.635Z"
+      "aiExplanation": "Strong fit for Senior Software Engineer, Windows/Desktop Applications - Berlin, Germany at Speechify. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.651Z"
     }
   },
   {
-    "id": "job-ax6o1yx1ueo",
+    "id": "job-1i9fnx2b5us",
     "title": "Senior Software Engineer, Core Experiences - Cologne, Germany",
     "company": "Speechify",
     "companyLogo": null,
@@ -618,8 +926,8 @@
     "experienceMin": null,
     "experienceMax": null,
     "postedAt": "2026-09-02T13:45:28.000Z",
-    "discoveredAt": "2026-09-02T19:11:00.912Z",
-    "lastCheckedAt": "2026-09-02T19:11:00.912Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
     "status": "NEW",
     "sourceName": "Arbeitnow",
     "sourceUrl": "https://www.arbeitnow.com/jobs/companies/speechify/senior-software-engineer-core-experiences-cologne-germany-410416",
@@ -628,34 +936,34 @@
       {
         "sourceName": "Arbeitnow",
         "sourceUrl": "https://www.arbeitnow.com/jobs/companies/speechify/senior-software-engineer-core-experiences-cologne-germany-410416",
-        "discoveredAt": "2026-09-02T19:11:00.912Z"
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
       }
     ],
     "match": {
-      "overallScore": 59,
-      "skillScore": 27,
+      "overallScore": 73,
+      "skillScore": 60,
       "experienceScore": 80,
       "locationScore": 75,
       "preferenceScore": 100,
       "seniorityScore": 65,
       "strongMatches": [
+        "TypeScript",
         "Node.js"
       ],
       "partialMatches": [],
       "missingSkills": [
-        "TypeScript",
         "React.js"
       ],
       "matchReasons": [
         "Role requests 2+ years vs your 1 years of experience.",
         "Matches your targeted title: \"Software Engineer\"."
       ],
-      "aiExplanation": "Strong fit for Senior Software Engineer, Core Experiences - Cologne, Germany at Speechify. You have 1 core primary skill matches (Node.js) with high confidence. Highlight your ability to quickly adapt to TypeScript & React.js.",
-      "computedAt": "2026-09-02T19:11:09.230Z"
+      "aiExplanation": "Strong fit for Senior Software Engineer, Core Experiences - Cologne, Germany at Speechify. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.637Z"
     }
   },
   {
-    "id": "job-6a1t4zy1ueo",
+    "id": "job-tqaeuikb5us",
     "title": "Senior Software Engineer, Core Experiences - Berlin, Germany",
     "company": "Speechify",
     "companyLogo": null,
@@ -678,8 +986,8 @@
     "experienceMin": null,
     "experienceMax": null,
     "postedAt": "2026-09-02T13:45:28.000Z",
-    "discoveredAt": "2026-09-02T19:11:00.912Z",
-    "lastCheckedAt": "2026-09-02T19:11:00.912Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
     "status": "NEW",
     "sourceName": "Arbeitnow",
     "sourceUrl": "https://www.arbeitnow.com/jobs/companies/speechify/senior-software-engineer-core-experiences-berlin-germany-380128",
@@ -688,34 +996,34 @@
       {
         "sourceName": "Arbeitnow",
         "sourceUrl": "https://www.arbeitnow.com/jobs/companies/speechify/senior-software-engineer-core-experiences-berlin-germany-380128",
-        "discoveredAt": "2026-09-02T19:11:00.912Z"
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
       }
     ],
     "match": {
-      "overallScore": 59,
-      "skillScore": 27,
+      "overallScore": 73,
+      "skillScore": 60,
       "experienceScore": 80,
       "locationScore": 75,
       "preferenceScore": 100,
       "seniorityScore": 65,
       "strongMatches": [
+        "TypeScript",
         "Node.js"
       ],
       "partialMatches": [],
       "missingSkills": [
-        "TypeScript",
         "React.js"
       ],
       "matchReasons": [
         "Role requests 2+ years vs your 1 years of experience.",
         "Matches your targeted title: \"Software Engineer\"."
       ],
-      "aiExplanation": "Strong fit for Senior Software Engineer, Core Experiences - Berlin, Germany at Speechify. You have 1 core primary skill matches (Node.js) with high confidence. Highlight your ability to quickly adapt to TypeScript & React.js.",
-      "computedAt": "2026-09-02T19:11:09.334Z"
+      "aiExplanation": "Strong fit for Senior Software Engineer, Core Experiences - Berlin, Germany at Speechify. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.790Z"
     }
   },
   {
-    "id": "job-n4foqyy1ueo",
+    "id": "job-o0hkc42b5us",
     "title": "Software Engineer, Platform - Cologne, Germany",
     "company": "Speechify",
     "companyLogo": null,
@@ -738,8 +1046,8 @@
     "experienceMin": null,
     "experienceMax": null,
     "postedAt": "2026-09-02T13:45:28.000Z",
-    "discoveredAt": "2026-09-02T19:11:00.912Z",
-    "lastCheckedAt": "2026-09-02T19:11:00.912Z",
+    "discoveredAt": "2026-09-02T19:46:15.268Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.268Z",
     "status": "NEW",
     "sourceName": "Arbeitnow",
     "sourceUrl": "https://www.arbeitnow.com/jobs/companies/speechify/software-engineer-platform-cologne-germany-147673",
@@ -748,93 +1056,34 @@
       {
         "sourceName": "Arbeitnow",
         "sourceUrl": "https://www.arbeitnow.com/jobs/companies/speechify/software-engineer-platform-cologne-germany-147673",
-        "discoveredAt": "2026-09-02T19:11:00.912Z"
+        "discoveredAt": "2026-09-02T19:46:15.268Z"
       }
     ],
     "match": {
-      "overallScore": 59,
-      "skillScore": 27,
+      "overallScore": 73,
+      "skillScore": 60,
       "experienceScore": 80,
       "locationScore": 75,
       "preferenceScore": 100,
       "seniorityScore": 65,
       "strongMatches": [
+        "TypeScript",
         "Node.js"
       ],
       "partialMatches": [],
       "missingSkills": [
-        "TypeScript",
         "React.js"
       ],
       "matchReasons": [
         "Role requests 2+ years vs your 1 years of experience.",
         "Matches your targeted title: \"Software Engineer\"."
       ],
-      "aiExplanation": "Strong fit for Software Engineer, Platform - Cologne, Germany at Speechify. You have 1 core primary skill matches (Node.js) with high confidence. Highlight your ability to quickly adapt to TypeScript & React.js.",
-      "computedAt": "2026-09-02T19:11:09.316Z"
+      "aiExplanation": "Strong fit for Software Engineer, Platform - Cologne, Germany at Speechify. You have 2 core primary skill matches (TypeScript, Node.js) with high confidence. Highlight your ability to quickly adapt to React.js.",
+      "computedAt": "2026-09-02T19:46:23.959Z"
     }
   },
   {
-    "id": "job-dlyayjc1ueo",
-    "title": "Senior Disponent (m/w/d) FlixTrain",
-    "company": "Flix",
-    "companyLogo": null,
-    "location": "Berlin, Berlin, Germany",
-    "country": "Germany",
-    "remoteType": "hybrid",
-    "employmentType": "full-time",
-    "seniorityLevel": "senior",
-    "salaryMin": 80000,
-    "salaryMax": 130000,
-    "salaryCurrency": "EUR",
-    "salaryPeriod": "yearly",
-    "description": "Senior Disponent im Zugverkehr (m/w/d) Bei FlixTrain bieten wir dir einen sicheren Arbeitsplatz mit überdurchschnittlicher Vergütung, umfangreichen Zusatzleistungen und echter Entwicklungsperspektive. In einem dynamischen Umfeld bist du Teil eines Teams, das die Zukunft des Reisens aktiv mitgestaltet. Unsere Leitstelle sichert den reibungslosen Bahnbetrieb im FlixTrain-Netz, indem sie Fahrzeuge und Personal koordiniert und operative Entscheidungen trifft. Als Senior Disponent:in sorgst du mit deinem Handeln für Stabilität, Pünktlichkeit und Kundenzufriedenheit im Fernverkehr. Dabei arbeitest du mit modernen Dispositions- und Kommunikationssystemen sowie einem starken Team erfahrener Kolleg:innen. Über die Rolle Koordination von Fahrzeugen und Fahrpersonal im täglichen Bahnbetrieb Treffen operativer Entscheidungen bei&nbsp;Störungen, Verspätungen und besonderen Lagen Dokumentation von Vorkommnissen und Kommunikation mit Leitungs- und Betriebsebene Aktive Fahrgastinformation sowie die Organisation von Ersatzbeförderung bei Abweichungen Arbeit im&nbsp;geregelten Schichtdienst (24/7) im Team Verantwortung für&nbsp;Qualität und Sicherheit im Betriebsablauf Mentoring und Unterstützung neuer Kolleg:innen bei der Einarbeitung Über Dich Abgeschlossene Berufsausbildung Fließende Deutschkenntnisse (mind. C1) Mind. 1 Jahr Erfahrung in Disposition, Eisenbahnbetrieb oder Verkehrssteuerung Belastbarkeit, Entscheidungsfreude und Durchsetzungsvermögen Strukturierte,&nbsp;lösungsorientierte Ar",
-    "requiredSkills": [
-      "TypeScript",
-      "React.js",
-      "Node.js"
-    ],
-    "preferredSkills": [],
-    "experienceMin": null,
-    "experienceMax": null,
-    "postedAt": "2026-09-02T13:45:27.000Z",
-    "discoveredAt": "2026-09-02T19:11:00.912Z",
-    "lastCheckedAt": "2026-09-02T19:11:00.912Z",
-    "status": "NEW",
-    "sourceName": "Arbeitnow",
-    "sourceUrl": "https://www.arbeitnow.com/jobs/companies/flix/senior-disponent-flixtrain-berlin-417567",
-    "sourceJobId": "senior-disponent-flixtrain-berlin-417567",
-    "allSources": [
-      {
-        "sourceName": "Arbeitnow",
-        "sourceUrl": "https://www.arbeitnow.com/jobs/companies/flix/senior-disponent-flixtrain-berlin-417567",
-        "discoveredAt": "2026-09-02T19:11:00.912Z"
-      }
-    ],
-    "match": {
-      "overallScore": 58,
-      "skillScore": 27,
-      "experienceScore": 80,
-      "locationScore": 75,
-      "preferenceScore": 85,
-      "seniorityScore": 65,
-      "strongMatches": [
-        "Node.js"
-      ],
-      "partialMatches": [],
-      "missingSkills": [
-        "TypeScript",
-        "React.js"
-      ],
-      "matchReasons": [
-        "Role requests 2+ years vs your 1 years of experience."
-      ],
-      "aiExplanation": "Strong fit for Senior Disponent (m/w/d) FlixTrain at Flix. You have 1 core primary skill matches (Node.js) with high confidence. Highlight your ability to quickly adapt to TypeScript & React.js.",
-      "computedAt": "2026-09-02T19:11:09.287Z"
-    }
-  },
-  {
-    "id": "job-g96ig8w1uen",
+    "id": "job-1z2aw1gb5ur",
     "title": "Senior QA Engineer",
     "company": "Lemon.io",
     "companyLogo": "https://remotive.com/job/2091100/logo",
@@ -865,8 +1114,8 @@
     "experienceMin": null,
     "experienceMax": null,
     "postedAt": "2026-08-26T07:10:58.000Z",
-    "discoveredAt": "2026-09-02T19:11:00.911Z",
-    "lastCheckedAt": "2026-09-02T19:11:00.911Z",
+    "discoveredAt": "2026-09-02T19:46:15.267Z",
+    "lastCheckedAt": "2026-09-02T19:46:15.267Z",
     "status": "NEW",
     "sourceName": "Remotive",
     "sourceUrl": "https://remotive.com/remote-jobs/qa/senior-qa-engineer-2091100",
@@ -875,7 +1124,7 @@
       {
         "sourceName": "Remotive",
         "sourceUrl": "https://remotive.com/remote-jobs/qa/senior-qa-engineer-2091100",
-        "discoveredAt": "2026-09-02T19:11:00.911Z"
+        "discoveredAt": "2026-09-02T19:46:15.267Z"
       }
     ],
     "match": {
@@ -905,7 +1154,7 @@
         "100% remote match with your work arrangement preference."
       ],
       "aiExplanation": "Strong fit for Senior QA Engineer at Lemon.io. You have 1 core primary skill matches (node.js) with high confidence. Highlight your ability to quickly adapt to .Net & android.",
-      "computedAt": "2026-09-02T19:11:09.117Z"
+      "computedAt": "2026-09-02T19:46:23.551Z"
     }
   }
 ]

@@ -68,7 +68,21 @@
       "confidence": 8,
       "category": "Frontend",
       "sortOrder": 5
+    },
+    {
+      "id": "sk-elko9",
+      "name": "typescript",
+      "confidence": 10,
+      "category": "Frontend",
+      "sortOrder": 6
+    },
+    {
+      "id": "sk-4ltgt",
+      "name": "tailwind",
+      "confidence": 10,
+      "category": "Frontend",
+      "sortOrder": 7
     }
   ],
-  "updatedAt": "2026-09-02T17:10:44.795Z"
+  "updatedAt": "2026-09-02T19:37:56.806Z"
 }
