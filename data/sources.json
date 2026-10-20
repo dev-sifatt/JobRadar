@@ -77,7 +77,7 @@
     "domain": "facebook.com",
     "siteQuery": "site:facebook.com",
     "category": "Social Network",
-    "enabled": false,
+    "enabled": true,
     "description": "Public company career posts and developer hiring updates across Facebook"
   },
   {
@@ -86,7 +86,7 @@
     "domain": "next-ventures.com",
     "siteQuery": "site:next-ventures.com",
     "category": "Direct Company",
-    "enabled": false,
+    "enabled": true,
     "description": "UK & Global enterprise tech staffing agency (requires verified clearance / work permit)"
   },
   {
@@ -104,7 +104,7 @@
     "domain": "micro1.ai",
     "siteQuery": "site:micro1.ai",
     "category": "AI Talent Network",
-    "enabled": false,
+    "enabled": true,
     "description": "AI platform connecting top software engineers with global startups"
   },
   {
@@ -113,7 +113,7 @@
     "domain": "remotive.com",
     "siteQuery": "site:remotive.com",
     "category": "Aggregator",
-    "enabled": false,
+    "enabled": true,
     "description": "Curated software engineering and remote development jobs"
   },
   {
@@ -122,7 +122,7 @@
     "domain": "remoteok.com",
     "siteQuery": "site:remoteok.com/remote-jobs",
     "category": "Aggregator",
-    "enabled": false,
+    "enabled": true,
     "description": "Largest dedicated remote job board for developers"
   },
   {
@@ -131,7 +131,7 @@
     "domain": "boards.greenhouse.io",
     "siteQuery": "site:boards.greenhouse.io",
     "category": "ATS Portal",
-    "enabled": false,
+    "enabled": true,
     "description": "Direct career portal postings from top tech companies"
   },
   {
@@ -140,7 +140,7 @@
     "domain": "jobs.lever.co",
     "siteQuery": "site:jobs.lever.co",
     "category": "ATS Portal",
-    "enabled": false,
+    "enabled": true,
     "description": "Direct job listings on company Lever ATS boards"
   },
   {
@@ -149,7 +149,7 @@
     "domain": "jobs.ashbyhq.com",
     "siteQuery": "site:jobs.ashbyhq.com",
     "category": "ATS Portal",
-    "enabled": false,
+    "enabled": true,
     "description": "Modern ATS utilized by high-growth AI and developer tooling startups"
   },
   {
@@ -158,7 +158,7 @@
     "domain": "apply.workable.com",
     "siteQuery": "site:apply.workable.com",
     "category": "ATS Portal",
-    "enabled": false,
+    "enabled": true,
     "description": "Global job openings across technology companies"
   },
   {
@@ -167,7 +167,7 @@
     "domain": "arbeitnow.com",
     "siteQuery": "site:arbeitnow.com",
     "category": "Aggregator",
-    "enabled": false,
+    "enabled": true,
     "description": "European and international remote job opportunities"
   },
   {
@@ -176,7 +176,7 @@
     "domain": "jobicy.com",
     "siteQuery": "site:jobicy.com",
     "category": "Aggregator",
-    "enabled": false,
+    "enabled": true,
     "description": "Curated remote developer positions with direct apply URLs"
   }
 ]
