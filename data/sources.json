@@ -5,7 +5,7 @@
     "domain": "*",
     "siteQuery": "",
     "category": "Global Search",
-    "enabled": true,
+    "enabled": false,
     "description": "Search open web, all developer job boards, and company career pages worldwide"
   },
   {
