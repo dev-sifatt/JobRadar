@@ -4,7 +4,7 @@
   "title": "Full Stack Software Engineer",
   "email": "alex@example.com",
   "bio": "Passionate engineer building fast, modern web and mobile apps with React, Next.js, and Node.",
-  "yearsOfExperience": 1,
+  "yearsOfExperience": 2,
   "seniorityLevel": "junior",
   "currentLocation": "Worldwide",
   "preferredCountries": [],
@@ -34,13 +34,6 @@
   ],
   "noticePeriod": "2 weeks",
   "skills": [
-    {
-      "id": "sk-669yn",
-      "name": "devops",
-      "confidence": 8,
-      "category": "Frontend",
-      "sortOrder": 1
-    },
     {
       "id": "sk-bi635",
       "name": "nodejs",
@@ -84,5 +77,5 @@
       "sortOrder": 7
     }
   ],
-  "updatedAt": "2026-10-07T14:30:00.604Z"
+  "updatedAt": "2026-10-20T17:25:57.760Z"
 }
