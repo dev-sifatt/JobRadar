@@ -1,16 +1,23 @@
 {
   "id": "user-default",
-  "name": "Alex Morgan",
-  "title": "Full Stack Software Engineer",
-  "email": "alex@example.com",
-  "bio": "Passionate engineer building fast, modern web and mobile apps with React, Next.js, and Node.",
+  "name": "Developer Candidate",
+  "title": "Full Stack Engineer",
+  "email": "developer@example.com",
+  "bio": "Software engineer building scalable web applications with React, Next.js, Node.js, and TypeScript.",
   "yearsOfExperience": 2,
   "seniorityLevel": "junior",
-  "currentLocation": "Worldwide",
-  "preferredCountries": [],
+  "currentLocation": "Dhaka, Bangladesh",
+  "preferredCountries": [
+    "Bangladesh",
+    "Remote / Worldwide",
+    "United States",
+    "Germany",
+    "United Kingdom",
+    "Canada"
+  ],
   "remotePreference": "remote",
-  "expectedSalaryMin": 85000,
-  "expectedSalaryMax": 140000,
+  "expectedSalaryMin": 60000,
+  "expectedSalaryMax": 120000,
   "salaryCurrency": "USD",
   "employmentTypes": [
     "full-time",
@@ -18,64 +25,117 @@
   ],
   "preferredTitles": [
     "Frontend Developer",
-    "Full Stack Engineer",
-    "React Engineer",
+    "React Developer",
     "Next.js Developer",
+    "Full Stack Engineer",
     "Software Engineer"
   ],
   "preferredIndustries": [
     "SaaS",
-    "AI / ML",
+    "AI / Web",
     "Fintech",
     "Developer Tools"
   ],
   "languages": [
-    "English"
+    "English",
+    "Bengali"
   ],
-  "noticePeriod": "2 weeks",
+  "languagesList": [
+    {
+      "id": "lang-1",
+      "language": "English",
+      "proficiency": "Fluent / Professional"
+    },
+    {
+      "id": "lang-2",
+      "language": "Bengali",
+      "proficiency": "Native / Bilingual"
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "degree": "B.Sc. in Computer Science & Engineering",
+      "institution": "Leading University",
+      "fieldOfStudy": "Software Engineering & Computer Science",
+      "startYear": "2020",
+      "endYear": "2024",
+      "grade": "3.75 / 4.00",
+      "description": "Focused on Data Structures, Algorithms, Web Engineering, and Distributed Systems."
+    }
+  ],
+  "qualifications": [
+    {
+      "id": "qual-1",
+      "title": "Meta Certified Front-End Developer",
+      "issuer": "Meta / Coursera",
+      "issueYear": "2023"
+    }
+  ],
+  "resume": {
+    "fileName": "Manual Resume Profile",
+    "fileSize": 366,
+    "uploadedAt": "2026-10-22T12:30:46.840Z",
+    "extractedText": "Alex Morgan - Full Stack Software Engineer\nLocation: Dhaka, Bangladesh\nEducation: B.Sc. in Computer Science (2020-2024)\nExperience: 2 years building React, Next.js, and Node.js web applications.\nProjects: Built JobRadar AI platform, E-commerce dashboard with MongoDB and PostgreSQL.\nSkills: React, Next.js, TypeScript, Tailwind CSS, Node.js, MongoDB, Git, REST APIs."
+  },
+  "noticePeriod": "Immediate / 2 weeks",
   "skills": [
     {
-      "id": "sk-bi635",
-      "name": "nodejs",
+      "id": "sk-1",
+      "name": "React.js",
+      "confidence": 9,
+      "category": "Frontend",
+      "sortOrder": 1
+    },
+    {
+      "id": "sk-2",
+      "name": "Next.js",
       "confidence": 8,
       "category": "Frontend",
       "sortOrder": 2
     },
     {
-      "id": "sk-xfv2k",
-      "name": "python",
+      "id": "sk-3",
+      "name": "Node.js",
       "confidence": 8,
-      "category": "Frontend",
+      "category": "Backend",
       "sortOrder": 3
     },
     {
-      "id": "sk-u5uta",
-      "name": "next.js",
+      "id": "sk-4",
+      "name": "TypeScript",
       "confidence": 8,
-      "category": "Frontend",
+      "category": "Language",
       "sortOrder": 4
     },
     {
-      "id": "sk-wwkur",
-      "name": "mongodb",
-      "confidence": 8,
-      "category": "Frontend",
+      "id": "sk-5",
+      "name": "MongoDB",
+      "confidence": 7,
+      "category": "Database",
       "sortOrder": 5
     },
     {
-      "id": "sk-elko9",
-      "name": "typescript",
-      "confidence": 10,
-      "category": "Frontend",
+      "id": "sk-6",
+      "name": "PostgreSQL",
+      "confidence": 6,
+      "category": "Database",
       "sortOrder": 6
     },
     {
-      "id": "sk-4ltgt",
-      "name": "tailwind",
-      "confidence": 10,
-      "category": "Frontend",
+      "id": "sk-7",
+      "name": "React Native",
+      "confidence": 6,
+      "category": "Mobile",
       "sortOrder": 7
+    },
+    {
+      "id": "sk-8",
+      "name": "Tailwind CSS",
+      "confidence": 9,
+      "category": "Frontend",
+      "sortOrder": 8
     }
   ],
-  "updatedAt": "2026-10-20T17:25:57.760Z"
+  "updatedAt": "2026-10-22T12:53:18.933Z"
 }

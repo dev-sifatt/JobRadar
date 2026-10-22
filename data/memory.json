@@ -1,0 +1,59 @@
+{
+  "memories": [
+    {
+      "id": "mem-1792673941216-xj15tf",
+      "content": "Constraints: Notice period is Immediate / 2 weeks. Requires remote flexibility or relocation support for positions outside Dhaka, Bangladesh.",
+      "category": "constraints",
+      "source": "ai_inferred",
+      "pinned": false,
+      "createdAt": "2026-10-22T12:59:01.216Z",
+      "updatedAt": "2026-10-22T12:59:01.216Z"
+    },
+    {
+      "id": "mem-1792673941216-jumhcv",
+      "content": "Preferences: Prefers remote work arrangements. Expected compensation: $60,000 - $120,000 USD.",
+      "category": "preferences",
+      "source": "ai_inferred",
+      "pinned": false,
+      "createdAt": "2026-10-22T12:59:01.216Z",
+      "updatedAt": "2026-10-22T12:59:01.216Z"
+    },
+    {
+      "id": "mem-1792673941216-74hzje",
+      "content": "Career Goals: Actively targeting roles as Frontend Developer, React Developer, Next.js Developer, Full Stack Engineer, Software Engineer in SaaS, AI / Web, Fintech, Developer Tools.",
+      "category": "career_goals",
+      "source": "ai_inferred",
+      "pinned": true,
+      "createdAt": "2026-10-22T12:59:01.216Z",
+      "updatedAt": "2026-10-22T12:59:01.216Z"
+    },
+    {
+      "id": "mem-1792673941216-e8tvii",
+      "content": "Core Tech Stack: Highly skilled in React.js (9/10), Tailwind CSS (9/10), Next.js (8/10), Node.js (8/10), TypeScript (8/10), MongoDB (7/10), PostgreSQL (6/10), React Native (6/10).",
+      "category": "skills_interests",
+      "source": "ai_inferred",
+      "pinned": false,
+      "createdAt": "2026-10-22T12:59:01.216Z",
+      "updatedAt": "2026-10-22T12:59:01.216Z"
+    },
+    {
+      "id": "mem-1792673941216-baylfw",
+      "content": "Experience: 2 years of practical software engineering experience as a Full Stack Engineer (junior-level seniority).",
+      "category": "experience",
+      "source": "ai_inferred",
+      "pinned": true,
+      "createdAt": "2026-10-22T12:59:01.216Z",
+      "updatedAt": "2026-10-22T12:59:01.216Z"
+    },
+    {
+      "id": "mem-1792673941216-az1a2t",
+      "content": "Background: Based in Dhaka, Bangladesh. Education: B.Sc. in Computer Science & Engineering from Leading University (GPA: 3.75 / 4.00).",
+      "category": "background",
+      "source": "ai_inferred",
+      "pinned": true,
+      "createdAt": "2026-10-22T12:59:01.216Z",
+      "updatedAt": "2026-10-22T12:59:01.216Z"
+    }
+  ],
+  "lastUpdated": "2026-10-22T13:04:10.691Z"
+}
