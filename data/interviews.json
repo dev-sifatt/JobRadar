@@ -1,5 +1,367 @@
 [
   {
+    "id": "int-1792906465101-c247k",
+    "createdAt": "2026-10-25T05:34:25.101Z",
+    "target": {
+      "type": "job_link",
+      "jobTitle": "Software Engineer",
+      "company": "Tech Company",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "System Design",
+        "REST APIs"
+      ],
+      "seniorityLevel": "mid",
+      "totalQuestions": 10,
+      "persona": "friendly_lead"
+    },
+    "status": "completed",
+    "currentQuestionIndex": 2,
+    "totalQuestions": 10,
+    "exchanges": [
+      {
+        "question": {
+          "id": "q-1-1792906465101",
+          "index": 1,
+          "phase": "introduction",
+          "phaseLabel": "Introduction & Warm-up",
+          "questionText": "Could you briefly introduce yourself and share what initially drew you to software engineering, highlighting some of the full-stack work you've been doing recently?",
+          "focusArea": "Professional Background & Role Alignment"
+        },
+        "candidateAnswer": "Okay I'm super and recently I have been working on a full stack web application also on the mobile side that is  Wait organization application like it any medicine app  I mean telemedicine app",
+        "timestamp": "2026-10-25T05:34:25.101Z",
+        "clarifications": [
+          {
+            "candidateQuery": "Can you please uh speak the question again",
+            "interviewerReply": "No problem at all! Let me rephrase that for you.",
+            "updatedQuestion": "Could you briefly introduce yourself and share what initially drew you to software engineering, highlighting some of the full-stack work you've been doing recently?",
+            "timestamp": "2026-10-25T05:35:00.887Z"
+          }
+        ],
+        "audioDurationSeconds": 25,
+        "evaluation": {
+          "score": 4,
+          "verdict": "Needs Improvement",
+          "strengths": [
+            "Mentioned working on a full-stack telemedicine application"
+          ],
+          "improvements": [
+            "Structure the introduction professionally",
+            "Avoid disorganized phrasing and self-corrections mid-sentence"
+          ],
+          "idealAnswer": "Hi, I'm a software engineer with over X years of experience specializing in full-stack web and mobile development. Recently, I've been building a telemedicine application using React, TypeScript, and Next.js, focusing on scalable REST APIs and seamless cross-platform user experiences."
+        }
+      },
+      {
+        "question": {
+          "id": "q-2-1792906550112",
+          "index": 2,
+          "phase": "experience",
+          "phaseLabel": "Background & Past Projects",
+          "questionText": "A telemedicine app sounds really interesting, especially dealing with both web and mobile components. Since you mentioned working full-stack on that, could you walk me through the core tech stack you used for it and how you handled data communication between the frontend and backend?",
+          "focusArea": "Full-stack architecture, API integration, React/Next.js/Node.js experience",
+          "followUpContext": "Candidate mentioned working on a telemedicine app combining web and mobile, so I want to explore their architectural choices and tech stack familiarity."
+        },
+        "candidateAnswer": "",
+        "timestamp": "2026-10-25T05:35:50.112Z",
+        "evaluation": {
+          "score": 0,
+          "verdict": "Needs Improvement",
+          "strengths": [
+            "None (No response provided)"
+          ],
+          "improvements": [
+            "Provide a complete answer detailing the tech stack and data flow between frontend and backend"
+          ],
+          "idealAnswer": "For the telemedicine app, we used Next.js and React on the frontend with TypeScript for type safety, coupled with a Node.js backend. Data communication was handled via REST APIs and WebSockets for real-time video consultations and chat features."
+        }
+      }
+    ],
+    "overallScore": 5,
+    "hiringVerdict": "No Hire",
+    "executiveSummary": "The candidate completed only 2 out of the 10 planned questions and failed to provide an answer for the second question, resulting in an incomplete interview. The initial introduction was disorganized and lacked professional polish, making it impossible to evaluate their actual proficiency for a mid-level engineering role.",
+    "categoryBreakdown": {
+      "technicalAccuracy": 10,
+      "communicationClarity": 15,
+      "problemSolving": 10,
+      "experienceDepth": 10,
+      "behavioralCulture": 20
+    },
+    "keyStrengths": [
+      "Attempted to engage with the initial introduction question",
+      "Mentioned domain experience working on a telemedicine application"
+    ],
+    "criticalGaps": [
+      "Incomplete interview session, answering only 1 out of 10 planned questions with a substantive response",
+      "Poor communication clarity and disjointed sentence structure in the only provided answer",
+      "Complete lack of demonstrated technical depth in React, TypeScript, Next.js, and system design due to lack of responses"
+    ],
+    "roadmap": [
+      {
+        "topic": "Interview Preparation & Completion",
+        "priority": "High",
+        "recommendation": "Ensure readiness to complete full interview loops and practice articulating past projects concisely using the STAR method."
+      },
+      {
+        "topic": "Technical Communication",
+        "priority": "High",
+        "recommendation": "Work on structuring professional introductions and technical explanations clearly without conversational filler."
+      }
+    ],
+    "completedAt": "2026-10-25T05:36:22.299Z"
+  },
+  {
+    "id": "int-1792905969218-o86ak",
+    "createdAt": "2026-10-25T05:26:09.218Z",
+    "target": {
+      "type": "job_link",
+      "jobTitle": "Software Engineer",
+      "company": "Tech Company",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "System Design",
+        "REST APIs"
+      ],
+      "seniorityLevel": "mid",
+      "totalQuestions": 10,
+      "persona": "friendly_lead"
+    },
+    "status": "completed",
+    "currentQuestionIndex": 1,
+    "totalQuestions": 10,
+    "exchanges": [
+      {
+        "question": {
+          "id": "q-1-1792905969218",
+          "index": 1,
+          "phase": "introduction",
+          "phaseLabel": "Introduction & Warm-up",
+          "questionText": "Hey there! I'm Alex, the Engineering Lead here. It's great to meet you, and thanks for taking the time to chat with us today about the Software Engineer role. To kick things off, could you briefly introduce yourself and highlight a couple of projects or experiences from your background that you feel make you a great fit for this position?",
+          "focusArea": "Professional Background & Role Alignment"
+        },
+        "candidateAnswer": "",
+        "timestamp": "2026-10-25T05:26:09.218Z",
+        "evaluation": {
+          "score": 0,
+          "verdict": "Needs Improvement",
+          "strengths": [
+            "None (No response provided)"
+          ],
+          "improvements": [
+            "Provide a verbal or written answer to demonstrate technical and communication readiness."
+          ],
+          "idealAnswer": "For this Software Engineer position at Tech Company, an effective response directly answers the question with structured reasoning, architectural depth, and specific technical experience."
+        }
+      }
+    ],
+    "overallScore": 0,
+    "hiringVerdict": "No Hire",
+    "executiveSummary": "The mock interview was concluded without any submitted answers. Without responses to the interview questions, technical competence, problem-solving, and communication skills could not be evaluated.",
+    "categoryBreakdown": {
+      "technicalAccuracy": 0,
+      "communicationClarity": 0,
+      "problemSolving": 0,
+      "experienceDepth": 0,
+      "behavioralCulture": 0
+    },
+    "keyStrengths": [
+      "Session initiated"
+    ],
+    "criticalGaps": [
+      "Candidate exited or submitted the interview without answering any questions"
+    ],
+    "roadmap": [
+      {
+        "topic": "Verbal Mock Interview Practice",
+        "priority": "High",
+        "recommendation": "Practice speaking your answers aloud into the microphone or typing responses to complete a full session and receive actionable AI scoring."
+      }
+    ],
+    "completedAt": "2026-10-25T05:27:00.876Z"
+  },
+  {
+    "id": "int-1792905965488-wsoyt",
+    "createdAt": "2026-10-25T05:26:05.488Z",
+    "target": {
+      "type": "job_link",
+      "jobTitle": "Software Engineer",
+      "company": "Tech Company",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "System Design",
+        "REST APIs"
+      ],
+      "seniorityLevel": "mid",
+      "totalQuestions": 10,
+      "persona": "friendly_lead"
+    },
+    "status": "in_progress",
+    "currentQuestionIndex": 1,
+    "totalQuestions": 10,
+    "exchanges": [
+      {
+        "question": {
+          "id": "q-1-1792905965488",
+          "index": 1,
+          "phase": "introduction",
+          "phaseLabel": "Introduction & Warm-up",
+          "questionText": "Hi there! I'm Alex Vance, the Engineering Lead here at Tech Company. It's a pleasure to meet you. To kick things off, could you give me a brief walkthrough of your journey as a developer over the last couple of years and tell me what specifically excites you about transitioning into this Software Engineer role with us?",
+          "focusArea": "Professional Background & Role Alignment"
+        },
+        "candidateAnswer": "",
+        "timestamp": "2026-10-25T05:26:05.488Z"
+      }
+    ]
+  },
+  {
+    "id": "int-1792905689368-rstmi",
+    "createdAt": "2026-10-25T05:21:29.369Z",
+    "target": {
+      "type": "job_link",
+      "jobTitle": "Software Engineer",
+      "company": "Tech Company",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "System Design",
+        "REST APIs"
+      ],
+      "seniorityLevel": "mid",
+      "totalQuestions": 10,
+      "persona": "friendly_lead"
+    },
+    "status": "completed",
+    "currentQuestionIndex": 1,
+    "totalQuestions": 10,
+    "exchanges": [
+      {
+        "question": {
+          "id": "q-1-1792905689368",
+          "index": 1,
+          "phase": "introduction",
+          "phaseLabel": "Introduction & Warm-up",
+          "questionText": "Hi there! I'm Alex Vance, the Engineering Lead here at Tech Company. It's great to meet you. To kick things off, could you walk me through your journey as a developer over the last two years and share what specifically excites you about moving into this Software Engineer role with us?",
+          "focusArea": "Professional Background & Role Alignment"
+        },
+        "candidateAnswer": "",
+        "timestamp": "2026-10-25T05:21:29.369Z",
+        "evaluation": {
+          "score": 0,
+          "verdict": "Needs Improvement",
+          "strengths": [
+            "None (No response provided)"
+          ],
+          "improvements": [
+            "Provide a verbal or written answer to demonstrate technical and communication readiness."
+          ],
+          "idealAnswer": "For this Software Engineer position at Tech Company, an effective response directly answers the question with structured reasoning, architectural depth, and specific technical experience."
+        }
+      }
+    ],
+    "overallScore": 0,
+    "hiringVerdict": "No Hire",
+    "executiveSummary": "The mock interview was concluded without any submitted answers. Without responses to the interview questions, technical competence, problem-solving, and communication skills could not be evaluated.",
+    "categoryBreakdown": {
+      "technicalAccuracy": 0,
+      "communicationClarity": 0,
+      "problemSolving": 0,
+      "experienceDepth": 0,
+      "behavioralCulture": 0
+    },
+    "keyStrengths": [
+      "Session initiated"
+    ],
+    "criticalGaps": [
+      "Candidate exited or submitted the interview without answering any questions"
+    ],
+    "roadmap": [
+      {
+        "topic": "Verbal Mock Interview Practice",
+        "priority": "High",
+        "recommendation": "Practice speaking your answers aloud into the microphone or typing responses to complete a full session and receive actionable AI scoring."
+      }
+    ],
+    "completedAt": "2026-10-25T05:22:18.695Z"
+  },
+  {
+    "id": "int-1792905300840-xr1ec",
+    "createdAt": "2026-10-25T05:15:00.840Z",
+    "target": {
+      "type": "job_description",
+      "jobTitle": "React & Next.js Developer",
+      "company": "Interlink Technologies Ltd.",
+      "jobDescription": "We are seeking some talented and motivated React & Next.js Developer with 2-3 years of professional experience to join our team. The ideal candidate should have strong proficiency in front-end development and experience working with Docker and microservices-based backends. You'll be responsible for building modern, performant, and maintainable user interfaces for our web applications ...",
+      "jobUrl": "https://jobs.bdjobs.com/jobdetails/?id=1442987",
+      "skills": [
+        "React.js",
+        "Next.js",
+        "Docker"
+      ],
+      "seniorityLevel": "mid",
+      "totalQuestions": 10,
+      "persona": "friendly_lead"
+    },
+    "status": "completed",
+    "currentQuestionIndex": 1,
+    "totalQuestions": 10,
+    "exchanges": [
+      {
+        "question": {
+          "id": "q-1-1792905300840",
+          "index": 1,
+          "phase": "introduction",
+          "phaseLabel": "Introduction & Warm-up",
+          "questionText": "Hi there! I'm Alex Vance, the Engineering Lead here at Interlink Technologies. It's a pleasure to meet you. To kick things off, could you walk me through your journey as a developer over the last couple of years and tell me what specifically draws you to a React and Next.js-focused role with us?",
+          "focusArea": "Professional Background & Role Alignment"
+        },
+        "candidateAnswer": "",
+        "timestamp": "2026-10-25T05:15:00.840Z",
+        "evaluation": {
+          "score": 0,
+          "verdict": "Needs Improvement",
+          "strengths": [
+            "None (No response provided)"
+          ],
+          "improvements": [
+            "Provide a verbal or written answer to demonstrate technical and communication readiness."
+          ],
+          "idealAnswer": "For this React & Next.js Developer position at Interlink Technologies Ltd., an effective response directly answers the question with structured reasoning, architectural depth, and specific technical experience."
+        }
+      }
+    ],
+    "overallScore": 0,
+    "hiringVerdict": "No Hire",
+    "executiveSummary": "The mock interview was concluded without any submitted answers. Without responses to the interview questions, technical competence, problem-solving, and communication skills could not be evaluated.",
+    "categoryBreakdown": {
+      "technicalAccuracy": 0,
+      "communicationClarity": 0,
+      "problemSolving": 0,
+      "experienceDepth": 0,
+      "behavioralCulture": 0
+    },
+    "keyStrengths": [
+      "Session initiated"
+    ],
+    "criticalGaps": [
+      "Candidate exited or submitted the interview without answering any questions"
+    ],
+    "roadmap": [
+      {
+        "topic": "Verbal Mock Interview Practice",
+        "priority": "High",
+        "recommendation": "Practice speaking your answers aloud into the microphone or typing responses to complete a full session and receive actionable AI scoring."
+      }
+    ],
+    "completedAt": "2026-10-25T05:18:10.708Z"
+  },
+  {
     "id": "int-1792903300349-vmgz1",
     "createdAt": "2026-10-25T04:41:40.350Z",
     "target": {
@@ -17,7 +379,7 @@
       "totalQuestions": 10,
       "persona": "friendly_lead"
     },
-    "status": "in_progress",
+    "status": "completed",
     "currentQuestionIndex": 1,
     "totalQuestions": 10,
     "exchanges": [
@@ -31,9 +393,47 @@
           "focusArea": "Professional Background & Role Alignment"
         },
         "candidateAnswer": "",
-        "timestamp": "2026-10-25T04:41:40.350Z"
+        "timestamp": "2026-10-25T04:41:40.350Z",
+        "evaluation": {
+          "score": 0,
+          "verdict": "No Hire",
+          "strengths": [
+            "N/A",
+            "N/A"
+          ],
+          "improvements": [
+            "Provide a structured response covering your recent professional experience.",
+            "Connect your specific technical expertise in React/Node.js to the business value you can bring to Optimizely."
+          ],
+          "idealAnswer": "Over the last two years, I’ve focused on building scalable frontend architectures using React and Next.js, specifically reducing page load times by 30% at my previous firm. My backend experience with Node.js allows me to bridge the gap between API design and UI implementation, which aligns perfectly with Optimizely’s need for full-stack proficiency in their experimentation platform."
+        }
       }
-    ]
+    ],
+    "overallScore": 0,
+    "hiringVerdict": "No Hire",
+    "executiveSummary": "The candidate failed to provide any response to the introductory question, rendering the interview impossible to evaluate. A Software Engineer II candidate must demonstrate professional readiness and communication skills, both of which were absent in this interaction.",
+    "categoryBreakdown": {
+      "technicalAccuracy": 0,
+      "communicationClarity": 0,
+      "problemSolving": 0,
+      "experienceDepth": 0,
+      "behavioralCulture": 0
+    },
+    "keyStrengths": [
+      "None identified due to lack of response."
+    ],
+    "criticalGaps": [
+      "Complete lack of engagement or response to the opening question.",
+      "Failure to demonstrate professional communication or interest in the role."
+    ],
+    "roadmap": [
+      {
+        "topic": "Interview Preparation & Engagement",
+        "priority": "High",
+        "recommendation": "Ensure you are prepared to articulate your professional narrative clearly. Practice the 'Tell me about yourself' framework (Past, Present, Future) to ensure you can confidently open any interview."
+      }
+    ],
+    "completedAt": "2026-10-25T04:45:29.896Z"
   },
   {
     "id": "int-1792902335870-w1nlq",
