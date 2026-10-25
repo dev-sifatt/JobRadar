@@ -1,5 +1,228 @@
 [
   {
+    "id": "int-1792928097545-uj2ng",
+    "createdAt": "2026-10-25T11:34:57.545Z",
+    "target": {
+      "type": "job_link",
+      "jobTitle": "Software Engineer",
+      "company": "Tech Company",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "System Design",
+        "REST APIs"
+      ],
+      "seniorityLevel": "mid",
+      "totalQuestions": 10,
+      "persona": "friendly_lead"
+    },
+    "status": "completed",
+    "currentQuestionIndex": 2,
+    "totalQuestions": 10,
+    "exchanges": [
+      {
+        "question": {
+          "id": "q-1-1792928097545",
+          "index": 1,
+          "phase": "introduction",
+          "phaseLabel": "Introduction & Warm-up",
+          "questionText": "Hey Alex, great to meet you! I'm Alex Vance, the Engineering Lead here. To kick things off, I'd love to hear a bit about your journey in software engineering so far and what specifically drew you to this Software Engineer role with us.",
+          "focusArea": "Professional Background & Role Alignment"
+        },
+        "candidateAnswer": "I am interested in  Software engineering for the last few years  I think software is an important day-to-day life used for every people so I thought that there is a large user base for software so I thought software engineering would be my career for the last two years I am been working on a software company  Um There I have wired with front-end backend and also mobile devices",
+        "timestamp": "2026-10-25T11:34:57.545Z",
+        "audioDurationSeconds": 38,
+        "evaluation": {
+          "score": 4,
+          "verdict": "Needs Improvement",
+          "strengths": [
+            "Identified general experience working across frontend, backend, and mobile."
+          ],
+          "improvements": [
+            "Answer was disjointed and lacked professional delivery.",
+            "Failed to clearly articulate what specifically drew them to the role at the target company."
+          ],
+          "idealAnswer": "I have spent the last two years working as a software engineer focusing on full-stack development, specifically building scalable web applications with React and TypeScript. I am drawn to this role because of your company's focus on high-performance user experiences and the opportunity to scale impactful products."
+        }
+      },
+      {
+        "question": {
+          "id": "q-2-1792928169023",
+          "index": 2,
+          "phase": "experience",
+          "phaseLabel": "Background & Past Projects",
+          "questionText": "It's great that you've got experience touching both frontend, backend, and even mobile devices over the last couple of years! Since you mentioned working across the stack, could you tell me about a specific feature or project at your current company where you used React or TypeScript, and walk me through your part in building it?",
+          "focusArea": "React, TypeScript, and Full-Stack Project Experience",
+          "followUpContext": "Acknowledging their full-stack and mobile background, and asking for a concrete project example using their core frontend stack."
+        },
+        "candidateAnswer": "",
+        "timestamp": "2026-10-25T11:36:09.023Z",
+        "evaluation": {
+          "score": 0,
+          "verdict": "Needs Improvement",
+          "strengths": [
+            "None (No response provided)"
+          ],
+          "improvements": [
+            "No answer provided for the question."
+          ],
+          "idealAnswer": "In my previous role, I led the frontend implementation of a real-time dashboard using React, TypeScript, and Next.js. I designed custom hooks for state management and strictly typed API responses to ensure type safety across the application."
+        }
+      }
+    ],
+    "overallScore": 5,
+    "hiringVerdict": "No Hire",
+    "executiveSummary": "The candidate completed only 2 out of 10 planned interview questions and failed to provide an answer for the second question. The single provided answer was extremely brief, lacked professional polish, and did not demonstrate the depth expected for a Mid-level Software Engineer role.",
+    "categoryBreakdown": {
+      "technicalAccuracy": 10,
+      "communicationClarity": 15,
+      "problemSolving": 10,
+      "experienceDepth": 10,
+      "behavioralCulture": 15
+    },
+    "keyStrengths": [
+      "Expressed initial interest in software engineering and a user-centric perspective."
+    ],
+    "criticalGaps": [
+      "Incomplete interview session, failing to answer 9 out of 10 questions.",
+      "Lack of substantive technical depth or explanation of past React, TypeScript, and full-stack projects.",
+      "Communication lacked professional structure, conciseness, and clarity."
+    ],
+    "roadmap": [
+      {
+        "topic": "Interview Readiness & Completion",
+        "priority": "High",
+        "recommendation": "Ensure you complete all stages of the interview and practice responding to behavioral and technical prompts with structured examples (e.g., STAR method)."
+      },
+      {
+        "topic": "React and TypeScript Proficiency",
+        "priority": "High",
+        "recommendation": "Prepare specific project walk-throughs highlighting your direct contributions using modern React hooks, TypeScript typing, and architectural decisions."
+      }
+    ],
+    "completedAt": "2026-10-25T11:36:47.205Z"
+  },
+  {
+    "id": "int-1792928096086-nl21r",
+    "createdAt": "2026-10-25T11:34:56.086Z",
+    "target": {
+      "type": "job_link",
+      "jobTitle": "Software Engineer",
+      "company": "Tech Company",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "System Design",
+        "REST APIs"
+      ],
+      "seniorityLevel": "mid",
+      "totalQuestions": 10,
+      "persona": "friendly_lead"
+    },
+    "status": "in_progress",
+    "currentQuestionIndex": 1,
+    "totalQuestions": 10,
+    "exchanges": [
+      {
+        "question": {
+          "id": "q-1-1792928096086",
+          "index": 1,
+          "phase": "introduction",
+          "phaseLabel": "Introduction & Warm-up",
+          "questionText": "Hi Alex, I'm Alex Vance, the Engineering Lead here. Thanks for taking the time to chat with me today! To kick things off, could you briefly introduce yourself and share a bit about what drew you to software engineering and this role?",
+          "focusArea": "Professional Background & Role Alignment"
+        },
+        "candidateAnswer": "",
+        "timestamp": "2026-10-25T11:34:56.086Z"
+      }
+    ]
+  },
+  {
+    "id": "int-1792925592243-b3by0",
+    "createdAt": "2026-10-25T10:53:12.243Z",
+    "target": {
+      "type": "job_link",
+      "jobTitle": "Software Engineer",
+      "company": "Tech Company",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "System Design",
+        "REST APIs"
+      ],
+      "seniorityLevel": "mid",
+      "totalQuestions": 10,
+      "persona": "friendly_lead"
+    },
+    "status": "completed",
+    "currentQuestionIndex": 1,
+    "totalQuestions": 10,
+    "exchanges": [
+      {
+        "question": {
+          "id": "q-1-1792925592243",
+          "index": 1,
+          "phase": "introduction",
+          "phaseLabel": "Introduction & Warm-up",
+          "questionText": "To kick things off, could you briefly introduce yourself and share a bit about your journey in software engineering so far, especially what drew you toward modern web stacks like React and Next.js?",
+          "focusArea": "Professional Background & Role Alignment"
+        },
+        "candidateAnswer": "",
+        "timestamp": "2026-10-25T10:53:12.243Z",
+        "clarifications": [
+          {
+            "candidateQuery": "I am Alex and you are Alex Benz 2?",
+            "interviewerReply": "Haha, close! It's Vance with a V. Sorry if my introduction was a bit quick. I'm just looking to hear a bit about your background and what you've been working on with React and Next.js over the last couple of years.",
+            "updatedQuestion": "To kick things off, could you briefly introduce yourself and share a bit about your journey in software engineering so far, especially what drew you toward modern web stacks like React and Next.js?",
+            "timestamp": "2026-10-25T10:53:56.608Z"
+          }
+        ],
+        "evaluation": {
+          "score": 0,
+          "verdict": "Needs Improvement",
+          "strengths": [
+            "None (No response provided)"
+          ],
+          "improvements": [
+            "Provide a verbal or written answer to demonstrate technical and communication readiness."
+          ],
+          "idealAnswer": "For this Software Engineer position at Tech Company, an effective response directly answers the question with structured reasoning, architectural depth, and specific technical experience."
+        }
+      }
+    ],
+    "activeClarification": {
+      "interviewerReply": "Haha, close! It's Vance with a V. Sorry if my introduction was a bit quick. I'm just looking to hear a bit about your background and what you've been working on with React and Next.js over the last couple of years.",
+      "updatedQuestion": "To kick things off, could you briefly introduce yourself and share a bit about your journey in software engineering so far, especially what drew you toward modern web stacks like React and Next.js?"
+    },
+    "overallScore": 0,
+    "hiringVerdict": "No Hire",
+    "executiveSummary": "The mock interview was concluded without any submitted answers. Without responses to the interview questions, technical competence, problem-solving, and communication skills could not be evaluated.",
+    "categoryBreakdown": {
+      "technicalAccuracy": 0,
+      "communicationClarity": 0,
+      "problemSolving": 0,
+      "experienceDepth": 0,
+      "behavioralCulture": 0
+    },
+    "keyStrengths": [
+      "Session initiated"
+    ],
+    "criticalGaps": [
+      "Candidate exited or submitted the interview without answering any questions"
+    ],
+    "roadmap": [
+      {
+        "topic": "Verbal Mock Interview Practice",
+        "priority": "High",
+        "recommendation": "Practice speaking your answers aloud into the microphone or typing responses to complete a full session and receive actionable AI scoring."
+      }
+    ],
+    "completedAt": "2026-10-25T10:55:03.803Z"
+  },
+  {
     "id": "int-1792906465101-c247k",
     "createdAt": "2026-10-25T05:34:25.101Z",
     "target": {

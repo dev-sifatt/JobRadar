@@ -1,9 +1,9 @@
 {
   "id": "user-default",
-  "name": "Developer Candidate",
-  "title": "Full Stack Engineer",
+  "name": "Alex Morgan",
+  "title": "Full Stack Software Engineer",
   "email": "developer@example.com",
-  "bio": "Software engineer building scalable web applications with React, Next.js, Node.js, and TypeScript.",
+  "bio": "Alex is a Full Stack Software Engineer with 2 years of experience specializing in building scalable web applications using the MERN stack and Next.js. They have a proven track record of delivering end-to-end solutions, including AI-driven platforms and complex e-commerce dashboards.",
   "yearsOfExperience": 2,
   "seniorityLevel": "junior",
   "currentLocation": "Dhaka, Bangladesh",
@@ -28,7 +28,16 @@
     "React Developer",
     "Next.js Developer",
     "Full Stack Engineer",
-    "Software Engineer"
+    "Software Engineer",
+    "Full Stack Software Engineer",
+    "Frontend Engineer",
+    "Node.js Developer",
+    "Web Developer",
+    "Senior AI Engineer",
+    "Senior Python Developer",
+    "Machine Learning Engineer",
+    "NLP Engineer",
+    "AI Backend Engineer"
   ],
   "preferredIndustries": [
     "SaaS",
@@ -54,14 +63,24 @@
   ],
   "education": [
     {
-      "id": "edu-1",
-      "degree": "B.Sc. in Computer Science & Engineering",
-      "institution": "Leading University",
-      "fieldOfStudy": "Software Engineering & Computer Science",
+      "id": "edu-1792907858083-0",
+      "degree": "B.Sc. in Computer Science",
+      "institution": "Not specified",
+      "fieldOfStudy": "Computer Science",
       "startYear": "2020",
       "endYear": "2024",
-      "grade": "3.75 / 4.00",
-      "description": "Focused on Data Structures, Algorithms, Web Engineering, and Distributed Systems."
+      "grade": "Not specified",
+      "description": "Undergraduate degree focusing on core computer science principles and software development."
+    },
+    {
+      "id": "edu-1792907873185-0",
+      "degree": "M.Sc. in Artificial Intelligence",
+      "institution": "Stanford University",
+      "fieldOfStudy": "Artificial Intelligence",
+      "startYear": "2018",
+      "endYear": "2020",
+      "grade": "Not provided",
+      "description": "Advanced graduate studies focusing on AI research and machine learning applications."
     }
   ],
   "qualifications": [
@@ -73,69 +92,196 @@
     }
   ],
   "resume": {
+    "id": "res-1792907723975",
+    "label": "Full Stack Engineer Resume",
+    "targetTitle": "Full Stack Engineer",
     "fileName": "Manual Resume Profile",
     "fileSize": 366,
     "uploadedAt": "2026-10-22T12:30:46.840Z",
-    "extractedText": "Alex Morgan - Full Stack Software Engineer\nLocation: Dhaka, Bangladesh\nEducation: B.Sc. in Computer Science (2020-2024)\nExperience: 2 years building React, Next.js, and Node.js web applications.\nProjects: Built JobRadar AI platform, E-commerce dashboard with MongoDB and PostgreSQL.\nSkills: React, Next.js, TypeScript, Tailwind CSS, Node.js, MongoDB, Git, REST APIs."
+    "extractedText": "Alex Morgan - Full Stack Software Engineer\nLocation: Dhaka, Bangladesh\nEducation: B.Sc. in Computer Science (2020-2024)\nExperience: 2 years building React, Next.js, and Node.js web applications.\nProjects: Built JobRadar AI platform, E-commerce dashboard with MongoDB and PostgreSQL.\nSkills: React, Next.js, TypeScript, Tailwind CSS, Node.js, MongoDB, Git, REST APIs.",
+    "isActive": true,
+    "extractedData": {
+      "name": "Alex Morgan",
+      "title": "Full Stack Software Engineer",
+      "email": "Not provided",
+      "currentLocation": "Dhaka, Bangladesh",
+      "yearsOfExperience": 2,
+      "seniorityLevel": "junior",
+      "skills": [
+        "React.js",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "MongoDB",
+        "PostgreSQL",
+        "Git",
+        "REST APIs"
+      ],
+      "summary": "Alex is a Full Stack Software Engineer with 2 years of experience specializing in building scalable web applications using the MERN and Next.js stack. They have a proven track record of developing complex projects, including AI-driven platforms and e-commerce dashboards, with a strong focus on modern frontend and backend integration."
+    }
   },
   "noticePeriod": "Immediate / 2 weeks",
   "skills": [
     {
-      "id": "sk-1",
+      "id": "sk-1792907858083-0",
       "name": "React.js",
       "confidence": 9,
       "category": "Frontend",
       "sortOrder": 1
     },
     {
-      "id": "sk-2",
+      "id": "sk-1792907858083-1",
       "name": "Next.js",
-      "confidence": 8,
+      "confidence": 9,
       "category": "Frontend",
       "sortOrder": 2
     },
     {
-      "id": "sk-3",
-      "name": "Node.js",
-      "confidence": 8,
-      "category": "Backend",
-      "sortOrder": 3
-    },
-    {
-      "id": "sk-4",
+      "id": "sk-1792907858083-2",
       "name": "TypeScript",
       "confidence": 8,
       "category": "Language",
+      "sortOrder": 3
+    },
+    {
+      "id": "sk-1792907858083-3",
+      "name": "Tailwind CSS",
+      "confidence": 8,
+      "category": "Frontend",
       "sortOrder": 4
     },
     {
-      "id": "sk-5",
-      "name": "MongoDB",
-      "confidence": 7,
-      "category": "Database",
+      "id": "sk-1792907858083-4",
+      "name": "Node.js",
+      "confidence": 8,
+      "category": "Backend",
       "sortOrder": 5
     },
     {
-      "id": "sk-6",
-      "name": "PostgreSQL",
-      "confidence": 6,
+      "id": "sk-1792907858083-5",
+      "name": "MongoDB",
+      "confidence": 8,
       "category": "Database",
       "sortOrder": 6
     },
     {
-      "id": "sk-7",
-      "name": "React Native",
-      "confidence": 6,
-      "category": "Mobile",
+      "id": "sk-1792907858083-6",
+      "name": "PostgreSQL",
+      "confidence": 7,
+      "category": "Database",
       "sortOrder": 7
     },
     {
-      "id": "sk-8",
-      "name": "Tailwind CSS",
-      "confidence": 9,
-      "category": "Frontend",
+      "id": "sk-1792907858083-7",
+      "name": "Git",
+      "confidence": 8,
+      "category": "DevOps",
       "sortOrder": 8
+    },
+    {
+      "id": "sk-1792907858083-8",
+      "name": "REST APIs",
+      "confidence": 8,
+      "category": "Backend",
+      "sortOrder": 9
+    },
+    {
+      "id": "sk-1792907873185-0-dd7",
+      "name": "Python",
+      "confidence": 10,
+      "category": "Language",
+      "sortOrder": 10
+    },
+    {
+      "id": "sk-1792907873185-1-3c3",
+      "name": "PyTorch",
+      "confidence": 9,
+      "category": "AI / ML",
+      "sortOrder": 11
+    },
+    {
+      "id": "sk-1792907873185-2-nwn",
+      "name": "LangChain",
+      "confidence": 9,
+      "category": "AI / ML",
+      "sortOrder": 12
+    },
+    {
+      "id": "sk-1792907873185-3-6ef",
+      "name": "FastAPI",
+      "confidence": 9,
+      "category": "Backend",
+      "sortOrder": 13
+    },
+    {
+      "id": "sk-1792907873185-4-zon",
+      "name": "OpenAI APIs",
+      "confidence": 9,
+      "category": "AI / ML",
+      "sortOrder": 14
+    },
+    {
+      "id": "sk-1792907873185-5-380",
+      "name": "NLP",
+      "confidence": 9,
+      "category": "AI / ML",
+      "sortOrder": 15
+    },
+    {
+      "id": "sk-1792907873185-6-hbn",
+      "name": "RAG",
+      "confidence": 9,
+      "category": "AI / ML",
+      "sortOrder": 16
+    },
+    {
+      "id": "sk-1792907873185-7-pi8",
+      "name": "Docker",
+      "confidence": 8,
+      "category": "DevOps",
+      "sortOrder": 17
+    },
+    {
+      "id": "sk-1792907873185-9-0aa",
+      "name": "AWS",
+      "confidence": 8,
+      "category": "DevOps",
+      "sortOrder": 19
     }
   ],
-  "updatedAt": "2026-10-22T12:53:18.933Z"
+  "updatedAt": "2026-10-25T05:58:18.047Z",
+  "resumes": [
+    {
+      "id": "res-1792907723975",
+      "label": "Full Stack Engineer Resume",
+      "targetTitle": "Full Stack Engineer",
+      "fileName": "Manual Resume Profile",
+      "fileSize": 366,
+      "uploadedAt": "2026-10-22T12:30:46.840Z",
+      "extractedText": "Alex Morgan - Full Stack Software Engineer\nLocation: Dhaka, Bangladesh\nEducation: B.Sc. in Computer Science (2020-2024)\nExperience: 2 years building React, Next.js, and Node.js web applications.\nProjects: Built JobRadar AI platform, E-commerce dashboard with MongoDB and PostgreSQL.\nSkills: React, Next.js, TypeScript, Tailwind CSS, Node.js, MongoDB, Git, REST APIs.",
+      "isActive": true,
+      "extractedData": {
+        "name": "Alex Morgan",
+        "title": "Full Stack Software Engineer",
+        "email": "Not provided",
+        "currentLocation": "Dhaka, Bangladesh",
+        "yearsOfExperience": 2,
+        "seniorityLevel": "junior",
+        "skills": [
+          "React.js",
+          "Next.js",
+          "TypeScript",
+          "Tailwind CSS",
+          "Node.js",
+          "MongoDB",
+          "PostgreSQL",
+          "Git",
+          "REST APIs"
+        ],
+        "summary": "Alex is a Full Stack Software Engineer with 2 years of experience specializing in building scalable web applications using the MERN and Next.js stack. They have a proven track record of developing complex projects, including AI-driven platforms and e-commerce dashboards, with a strong focus on modern frontend and backend integration."
+      }
+    }
+  ],
+  "activeResumeId": "res-1792907723975"
 }
