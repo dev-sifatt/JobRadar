@@ -1,0 +1,424 @@
+[
+  {
+    "id": "int-1792900347054-czmib",
+    "createdAt": "2026-10-25T03:52:27.055Z",
+    "target": {
+      "type": "job_link",
+      "jobTitle": "Software Engineer II",
+      "company": "Optimizely",
+      "jobDescription": "Verified LinkedIn opening: Software Engineer II at Optimizely (Dhaka, Dhaka, Bangladesh). Direct active circular posted on LinkedIn. Click Apply to view full job description and submit application directly on LinkedIn.",
+      "jobUrl": "https://bd.linkedin.com/jobs/view/software-engineer-ii-at-optimizely-4451640599",
+      "skills": [
+        "React.js",
+        "Next.js",
+        "Node.js"
+      ],
+      "seniorityLevel": "mid",
+      "totalQuestions": 10,
+      "persona": "friendly_lead"
+    },
+    "status": "completed",
+    "currentQuestionIndex": 10,
+    "totalQuestions": 10,
+    "exchanges": [
+      {
+        "question": {
+          "id": "q-1-1792900347054",
+          "index": 1,
+          "phase": "introduction",
+          "phaseLabel": "Introduction & Warm-up",
+          "questionText": "Hey there! I'm Alex, the Engineering Lead here at Optimizely. Great to meet you, and thanks for taking the time to chat with us today. To kick things off, why don't you tell me a bit about your background as a Full Stack Engineer and what caught your eye about this Software Engineer II role?",
+          "focusArea": "Professional Background & Role Alignment"
+        },
+        "candidateAnswer": "Uh I'm working for the last two years at a software company in neovotec limited and  Then I move to another company  Uh then  And suddenly the job post of optimizedly I put that on LinkedIn and I always wanted to join a multinational company like opiniously where I can grow my career and work with senior Engineers so that I can  Improve my skills and abilities so I update for the job and I think that the job post the software engine to roll in the job description perfectly matches with me so I have that for the job  So I applied for the job",
+        "timestamp": "2026-10-25T03:52:27.055Z",
+        "audioDurationSeconds": 61,
+        "evaluation": {
+          "score": 3,
+          "verdict": "Poor",
+          "strengths": [
+            "Expressed enthusiasm for joining a multinational company to grow.",
+            "Acknowledged the job description match."
+          ],
+          "improvements": [
+            "Delivery was disjointed and filled with filler words.",
+            "Failed to articulate a structured professional background."
+          ],
+          "idealAnswer": "I've spent the last two years working as a Full Stack Engineer at Neovotec, building scalable web applications using React, Next.js, and Node.js. What caught my eye about the Software Engineer II role at Optimizely is the opportunity to work on high-impact experimentation platforms alongside senior engineers while helping scale modern web architectures."
+        }
+      },
+      {
+        "question": {
+          "id": "q-2-1792900515778",
+          "index": 2,
+          "phase": "experience",
+          "phaseLabel": "Background & Past Projects",
+          "questionText": "It's great to have you here, and it sounds like you've already picked up some solid hands-on experience over the last couple of years across those companies. Since you've been working as a Full Stack Engineer, could you walk me through a specific web project you built recently where you used both React or Next.js on the frontend and Node.js on the backend, highlighting your main responsibilities?",
+          "focusArea": "Past project architecture and full-stack responsibilities",
+          "followUpContext": "Acknowledged their 2-year background and current transition to prompt a detailed walkthrough of a relevant full-stack project."
+        },
+        "candidateAnswer": "Recently I have worked on a project called costly  Multiple types of user can connect  And it's mainly a veterinary  Uh literinary  Platform where any pet owners can book any dopros online the doctors might be in a paid organization or a good hospital or they can be also independent there might be stops in that  In  Vietnary organization of the hospital and the part I did was I built I work in the Edmonton which was the web project that was completely built on the next chess and the back end was done using the nurtures of the express chairs  And I have done a significant part of it  And  My main responsibility where building  Some main features like the two main features I have worked on the whole Commerce system on the platform and the  Whatever that is  Um and  The chair system  Uh so yeah there's my part  By the way I have also worked on the mobile application to demand those features also  On the mobile application  To implement those features also",
+        "timestamp": "2026-10-25T03:55:15.778Z",
+        "audioDurationSeconds": 120,
+        "evaluation": {
+          "score": 4,
+          "verdict": "Below Expectations",
+          "strengths": [
+            "Identified the tech stack used (Next.js, Node.js/Express).",
+            "Mentioned specific domain features like e-commerce and chat."
+          ],
+          "improvements": [
+            "Speech was disorganized with multiple transcription artifacts and unclear phrasing.",
+            "Lacked specific architectural details on how frontend and backend communicated."
+          ],
+          "idealAnswer": "Recently, I worked on a veterinary telemedicine and e-commerce platform. On the frontend, I used Next.js to build the user portal, product catalogs, and real-time chat, while the backend was powered by Node.js and Express to handle secure bookings, payments, and messaging."
+        }
+      },
+      {
+        "question": {
+          "id": "q-3-1792900661137",
+          "index": 3,
+          "phase": "experience",
+          "phaseLabel": "Background & Past Projects",
+          "questionText": "That sounds like a pretty comprehensive platform with the e-commerce and chat features! Since you mentioned working on the e-commerce system using Next.js and Node.js, how did you handle state management and data fetching on the frontend when dealing with the shopping cart and product catalog?",
+          "focusArea": "Next.js data fetching, state management, and component architecture",
+          "followUpContext": "Probing deeper into the e-commerce feature they mentioned in their previous project overview to understand their frontend implementation choices."
+        },
+        "candidateAnswer": "I used multiple end models and mostly I did agently work so I didn't have to write all the ports by myself here I mostly did those things and I just reviewed the code",
+        "timestamp": "2026-10-25T03:57:41.137Z",
+        "audioDurationSeconds": 17,
+        "evaluation": {
+          "score": 1,
+          "verdict": "Fail",
+          "strengths": [
+            "Honest about using tooling."
+          ],
+          "improvements": [
+            "Failed to explain how state management or data fetching was actually implemented.",
+            "Relying entirely on AI code generation without personal understanding is unacceptable for a Mid-level engineer."
+          ],
+          "idealAnswer": "For the shopping cart and product catalog, I used React Context and React Query for server-state caching and synchronization. This allowed us to efficiently manage cart state locally while keeping product data fresh from the Next.js API routes."
+        }
+      },
+      {
+        "question": {
+          "id": "q-4-1792900703321",
+          "index": 4,
+          "phase": "technical_core",
+          "phaseLabel": "Core Technical Deep Dive",
+          "questionText": "Ah, gotcha—so you leaned a bit on AI tools and code generation, and spent a good chunk of your time doing code reviews and integration. When you were reviewing or working with those Next.js pages and API routes interacting with your Node.js backend, how did you manage error handling and loading states for data fetching to ensure a smooth user experience?",
+          "focusArea": "Next.js data fetching, error boundaries, and loading states",
+          "followUpContext": "Candidate mentioned using AI generation tools and code review for the Next.js/Node.js project; following up on practical implementation details like error handling."
+        },
+        "candidateAnswer": "I don't know  Yeah I did all of that  The AI model did all of that",
+        "timestamp": "2026-10-25T03:58:23.322Z",
+        "audioDurationSeconds": 18,
+        "evaluation": {
+          "score": 1,
+          "verdict": "Fail",
+          "strengths": [
+            "Directness in response."
+          ],
+          "improvements": [
+            "Demonstrated zero knowledge of Next.js error boundaries, loading states, or API error handling.",
+            "Stated that the AI model did all the work."
+          ],
+          "idealAnswer": "We implemented loading states using Next.js suspense boundaries and placeholder skeletons for better UX. For error handling, we used React Error Boundaries on the client side combined with standardized JSON error responses from the Node.js API routes."
+        }
+      },
+      {
+        "question": {
+          "id": "q-5-1792900754568",
+          "index": 5,
+          "phase": "technical_core",
+          "phaseLabel": "Core Technical Deep Dive",
+          "questionText": "Hey, I appreciate the honesty about leaning on AI tools—they're definitely great for productivity! But when an AI generates code or when things inevitably break in production, we still need to know how to fix it. Let's look at React specifically: how do you typically approach debugging a performance bottleneck, like an unnecessary re-render in a complex component tree?",
+          "focusArea": "React.js performance debugging and re-renders",
+          "followUpContext": "The candidate relied heavily on AI-generated code, so shifting to a fundamental React debugging and performance concept to verify core hands-on understanding."
+        },
+        "candidateAnswer": "Uh I don't do that for importing part anymore  I don't do the coding part anymore",
+        "timestamp": "2026-10-25T03:59:14.569Z",
+        "audioDurationSeconds": 12,
+        "evaluation": {
+          "score": 1,
+          "verdict": "Fail",
+          "strengths": [
+            "Candor regarding current responsibilities."
+          ],
+          "improvements": [
+            "Stated they no longer do coding or performance debugging in React.",
+            "Fails the core technical competency bar for a Software Engineer II role."
+          ],
+          "idealAnswer": "When debugging unnecessary re-renders in React, I typically use the React DevTools Profiler to identify component render counts and durations. I then apply memoization techniques like React.memo, useMemo, or useCallback to prevent redundant computations down the component tree."
+        }
+      },
+      {
+        "question": {
+          "id": "q-6-1792900799279",
+          "index": 6,
+          "phase": "technical_core",
+          "phaseLabel": "Core Technical Deep Dive",
+          "questionText": "Wait, if you're stepping away from the actual coding part, what does your day-to-day engineering role look like now—are you focusing more on architecture, team leadership, or something else?",
+          "focusArea": "Engineering role evolution and hands-on technical involvement",
+          "followUpContext": "Candidate stated they no longer do the coding part, which prompts a clarification on their current responsibilities as a Software Engineer II."
+        },
+        "candidateAnswer": "Yes I mostly focusing on the architecture",
+        "timestamp": "2026-10-25T03:59:59.279Z",
+        "audioDurationSeconds": 5,
+        "evaluation": {
+          "score": 2,
+          "verdict": "Below Expectations",
+          "strengths": [
+            "Confirmed current focus area."
+          ],
+          "improvements": [
+            "Transitioning purely to architecture without hands-on coding foundation at a mid-level is premature.",
+            "Lacks clarity on what architectural deliverables they actually produce."
+          ],
+          "idealAnswer": "My day-to-day focuses on system design, defining API contracts between our Next.js frontend and Node.js microservices, and conducting thorough code reviews to ensure our engineering standards and scalability requirements are met."
+        }
+      },
+      {
+        "question": {
+          "id": "q-7-1792900818922",
+          "index": 7,
+          "phase": "system_design",
+          "phaseLabel": "Architecture & Problem Solving",
+          "questionText": "Focusing purely on architecture is definitely a key part of growing as an engineer. Since you're working a lot with Next.js and Node.js in your stack, how would you design a caching strategy for a high-traffic Next.js application talking to a Node.js backend to minimize database load?",
+          "focusArea": "Caching strategies and architecture in Next.js and Node.js",
+          "followUpContext": "The candidate mentioned they focus mostly on architecture, so this probes their system design and scaling knowledge using their core tech stack."
+        },
+        "candidateAnswer": "Um I'm not sure",
+        "timestamp": "2026-10-25T04:00:18.922Z",
+        "audioDurationSeconds": 4,
+        "evaluation": {
+          "score": 1,
+          "verdict": "Fail",
+          "strengths": [
+            "Admitted lack of knowledge rather than guessing."
+          ],
+          "improvements": [
+            "Unable to propose a basic caching strategy, which is critical for high-traffic Next.js apps.",
+            "Shows a gap in system design fundamentals."
+          ],
+          "idealAnswer": "To minimize database load, I would implement a multi-layered caching strategy using Redis at the Node.js backend layer for frequent database queries, and leverage Next.js ISR (Incremental Static Regeneration) or data cache for static and semi-static pages on the frontend."
+        }
+      },
+      {
+        "question": {
+          "id": "q-8-1792900854039",
+          "index": 8,
+          "phase": "system_design",
+          "phaseLabel": "Architecture & Problem Solving",
+          "questionText": "No worries at all, caching can definitely get tricky with distributed systems! Let's pivot to something a bit more hands-on since you've spent a good amount of time with Node.js—how do you typically structure your error-handling middleware in an Express or Node.js backend to ensure unexpected exceptions don't crash your server while still giving you clear logs for debugging?",
+          "focusArea": "Node.js error handling and middleware architecture",
+          "followUpContext": "Candidate admitted uncertainty on caching, so pivoting to a fundamental backend architecture topic in Node.js to assess practical design skills."
+        },
+        "candidateAnswer": "Okay  I make sure that unexpected Bureau doesn't happen all over my application so I mainly do that I  I think that all their hqss that might happen I throw the errors from  My  From  Of the back end and the series function only does the database redirected operations and nothing else but the controller I tried to cancel it like I sometimes I give a logic like if anything else or the response doesn't come from the service there we will show a customized message I  Make sure that anything don't crash inside my application I throw Europe like that  And obviously  I for debugging I do console log manually and so where is the your",
+        "timestamp": "2026-10-25T04:00:54.039Z",
+        "audioDurationSeconds": 76,
+        "evaluation": {
+          "score": 3,
+          "verdict": "Poor",
+          "strengths": [
+            "Attempted to explain separation of concerns between controllers and services."
+          ],
+          "improvements": [
+            "Error handling approach relied on manual console logs and preventing errors rather than robust middleware structure.",
+            "Lacked understanding of centralized Express error-handling middleware signature (err, req, res, next)."
+          ],
+          "idealAnswer": "In Node.js and Express, I structure error handling using a centralized global error-handling middleware placed at the end of the middleware stack. Services throw custom operational error classes, controllers pass them down via next(err), and the middleware catches them to log structured details via Winston while returning standardized safe responses to the client."
+        }
+      },
+      {
+        "question": {
+          "id": "q-9-1792900957367",
+          "index": 9,
+          "phase": "behavioral",
+          "phaseLabel": "Behavioral & STAR Scenario",
+          "questionText": "分离 and separating concerns between your services and controllers like that makes a lot of sense for keeping things clean. Since you mentioned handling those unexpected errors and debugging manually, can you tell me about a time in a past project when a tricky bug slipped past your checks into production, and how you tracked it down and resolved it under pressure?",
+          "focusArea": "Debugging under pressure and incident resolution",
+          "followUpContext": "Acknowledged their separation of service and controller logic, then transitioned to a behavioral STAR question about handling production bugs and debugging."
+        },
+        "candidateAnswer": "Uh I never placed that kind of things  My senior engineer  Handle those things  Handle those things",
+        "timestamp": "2026-10-25T04:02:37.367Z",
+        "audioDurationSeconds": 16,
+        "evaluation": {
+          "score": 1,
+          "verdict": "Fail",
+          "strengths": [
+            "Acknowledged team support."
+          ],
+          "improvements": [
+            "Showed a complete lack of personal ownership or experience in resolving production incidents.",
+            "Relying entirely on senior engineers for debugging leaves no evidence of independent problem-solving."
+          ],
+          "idealAnswer": "In a past project, an unhandled null reference exception slipped into production due to missing optional chaining on an API response. I jumped in, checked our application monitoring tools to trace the stack trace, wrote a hotfix with proper defensive checks, added a regression test, and deployed it within the hour."
+        }
+      },
+      {
+        "question": {
+          "id": "q-10-1792900998574",
+          "index": 10,
+          "phase": "wrap_up",
+          "phaseLabel": "Wrap-up & Candidate Questions",
+          "questionText": "That makes total sense—having senior folks step in for major production incidents is totally normal when you're growing in your role! Since we're just about wrapping up our time together today, what questions do you have for me about the team, the tech stack here at Optimizely, or our engineering culture?",
+          "focusArea": "Candidate questions and wrap-up",
+          "followUpContext": "Acknowledged their mention of senior support for production incidents and smoothly transitioned into the candidate Q&A phase of the interview."
+        },
+        "candidateAnswer": "What do you expect from me for the last two months if I join this company",
+        "timestamp": "2026-10-25T04:03:18.574Z",
+        "audioDurationSeconds": 10,
+        "evaluation": {
+          "score": 6,
+          "verdict": "Acceptable",
+          "strengths": [
+            "Asked a direct question about onboarding expectations."
+          ],
+          "improvements": [
+            "Could have asked about technical challenges, tech stack specifics, or engineering culture."
+          ],
+          "idealAnswer": "What do the first 30 to 60 days look like for a Software Engineer II joining this team, and what are the key technical milestones you expect me to achieve?"
+        }
+      }
+    ],
+    "overallScore": 12,
+    "hiringVerdict": "No Hire",
+    "executiveSummary": "The candidate demonstrated a severe lack of hands-on technical competency, repeatedly admitting to relying entirely on AI code generation tools for core engineering tasks. Furthermore, the candidate showed an inability to discuss basic web architecture, error handling, performance debugging, or production incidents, which does not meet the baseline requirements for a Mid-level Software Engineer II role at Optimizely.",
+    "categoryBreakdown": {
+      "technicalAccuracy": 10,
+      "communicationClarity": 15,
+      "problemSolving": 10,
+      "experienceDepth": 10,
+      "behavioralCulture": 15
+    },
+    "keyStrengths": [
+      "Candidate was honest about their workflow and reliance on AI tools rather than fabricating deep technical knowledge.",
+      "Showed basic awareness of project domain components like e-commerce and chat features."
+    ],
+    "criticalGaps": [
+      "Complete reliance on AI code generation without understanding the underlying implementation, data fetching, or state management.",
+      "Inability to explain fundamental technical concepts such as React re-renders, Next.js caching, or Node.js error handling middleware.",
+      "Lack of personal ownership over production issues, delegating debugging entirely to senior engineers."
+    ],
+    "roadmap": [
+      {
+        "topic": "Core React & Next.js Fundamentals",
+        "priority": "High",
+        "recommendation": "Build applications from scratch without relying on AI generators to truly understand state management, data fetching, and performance optimization."
+      },
+      {
+        "topic": "Backend Error Handling & Architecture",
+        "priority": "High",
+        "recommendation": "Study Express/Node.js middleware design patterns, structured logging, and robust error-handling practices instead of relying solely on manual console logs."
+      }
+    ],
+    "completedAt": "2026-10-25T04:03:57.149Z"
+  },
+  {
+    "id": "int-1792899390997-5uybf",
+    "createdAt": "2026-10-25T03:36:30.997Z",
+    "target": {
+      "type": "custom_skills",
+      "jobTitle": "Senior Full Stack Engineer",
+      "company": "Stripe",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "System Design"
+      ],
+      "seniorityLevel": "senior",
+      "totalQuestions": 10,
+      "persona": "faang_bar_raiser"
+    },
+    "status": "completed",
+    "currentQuestionIndex": 2,
+    "totalQuestions": 10,
+    "exchanges": [
+      {
+        "question": {
+          "id": "q-1-1792899390997",
+          "index": 1,
+          "phase": "introduction",
+          "phaseLabel": "Introduction & Warm-up",
+          "questionText": "Hello, I'm Dr. Evelyn Reed. As a Principal Staff Engineer here at Stripe, I focus on identifying engineers who can move beyond just shipping features to understanding the systemic impact of their code. To start, could you walk me through a specific project from your last two years where you had to make a significant technical trade-off, and why you believe that experience positions you for the expectations of a Senior role here?",
+          "focusArea": "Professional Background & Role Alignment"
+        },
+        "candidateAnswer": "At my previous company, we were building a high-volume payment ledger. We initially considered a purely relational PostgreSQL database with row-level locks, but realized under peak Black Friday flash sales we experienced lock contention. So I led the migration to an event-sourced architecture using Apache Kafka and DynamoDB for idempotent writes, while maintaining a materialized view in Postgres for read queries.",
+        "timestamp": "2026-10-25T03:36:30.997Z",
+        "audioDurationSeconds": 42,
+        "evaluation": {
+          "score": 7,
+          "verdict": "Good",
+          "strengths": [
+            "Identified a relevant, high-stakes technical trade-off.",
+            "Used appropriate terminology for a Senior-level discussion."
+          ],
+          "improvements": [
+            "Failed to mention the business impact (e.g., latency reduction or uptime improvement).",
+            "Did not explain the 'why' behind choosing DynamoDB over other NoSQL solutions."
+          ],
+          "idealAnswer": "We faced lock contention on Postgres during Black Friday, impacting throughput. I led a migration to an event-sourced architecture using Kafka as the source of truth and DynamoDB for idempotent writes. This allowed us to decouple write ingestion from read-heavy materialized views, improving our peak transaction capacity by 5x while maintaining auditability."
+        }
+      },
+      {
+        "question": {
+          "id": "q-2-1792899400579",
+          "index": 2,
+          "phase": "experience",
+          "phaseLabel": "Background & Past Projects",
+          "questionText": "That’s a non-trivial architectural pivot for a two-year tenure, particularly given the consistency challenges inherent in maintaining a materialized view alongside an event-sourced ledger. How did you handle the inevitable race conditions between the event stream processing and the Postgres materialized view to ensure that your read queries didn't serve stale or incorrect financial data to the end user?",
+          "focusArea": "System Design / Data Consistency",
+          "followUpContext": "The candidate mentioned a complex migration to event sourcing; I need to verify if they truly understand the 'dual-write' or 'eventual consistency' problems that arise when syncing distributed systems with relational read models."
+        },
+        "candidateAnswer": "",
+        "timestamp": "2026-10-25T03:36:40.579Z",
+        "evaluation": {
+          "score": 0,
+          "verdict": "Fail",
+          "strengths": [
+            "None (no answer provided)."
+          ],
+          "improvements": [
+            "Must be prepared to discuss the trade-offs of the systems they propose.",
+            "Need to understand how to bridge the gap between event streams and read models (e.g., using sequence numbers or timestamps)."
+          ],
+          "idealAnswer": "To handle race conditions, we implemented a versioning strategy on the materialized view. Each event included a monotonically increasing sequence number; the read model only updated if the incoming event's version was exactly current_version + 1. For out-of-order events, we utilized a buffer table to hold future events until the gap was filled, ensuring the materialized view remained strictly consistent with the event log."
+        }
+      }
+    ],
+    "overallScore": 40,
+    "hiringVerdict": "No Hire",
+    "executiveSummary": "The candidate demonstrated an ability to identify complex architectural patterns but failed to defend the implementation details of a critical system. The inability to answer the follow-up question regarding data consistency is a major red flag for a Senior Engineer role at Stripe, where correctness is paramount.",
+    "categoryBreakdown": {
+      "technicalAccuracy": 30,
+      "communicationClarity": 50,
+      "problemSolving": 40,
+      "experienceDepth": 40,
+      "behavioralCulture": 50
+    },
+    "keyStrengths": [
+      "Identified a high-impact architectural challenge (lock contention during peak load).",
+      "Demonstrated familiarity with modern distributed systems components (Kafka, DynamoDB, Event Sourcing).",
+      "Showed initiative in leading a significant migration rather than just executing tasks."
+    ],
+    "criticalGaps": [
+      "Failure to address the core technical challenge of data consistency in a distributed system.",
+      "Lack of depth in explaining the 'how' behind the 'what', which is essential for Senior-level engineering roles."
+    ],
+    "roadmap": [
+      {
+        "topic": "Distributed Systems Consistency",
+        "priority": "High",
+        "recommendation": "Study the CAP theorem and specifically how to handle eventual consistency vs. strong consistency. Learn about techniques like versioning, vector clocks, and idempotent consumer patterns."
+      },
+      {
+        "topic": "System Design Interview Strategy",
+        "priority": "High",
+        "recommendation": "Practice the 'Deep Dive' technique. When proposing an architecture, be prepared to explain the failure modes and consistency guarantees of every component mentioned."
+      }
+    ],
+    "completedAt": "2026-10-25T03:36:50.939Z"
+  }
+]
