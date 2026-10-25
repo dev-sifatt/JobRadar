@@ -1,5 +1,67 @@
 [
   {
+    "id": "int-1792902335870-w1nlq",
+    "createdAt": "2026-10-25T04:25:35.870Z",
+    "target": {
+      "type": "custom_skills",
+      "jobTitle": "Senior Full Stack Engineer",
+      "company": "Stripe",
+      "skills": [
+        "React",
+        "Next.js",
+        "System Design"
+      ],
+      "seniorityLevel": "senior",
+      "totalQuestions": 10,
+      "persona": "faang_bar_raiser"
+    },
+    "status": "in_progress",
+    "currentQuestionIndex": 2,
+    "totalQuestions": 10,
+    "exchanges": [
+      {
+        "question": {
+          "id": "q-1-1792902335870",
+          "index": 1,
+          "phase": "introduction",
+          "phaseLabel": "Introduction & Warm-up",
+          "questionText": "With that in mind, walk me through a specific project from your last two years where you had to bridge the gap between your frontend implementation and the backend architecture to ensure a reliable, scalable user experience. What were the trade-offs you made?",
+          "focusArea": "Professional Background & Role Alignment"
+        },
+        "candidateAnswer": "Great! Across both frontend and backend, over the last 4 years I led full-stack initiatives at my previous company where we built real-time analytics dashboards in Next.js paired with Go microservices handling 20,000 requests per second.",
+        "timestamp": "2026-10-25T04:25:35.870Z",
+        "clarifications": [
+          {
+            "candidateQuery": "Before I jump into my introduction, could you clarify whether you would like me to focus more on frontend architecture and state management or on distributed backend systems?",
+            "interviewerReply": "That's a fair question. At Stripe, the distinction between frontend and backend is often blurred by the need for seamless, highly reliable user experiences. Since this is a Senior Full Stack role, I'm less interested in your ability to silo into one area and more interested in how you bridge the two. Please focus your answer on how you've leveraged your React and Next.js expertise to solve a complex product problem that required you to influence or interact with the backend architecture—think about data consistency, latency, or state synchronization between the client and the server.",
+            "updatedQuestion": "With that in mind, walk me through a specific project from your last two years where you had to bridge the gap between your frontend implementation and the backend architecture to ensure a reliable, scalable user experience. What were the trade-offs you made?",
+            "timestamp": "2026-10-25T04:25:37.923Z"
+          }
+        ]
+      },
+      {
+        "question": {
+          "id": "q-2-1792902340267",
+          "index": 2,
+          "phase": "experience",
+          "phaseLabel": "Background & Past Projects",
+          "questionText": "Handling 20,000 requests per second is a significant scale for a real-time dashboard. In that specific architecture, how did you manage the state synchronization between your Go microservices and the Next.js frontend to ensure data consistency without overwhelming the client's browser or the network layer?",
+          "focusArea": "System Design & Performance Optimization",
+          "followUpContext": "The candidate claimed high-throughput handling; I need to verify if they understand the architectural complexities of real-time data flow (e.g., WebSockets, gRPC-web, or polling strategies) versus just citing high-level metrics."
+        },
+        "candidateAnswer": "What does the team deployment cadence and on-call rotation look like for engineers working on this stack at Stripe?",
+        "timestamp": "2026-10-25T04:25:40.267Z"
+      }
+    ],
+    "wrapUpDialogues": [
+      {
+        "candidateQuestion": "What does the team deployment cadence and on-call rotation look like for engineers working on this stack at Stripe?",
+        "interviewerAnswer": "At Stripe, we operate on a 'you build it, you run it' philosophy, which means our deployment cadence is continuous—we deploy multiple times a day. We use a robust RFC process for major architectural changes, ensuring that every decision is vetted for scalability and security. Regarding on-call, we believe in shared responsibility; engineers rotate through an on-call schedule that is well-supported by automated alerting and a blameless post-mortem culture. We prioritize developer experience and operational excellence, so you won't be fighting fires without the right tooling. That said, I'd like to bring us back to the technical challenge I posed earlier regarding state synchronization at scale, as it's a critical indicator of how you'd handle the high-concurrency environments we deal with here.",
+        "timestamp": "2026-10-25T04:25:42.579Z"
+      }
+    ]
+  },
+  {
     "id": "int-1792900347054-czmib",
     "createdAt": "2026-10-25T03:52:27.055Z",
     "target": {
