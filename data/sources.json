@@ -1,48 +1,21 @@
 [
   {
     "id": "src-global-web",
-    "name": "Anywhere on the Internet",
+    "name": "Global Deep Job Crawler",
     "domain": "*",
     "siteQuery": "",
     "category": "Global Search",
-    "enabled": false,
-    "description": "Search open web, all developer job boards, and company career pages worldwide"
-  },
-  {
-    "id": "src-nextventures-bd",
-    "name": "Next Ventures (BD)",
-    "domain": "nextventures.io",
-    "siteQuery": "site:nextventures.io",
-    "category": "Direct Company",
     "enabled": true,
-    "description": "Leading digital product creation & technology company in Dhaka, Bangladesh"
+    "description": "Deep multi-platform search across open web, tech portals, and company careers"
   },
   {
-    "id": "src-linkedin",
-    "name": "LinkedIn",
-    "domain": "linkedin.com",
-    "siteQuery": "site:linkedin.com/jobs",
+    "id": "src-himalayas",
+    "name": "Himalayas",
+    "domain": "himalayas.app",
+    "siteQuery": "site:himalayas.app",
     "category": "Aggregator",
     "enabled": true,
-    "description": "Global professional network and verified job listings"
-  },
-  {
-    "id": "src-bdjobs",
-    "name": "Bdjobs",
-    "domain": "bdjobs.com",
-    "siteQuery": "site:bdjobs.com",
-    "category": "Regional Board",
-    "enabled": true,
-    "description": "Premier job board and tech recruitment portal in Bangladesh"
-  },
-  {
-    "id": "src-careerjet-bd",
-    "name": "Careerjet BD",
-    "domain": "careerjet.com.bd",
-    "siteQuery": "site:careerjet.com.bd",
-    "category": "Regional Board",
-    "enabled": true,
-    "description": "Bangladesh software engineer and tech recruitment aggregator"
+    "description": "Curated remote developer positions with full salary transparency and verified direct apply"
   },
   {
     "id": "src-weworkremotely",
@@ -51,43 +24,52 @@
     "siteQuery": "site:weworkremotely.com",
     "category": "Aggregator",
     "enabled": true,
-    "description": "World's largest remote developer and engineer job community"
+    "description": "World's largest remote developer and software engineering community"
   },
   {
-    "id": "src-wellfound",
-    "name": "Wellfound (AngelList)",
-    "domain": "wellfound.com",
-    "siteQuery": "site:wellfound.com",
-    "category": "Startup Network",
+    "id": "src-jobicy",
+    "name": "Jobicy",
+    "domain": "jobicy.com",
+    "siteQuery": "site:jobicy.com",
+    "category": "Aggregator",
     "enabled": true,
-    "description": "Leading platform for venture-backed and global tech startups"
+    "description": "Curated remote software engineering positions with direct apply URLs"
   },
   {
-    "id": "src-toptal",
-    "name": "Toptal",
-    "domain": "toptal.com",
-    "siteQuery": "site:toptal.com",
+    "id": "src-googlejobs",
+    "name": "Google Jobs",
+    "domain": "google.com",
+    "siteQuery": "site:google.com",
+    "category": "Global Search",
+    "enabled": true,
+    "description": "Google Jobs direct aggregated index of company careers and tech postings"
+  },
+  {
+    "id": "src-glassdoor",
+    "name": "Glassdoor",
+    "domain": "glassdoor.com",
+    "siteQuery": "site:glassdoor.com/job-listing",
+    "category": "Aggregator",
+    "enabled": true,
+    "description": "Verified company postings with authentic compensation details"
+  },
+  {
+    "id": "src-indeed",
+    "name": "Indeed & BD Indeed",
+    "domain": "indeed.com",
+    "siteQuery": "site:indeed.com/viewjob",
+    "category": "Aggregator",
+    "enabled": true,
+    "description": "World's largest job search engine including Bangladesh and global tech positions"
+  },
+  {
+    "id": "src-arcdev",
+    "name": "Arc.dev",
+    "domain": "arc.dev",
+    "siteQuery": "site:arc.dev/remote-jobs",
     "category": "AI Talent Network",
     "enabled": true,
-    "description": "Elite global remote network for top 3% freelance & fulltime software talent"
-  },
-  {
-    "id": "src-facebook-jobs",
-    "name": "Facebook Hiring & Groups",
-    "domain": "facebook.com",
-    "siteQuery": "site:facebook.com",
-    "category": "Social Network",
-    "enabled": true,
-    "description": "Public company career posts and developer hiring updates across Facebook"
-  },
-  {
-    "id": "src-nextventures-global",
-    "name": "Next Ventures (Global Recruitment)",
-    "domain": "next-ventures.com",
-    "siteQuery": "site:next-ventures.com",
-    "category": "Direct Company",
-    "enabled": true,
-    "description": "UK & Global enterprise tech staffing agency (requires verified clearance / work permit)"
+    "description": "Vetted remote software engineer platform for global tech talent"
   },
   {
     "id": "src-turing",
@@ -108,6 +90,78 @@
     "description": "AI platform connecting top software engineers with global startups"
   },
   {
+    "id": "src-facebook-cse",
+    "name": "Facebook CSE Job Groups",
+    "domain": "facebook.com",
+    "siteQuery": "site:facebook.com/groups",
+    "category": "Global Search",
+    "enabled": true,
+    "description": "Authentic developer and engineer hiring posts from Bangladesh & global CSE groups"
+  },
+  {
+    "id": "src-greenhouse",
+    "name": "Greenhouse ATS",
+    "domain": "boards.greenhouse.io",
+    "siteQuery": "site:boards.greenhouse.io",
+    "category": "ATS Portal",
+    "enabled": true,
+    "description": "Direct career portal postings from top tech companies and fast-growing startups"
+  },
+  {
+    "id": "src-lever",
+    "name": "Lever ATS",
+    "domain": "jobs.lever.co",
+    "siteQuery": "site:jobs.lever.co",
+    "category": "ATS Portal",
+    "enabled": true,
+    "description": "Direct job listings on verified company Lever ATS boards"
+  },
+  {
+    "id": "src-ashby",
+    "name": "Ashby ATS",
+    "domain": "jobs.ashbyhq.com",
+    "siteQuery": "site:jobs.ashbyhq.com",
+    "category": "ATS Portal",
+    "enabled": true,
+    "description": "Modern ATS used by high-growth AI and developer tooling startups"
+  },
+  {
+    "id": "src-workable",
+    "name": "Workable & SME Careers",
+    "domain": "apply.workable.com",
+    "siteQuery": "site:apply.workable.com",
+    "category": "ATS Portal",
+    "enabled": true,
+    "description": "Direct SME & mid-size tech company application portals worldwide"
+  },
+  {
+    "id": "src-linkedin",
+    "name": "LinkedIn",
+    "domain": "linkedin.com",
+    "siteQuery": "site:linkedin.com/jobs",
+    "category": "Aggregator",
+    "enabled": true,
+    "description": "Global professional network and verified tech job listings"
+  },
+  {
+    "id": "src-bdjobs",
+    "name": "Bdjobs",
+    "domain": "bdjobs.com",
+    "siteQuery": "site:bdjobs.com",
+    "category": "Direct Company",
+    "enabled": true,
+    "description": "Premier tech recruitment portal in Bangladesh"
+  },
+  {
+    "id": "src-nextventures-bd",
+    "name": "Next Ventures (BD)",
+    "domain": "nextventures.io",
+    "siteQuery": "site:nextventures.io",
+    "category": "Direct Company",
+    "enabled": true,
+    "description": "Leading digital product creation & technology company in Dhaka, Bangladesh"
+  },
+  {
     "id": "src-remotive",
     "name": "Remotive",
     "domain": "remotive.com",
@@ -126,42 +180,6 @@
     "description": "Largest dedicated remote job board for developers"
   },
   {
-    "id": "src-greenhouse",
-    "name": "Greenhouse ATS",
-    "domain": "boards.greenhouse.io",
-    "siteQuery": "site:boards.greenhouse.io",
-    "category": "ATS Portal",
-    "enabled": true,
-    "description": "Direct career portal postings from top tech companies"
-  },
-  {
-    "id": "src-lever",
-    "name": "Lever ATS",
-    "domain": "jobs.lever.co",
-    "siteQuery": "site:jobs.lever.co",
-    "category": "ATS Portal",
-    "enabled": true,
-    "description": "Direct job listings on company Lever ATS boards"
-  },
-  {
-    "id": "src-ashby",
-    "name": "Ashby ATS",
-    "domain": "jobs.ashbyhq.com",
-    "siteQuery": "site:jobs.ashbyhq.com",
-    "category": "ATS Portal",
-    "enabled": true,
-    "description": "Modern ATS utilized by high-growth AI and developer tooling startups"
-  },
-  {
-    "id": "src-workable",
-    "name": "Workable",
-    "domain": "apply.workable.com",
-    "siteQuery": "site:apply.workable.com",
-    "category": "ATS Portal",
-    "enabled": true,
-    "description": "Global job openings across technology companies"
-  },
-  {
     "id": "src-arbeitnow",
     "name": "Arbeitnow",
     "domain": "arbeitnow.com",
@@ -171,12 +189,12 @@
     "description": "European and international remote job opportunities"
   },
   {
-    "id": "src-jobicy",
-    "name": "Jobicy",
-    "domain": "jobicy.com",
-    "siteQuery": "site:jobicy.com",
-    "category": "Aggregator",
+    "id": "src-nextventures",
+    "name": "Next Ventures",
+    "domain": "next-ventures.com",
+    "siteQuery": "site:next-ventures.com",
+    "category": "Direct Company",
     "enabled": true,
-    "description": "Curated remote developer positions with direct apply URLs"
+    "description": "Enterprise tech and digital recruitment network"
   }
 ]

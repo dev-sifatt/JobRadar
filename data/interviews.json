@@ -1,5 +1,242 @@
 [
   {
+    "id": "int-1792934809181-2c5go",
+    "createdAt": "2026-10-25T13:26:49.181Z",
+    "target": {
+      "type": "job_link",
+      "jobTitle": "Software Engineer",
+      "company": "Tech Company",
+      "jobUrl": "https://www.jobleads.com/us/job/remote-node-js-backend-pro-typescript-apis--united-states--e202c459ffc1e2d93a1950b2ac89ec832?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "System Design",
+        "REST APIs"
+      ],
+      "seniorityLevel": "mid",
+      "totalQuestions": 10,
+      "persona": "friendly_lead",
+      "voiceId": "Orus"
+    },
+    "status": "completed",
+    "currentQuestionIndex": 5,
+    "totalQuestions": 10,
+    "exchanges": [
+      {
+        "question": {
+          "id": "q-1-1792934809181",
+          "index": 1,
+          "phase": "introduction",
+          "phaseLabel": "Introduction & Warm-up",
+          "questionText": "Hi Alex, it's great to meet you! I'm Alex Vance, the Engineering Lead here at Tech Company. To kick things off, could you walk me through your journey as a developer over the last two years and share what specifically draws you to this Software Engineer role given your background in the full-stack space?",
+          "focusArea": "Professional Background & Role Alignment"
+        },
+        "candidateAnswer": "For the last two years I have worked on a software company called where I worked mostly on the backend system but also the full extra architecture I worked with Express chairs node chairs and also in react native project  And  These software engineering role I found online  That matches my interest and my skill set so I thought to apply for the job",
+        "timestamp": "2026-10-25T13:26:49.181Z",
+        "audioDurationSeconds": 31,
+        "evaluation": {
+          "score": 4,
+          "verdict": "Needs Improvement",
+          "strengths": [
+            "Identified relevant tech stack"
+          ],
+          "improvements": [
+            "Needs to articulate 'why' they are a fit for the role beyond just finding it online."
+          ],
+          "idealAnswer": "I have two years of experience building full-stack applications with Node.js and React. I am drawn to this role because your stack aligns with my expertise in building scalable asynchronous systems, and I am eager to apply my experience in API design to your product."
+        }
+      },
+      {
+        "question": {
+          "id": "q-2-1792934880331",
+          "index": 2,
+          "phase": "experience",
+          "phaseLabel": "Background & Past Projects",
+          "questionText": "It's great to hear you've been working across the full stack with Node.js and React Native. Since you mentioned working on backend systems with Express, could you tell me about a specific technical challenge you faced while building or maintaining an API, and how you approached solving it?",
+          "focusArea": "Backend/API Design and Problem Solving",
+          "followUpContext": "The candidate mentioned backend experience with Express.js; asking for a specific challenge allows me to assess their depth of knowledge in API design, debugging, and their ability to articulate a technical solution."
+        },
+        "candidateAnswer": "I have been working on the full stack with node.js and react native and I work with backend system and a technical challenge I faced while building the backend system was  Uh responsing faster previously I was working on a system where users will  Give a test on the on our web platform and  There will be a AI verification and user  We user have to wait for to see the  A result or to get the loading or not to see the loading screen  So we used a parallelism  A mult  Processing  Concept in the node.js so user will just submit and later time when you will come back to the platform or he will just get a notification that your result is ready then he can see his result he doesn't have to wait the whole time to see a loading screen and get the result",
+        "timestamp": "2026-10-25T13:28:00.331Z",
+        "audioDurationSeconds": 81,
+        "evaluation": {
+          "score": 6,
+          "verdict": "Adequate",
+          "strengths": [
+            "Correctly identified a bottleneck and implemented an async pattern"
+          ],
+          "improvements": [
+            "Explain the specific tools used for multiprocessing (e.g., Worker Threads, BullMQ, or RabbitMQ)."
+          ],
+          "idealAnswer": "We faced a bottleneck with AI verification latency. I refactored the API to be asynchronous by offloading the task to a background worker queue (e.g., BullMQ with Redis), allowing the API to return a 202 Accepted status immediately while the process ran in the background."
+        }
+      },
+      {
+        "question": {
+          "id": "q-3-1792934991310",
+          "index": 3,
+          "phase": "experience",
+          "phaseLabel": "Background & Past Projects",
+          "questionText": "That’s a great architectural pivot—moving from a synchronous, blocking process to an asynchronous, event-driven pattern significantly improves the user experience. Since you implemented that background processing, how did you handle the communication between your backend and the frontend to notify the user that their result was ready, and what tools or patterns did you use to ensure that message was delivered reliably?",
+          "focusArea": "System Design / Real-time communication",
+          "followUpContext": "The candidate mentioned moving away from a loading screen to a notification-based system. I want to see if they understand real-time patterns (WebSockets, Server-Sent Events, or polling) and how they handle state synchronization."
+        },
+        "candidateAnswer": "I used websocket  Uh to make the notification system",
+        "timestamp": "2026-10-25T13:29:51.310Z",
+        "audioDurationSeconds": 10,
+        "evaluation": {
+          "score": 5,
+          "verdict": "Adequate",
+          "strengths": [
+            "Identified WebSockets as a solution"
+          ],
+          "improvements": [
+            "Discuss reliability, fallback mechanisms, or message acknowledgment."
+          ],
+          "idealAnswer": "I used WebSockets for real-time updates. To ensure reliability, I implemented a heartbeat mechanism to detect drops and a 're-sync' event on connection that fetches the latest state from the database to ensure the client is up to date."
+        }
+      },
+      {
+        "question": {
+          "id": "q-4-1792935037631",
+          "index": 4,
+          "phase": "technical_core",
+          "phaseLabel": "Core Technical Deep Dive",
+          "questionText": "WebSockets are a fantastic choice for real-time updates. However, they can be tricky to manage—specifically regarding connection stability and state synchronization. If a user's network flickers and the WebSocket connection drops while the AI verification is finishing, how did you ensure the client still received the final result once they reconnected?",
+          "focusArea": "Frontend/Backend state synchronization and reliability",
+          "followUpContext": "The candidate mentioned WebSockets for notifications; I need to probe their understanding of edge cases like connection drops and data consistency, which is a key mid-level engineering skill."
+        },
+        "candidateAnswer": "All the data all the user result will be saved on the database  So users enables it when he comes on the platform he can see it",
+        "timestamp": "2026-10-25T13:30:37.631Z",
+        "audioDurationSeconds": 16,
+        "evaluation": {
+          "score": 4,
+          "verdict": "Needs Improvement",
+          "strengths": [
+            "Understands the importance of database persistence"
+          ],
+          "improvements": [
+            "Needs to explain the 're-hydration' process of the frontend state."
+          ],
+          "idealAnswer": "Since the result is persisted in the DB, I implemented a 'fetch-on-mount' or 're-connect' logic. When the WebSocket reconnects, the client triggers a GET request to the REST API to check the status of the job, ensuring the UI reflects the current DB state regardless of WebSocket uptime."
+        }
+      },
+      {
+        "question": {
+          "id": "q-5-1792935090350",
+          "index": 5,
+          "phase": "technical_core",
+          "phaseLabel": "Core Technical Deep Dive",
+          "questionText": "Given that we use tools like React Query, how would you structure the integration between your initial REST fetch and the WebSocket listener to ensure the UI stays consistent without creating race conditions or stale data?",
+          "focusArea": "React State Management / Data Synchronization",
+          "followUpContext": "Testing the candidate's ability to handle UI state consistency when reconciling API-polled data with real-time WebSocket events."
+        },
+        "candidateAnswer": "",
+        "timestamp": "2026-10-25T13:31:30.350Z",
+        "clarifications": [
+          {
+            "candidateQuery": "Um  I can not  Talk about the rest condition",
+            "interviewerReply": "No worries at all, Alex! That's a classic distributed systems problem, and it's easy to get tripped up on. Essentially, I'm asking how you ensure that when a user's connection flickers, your UI doesn't end up showing stale data from the initial fetch while simultaneously trying to apply a 'live' update from the WebSocket, which could lead to a weird flicker or incorrect state.",
+            "updatedQuestion": "To simplify, if your app fetches initial data from an API endpoint on mount, but also has a WebSocket listener for real-time updates, how would you design your state management or data fetching logic to ensure the WebSocket doesn't overwrite a newer fetch, or vice-versa?",
+            "timestamp": "2026-10-25T13:32:26.635Z"
+          },
+          {
+            "candidateQuery": "Do I have to  Manually do all the things  Can do now a lot of things",
+            "interviewerReply": "That's a fair point, Alex. In a modern stack, you're right that we often reach for libraries like React Query or SWR to handle the heavy lifting of caching and deduping. I'm not looking for you to reinvent the wheel, but rather to explain how you'd architect the flow to keep that data consistent when you have both a REST endpoint and a WebSocket stream pushing updates simultaneously.",
+            "updatedQuestion": "Given that we use tools like React Query, how would you structure the integration between your initial REST fetch and the WebSocket listener to ensure the UI stays consistent without creating race conditions or stale data?",
+            "timestamp": "2026-10-25T13:33:31.865Z"
+          }
+        ],
+        "evaluation": {
+          "score": 0,
+          "verdict": "Needs Improvement",
+          "strengths": [
+            "None (No response provided)"
+          ],
+          "improvements": [
+            "Study React Query's cache invalidation and mutation patterns."
+          ],
+          "idealAnswer": "I would use React Query's `useQuery` for the initial fetch and `queryClient.invalidateQueries` inside the WebSocket listener. This ensures that when the socket signals completion, the UI automatically triggers a refetch, keeping the data consistent without manual state management."
+        }
+      }
+    ],
+    "activeClarification": {
+      "interviewerReply": "That's a fair point, Alex. In a modern stack, you're right that we often reach for libraries like React Query or SWR to handle the heavy lifting of caching and deduping. I'm not looking for you to reinvent the wheel, but rather to explain how you'd architect the flow to keep that data consistent when you have both a REST endpoint and a WebSocket stream pushing updates simultaneously.",
+      "updatedQuestion": "Given that we use tools like React Query, how would you structure the integration between your initial REST fetch and the WebSocket listener to ensure the UI stays consistent without creating race conditions or stale data?"
+    },
+    "overallScore": 22,
+    "hiringVerdict": "No Hire",
+    "executiveSummary": "The candidate demonstrates a basic understanding of asynchronous patterns but lacks the depth and communication skills required for a Mid-level Software Engineer. The interview was cut short due to a lack of technical substance, and the candidate struggled to articulate complex architectural concepts or provide detailed responses.",
+    "categoryBreakdown": {
+      "technicalAccuracy": 30,
+      "communicationClarity": 35,
+      "problemSolving": 40,
+      "experienceDepth": 25,
+      "behavioralCulture": 30
+    },
+    "keyStrengths": [
+      "Practical experience with asynchronous processing: Correctly identified the need to move away from synchronous blocking operations for AI verification.",
+      "Awareness of modern tooling: Familiarity with WebSockets and database-first state persistence."
+    ],
+    "criticalGaps": [
+      "Communication depth: Answers are overly brief and lack the technical rigor expected of a Mid-level engineer.",
+      "Technical breadth: Unable to address advanced state synchronization or React-specific data fetching patterns (React Query).",
+      "Interview pacing: Failed to complete the planned assessment, indicating a lack of preparation or inability to elaborate on past work."
+    ],
+    "roadmap": [
+      {
+        "topic": "System Design & State Management",
+        "priority": "High",
+        "recommendation": "Study the 'State Synchronization' pattern in React. Practice explaining how to handle race conditions between REST APIs and WebSockets using tools like React Query or SWR."
+      },
+      {
+        "topic": "Communication Skills",
+        "priority": "High",
+        "recommendation": "Use the STAR method (Situation, Task, Action, Result) to structure answers. Provide more context and technical 'why' behind your architectural decisions."
+      }
+    ],
+    "completedAt": "2026-10-25T13:34:30.746Z"
+  },
+  {
+    "id": "int-1792934804335-bgm1u",
+    "createdAt": "2026-10-25T13:26:44.335Z",
+    "target": {
+      "type": "job_link",
+      "jobTitle": "Software Engineer",
+      "company": "Tech Company",
+      "jobUrl": "https://www.jobleads.com/us/job/remote-node-js-backend-pro-typescript-apis--united-states--e202c459ffc1e2d93a1950b2ac89ec832?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "System Design",
+        "REST APIs"
+      ],
+      "seniorityLevel": "mid",
+      "totalQuestions": 10,
+      "persona": "friendly_lead",
+      "voiceId": "Orus"
+    },
+    "status": "in_progress",
+    "currentQuestionIndex": 1,
+    "totalQuestions": 10,
+    "exchanges": [
+      {
+        "question": {
+          "id": "q-1-1792934804335",
+          "index": 1,
+          "phase": "introduction",
+          "phaseLabel": "Introduction & Warm-up",
+          "questionText": "Hi Alex, it's great to meet you! I'm Alex Vance, the Engineering Lead here at Tech Company. To kick things off, could you walk me through your journey as a Full Stack Engineer over the last two years and share what specifically draws you to this role given your background in React and Next.js?",
+          "focusArea": "Professional Background & Role Alignment"
+        },
+        "candidateAnswer": "",
+        "timestamp": "2026-10-25T13:26:44.335Z"
+      }
+    ]
+  },
+  {
     "id": "int-1792928097545-uj2ng",
     "createdAt": "2026-10-25T11:34:57.545Z",
     "target": {
