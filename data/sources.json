@@ -196,5 +196,23 @@
     "category": "Direct Company",
     "enabled": true,
     "description": "Enterprise tech and digital recruitment network"
+  },
+  {
+    "id": "src-linkedin-posts",
+    "name": "LinkedIn Social Feed Posts",
+    "domain": "linkedin.com",
+    "siteQuery": "site:linkedin.com/posts",
+    "category": "Aggregator",
+    "enabled": true,
+    "description": "Real-time feed updates, hiring announcements, and recruiter circulars on LinkedIn"
+  },
+  {
+    "id": "src-hackernews",
+    "name": "Hacker News (YC Founders)",
+    "domain": "news.ycombinator.com",
+    "siteQuery": "site:news.ycombinator.com",
+    "category": "Aggregator",
+    "enabled": true,
+    "description": "Direct startup founder hiring posts from monthly Ask HN: Who is hiring? threads"
   }
 ]
