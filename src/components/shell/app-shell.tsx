@@ -38,12 +38,12 @@ function useAIStatus() {
 function Brand({ collapsed }: { collapsed?: boolean }) {
   return (
     <Link href="/discover" className="flex items-center gap-2.5 min-w-0">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-fg">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-info text-accent-fg shadow-sm transition-transform duration-200 hover:scale-105">
         <RadarLogo className="h-5 w-5" />
       </span>
       {!collapsed && (
         <span className="min-w-0">
-          <span className="block text-sm font-semibold text-fg leading-tight">JobRadar</span>
+          <span className="block font-display text-sm font-bold text-fg leading-tight tracking-tight">JobRadar</span>
           <span className="block text-[11px] text-fg-subtle leading-tight">Job search copilot</span>
         </span>
       )}
@@ -75,11 +75,11 @@ function NavList({ collapsed, onNavigate }: { collapsed?: boolean; onNavigate?: 
                     title={collapsed ? item.label : item.description}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "group flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors",
+                      "group relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-all duration-150",
                       collapsed && "justify-center px-0",
                       active
-                        ? "bg-accent/12 text-fg font-medium"
-                        : "text-fg-muted hover:bg-surface-2 hover:text-fg"
+                        ? "bg-accent/12 text-fg font-semibold shadow-[inset_2px_0_0_0_var(--jr-accent)]"
+                        : "text-fg-muted hover:bg-surface-2 hover:text-fg hover:translate-x-[1px]"
                     )}
                   >
                     <Icon className={cn("h-4 w-4 shrink-0", active ? "text-accent" : "text-fg-subtle group-hover:text-fg-muted")} />
@@ -233,7 +233,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <ThemeToggle />
           </div>
         </header>
-        <main className="min-w-0 flex-1">{children}</main>
+        <main key={pathname} className="min-w-0 flex-1 animate-[fade-in_0.18s_ease-out]">{children}</main>
       </div>
     </div>
   );

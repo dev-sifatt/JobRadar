@@ -3,6 +3,7 @@ import { spawn } from "child_process";
 import path from "path";
 import { DIRECT_RETENTION_DAYS, daysSince, getStoredDirectJobs, saveStoredDirectJobs } from "@/lib/direct_jobs_storage";
 import { runExclusive } from "@/server/json-store";
+import { pythonExecutable } from "@/server/python";
 import { DirectJob } from "@/types/direct_job";
 import { sandboxed } from "@/server/sandbox";
 
@@ -12,7 +13,7 @@ export const maxDuration = 120;
 function runScraper(): Promise<DirectJob[]> {
   const scriptPath = path.join(process.cwd(), "src", "services", "direct", "direct_scraper.py");
   return new Promise((resolve) => {
-    const py = spawn("python", [scriptPath], { env: { ...process.env, PYTHONIOENCODING: "utf-8" } });
+    const py = spawn(pythonExecutable(), [scriptPath], { env: { ...process.env, PYTHONIOENCODING: "utf-8" } });
     let stdout = "";
     py.stdout.on("data", (d) => (stdout += d.toString("utf-8")));
     py.stderr.on("data", () => {});
@@ -24,8 +25,9 @@ function runScraper(): Promise<DirectJob[]> {
       }
       resolve([]);
     }, 90_000);
-    py.on("error", () => {
+    py.on("error", (err) => {
       clearTimeout(timer);
+      console.warn("[direct-scan] python scraper could not start:", err.message);
       resolve([]);
     });
     py.on("close", (code) => {

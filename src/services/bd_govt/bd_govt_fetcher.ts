@@ -1,5 +1,6 @@
 import { spawn } from "child_process";
 import path from "path";
+import { pythonExecutable } from "@/server/python";
 import { BdGovtJob } from "@/types/bd_govt_job";
 import { getStoredBdGovtJobs, saveStoredBdGovtJobs } from "@/lib/bd_govt_storage";
 
@@ -73,11 +74,26 @@ export async function runBdGovtLiveScan(): Promise<{
 
 async function fetchLiveCircularsFromPython(): Promise<BdGovtJob[]> {
   return new Promise((resolve) => {
+    let settled = false;
+    const finish = (jobs: BdGovtJob[]) => {
+      if (settled) return;
+      settled = true;
+      resolve(jobs);
+    };
+
     try {
       const scriptPath = path.join(process.cwd(), "src", "services", "bd_govt", "python_bd_govt_scraper.py");
-      const pythonProcess = spawn("python", [scriptPath]);
+      const pythonProcess = spawn(pythonExecutable(), [scriptPath]);
 
       let stdoutData = "";
+
+      // 60-second timeout safety
+      const timer = setTimeout(() => {
+        try {
+          pythonProcess.kill();
+        } catch {}
+        finish([]);
+      }, 60000);
 
       pythonProcess.stdout.on("data", (data) => {
         stdoutData += data.toString();
@@ -85,7 +101,14 @@ async function fetchLiveCircularsFromPython(): Promise<BdGovtJob[]> {
 
       pythonProcess.stderr.on("data", () => {});
 
+      pythonProcess.on("error", (err) => {
+        clearTimeout(timer);
+        console.warn("[BD Govt Scraper] Spawn error:", err.message);
+        finish([]);
+      });
+
       pythonProcess.on("close", () => {
+        clearTimeout(timer);
         try {
           const jsonStart = stdoutData.indexOf("[");
           const jsonEnd = stdoutData.lastIndexOf("]");
@@ -93,25 +116,17 @@ async function fetchLiveCircularsFromPython(): Promise<BdGovtJob[]> {
             const rawJson = stdoutData.substring(jsonStart, jsonEnd + 1);
             const parsed = JSON.parse(rawJson);
             if (Array.isArray(parsed)) {
-              return resolve(parsed);
+              return finish(parsed);
             }
           }
         } catch (err) {
           console.warn("[BD Govt Scraper] Parse error:", err);
         }
-        resolve([]);
+        finish([]);
       });
-
-      // 60-second timeout safety
-      setTimeout(() => {
-        try {
-          pythonProcess.kill();
-        } catch {}
-        resolve([]);
-      }, 60000);
     } catch (err) {
       console.warn("[BD Govt Scraper] Spawn error:", err);
-      resolve([]);
+      finish([]);
     }
   });
 }

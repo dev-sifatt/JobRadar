@@ -1654,13 +1654,29 @@ def parse_job_item_initial(title: str, snippet: str, url: str, target_country: s
     remote_type = "remote"
 
     BD_DOMAINS = ["careerjet.com.bd", "bdjobs.com", "bdtechjobs.com", "chakri.com", ".bd/"]
+    FOREIGN_REMOTE_BOARDS = [
+        "himalayas.app", "remotive.com", "weworkremotely.com", "remoteok.com",
+        "jobicy.com", "workingnomads.com", "arc.dev", "wellfound.com",
+        "flexjobs.com", "arbeitnow.com"
+    ]
+    is_global_remote_board = any(src in url_lower for src in FOREIGN_REMOTE_BOARDS)
+    company_lower = (company or "").lower()
+    matches_bd_company = any(
+        re.search(r"\b" + re.escape(comp) + r"\b", company_lower)
+        for comp in BD_COMPANIES_SORTED
+        if len(comp) > 3
+    )
     is_bd = (
         any(src in url_lower for src in BD_DOMAINS) or
-        any(comp in full_lower for comp in BD_COMPANIES_SORTED) or
         (
-            not any(bad in url_lower for bad in BAD_DOMAINS) and
-            ("bangladesh" in full_lower or any(city in full_lower for city in BD_CITIES)) and
-            ("dhaka" in full_lower or "bangladesh" in parsed_location.lower())
+            not is_global_remote_board and (
+                matches_bd_company or
+                (
+                    not any(bad in url_lower for bad in BAD_DOMAINS) and
+                    ("bangladesh" in full_lower or any(city in full_lower for city in BD_CITIES)) and
+                    ("dhaka" in full_lower or "bangladesh" in parsed_location.lower())
+                )
+            )
         )
     )
 

@@ -1,4 +1,5 @@
 import { JobMatchResult } from "@/types/job";
+import { decodeHtmlEntities } from "@/lib/utils";
 import { Check, HelpCircle, X, MapPin, Briefcase, Award, TrendingUp, Target } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -47,7 +48,7 @@ export function MatchBreakdown({ match }: MatchBreakdownProps) {
           <span>{badgeTitle}</span>
         </div>
         <p className="text-sm text-slate-300 leading-relaxed">
-          {match.aiExplanation}
+          {decodeHtmlEntities(match.aiExplanation)}
         </p>
       </div>
 

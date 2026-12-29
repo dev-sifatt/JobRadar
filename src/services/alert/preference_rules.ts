@@ -47,6 +47,24 @@ const BUILDER_TITLE = /\b(?:developer|engineer\w*|programmer|lecturer|teacher|ph
 // Exam-preparation and question-solution pages that search results mistake for vacancies
 const EXAM_ARTICLE = /নিয়োগ প্রস্তুতি|প্রশ্ন সমাধান|(?:exam|job) preparation|question solution/;
 
+// ─── Teaching, cybersecurity, managerial & research project exclusions ───────
+
+const TEACHING_PROFESSION_TITLE =
+  /\b(?:teachers?|teaching|lecturer|instructor|educator|faculty(?: member)?|demonstrator|academic (?:coordinator|officer)|professor|headmaster|head teacher|principal|vice principal|dean|teaching assistant|coaching)\b|শিক্ষক|শিক্ষিকা|প্রভাষক|প্রশিক্ষক|অধ্যাপক|টিউটর/;
+const AI_TRAINING_CONTEXT = /\bai\b|\bllm\b|rlhf|model|annotat|outlier|mindrift|dataannotation|alignerr|scale ai/;
+
+const CYBERSECURITY_TITLE =
+  /cyber|information security|info ?sec|\bit security|security (?:analyst|engineer|architect|specialist|operations|consultant|researcher|administrator|auditor|officer|manager)|\bsoc\b|security operations|\bsiem\b|penetration|pen[\s-]?test|\bvapt\b|ethical hack|appsec|application security|devsecops|iso ?27001|pci[\s-]?dss|threat (?:intel|hunt|analyst)|incident response|vulnerability|\biam\b|identity (?:and|&) access|ai security|ai safety|red team|blue team|forensic|network security|cloud security|\bciso\b|সাইবার/;
+
+// Entry-level graduate programs ("Management Trainee" / "MTO" / "Management Associate") are NOT managerial roles
+const NON_MANAGERIAL_TRAINEE =
+  /\b(?:management trainee|trainee manager|\bmto\b|management associate|management development program(?:me)?)\b/i;
+const MANAGERIAL_TITLE =
+  /\b(?:managers?|managerial|managing|asst\.?\s*manager|deputy manager|branch manager|area manager|regional manager|project manager|product manager|program(?:me)? manager|operations manager|engineering manager|it manager|relationship manager|account manager|store manager|sales manager|marketing manager|hr manager|general manager|agm|dgm|gm|team manager|superintendent|supervisor)\b|ম্যানেজার|ব্যবস্থাপক/;
+
+const RESEARCH_PROJECT_TITLE =
+  /\b(?:research project|project researcher|project fellow|project (?:associate|assistant|coordinator)|research (?:fellow|assistant|associate|officer|intern|coordinator|project)|grant[- ]funded|funded project|principal investigator|co[- ]investigator|post[- ]?doc(?:toral)?|field researcher|study coordinator)\b|রিসার্চ প্রজেক্ট|গবেষণা প্রকল্প/;
+
 // ─── DevOps experience ───────────────────────────────────────────────────────
 
 const MAX_DEVOPS_YEARS = 1;
@@ -85,6 +103,22 @@ export function findUnwantedBlock(
 
   if (DESIGNER.test(title) || (DESIGN_ROLE.test(title) && !BUILDER_TITLE.test(title))) {
     return hit("Design role", job.title);
+  }
+
+  if (TEACHING_PROFESSION_TITLE.test(title) && !AI_TRAINING_CONTEXT.test(`${title} ${company}`)) {
+    return hit("Teaching profession role", job.title);
+  }
+
+  if (CYBERSECURITY_TITLE.test(title)) {
+    return hit("Cybersecurity role", job.title);
+  }
+
+  if (!NON_MANAGERIAL_TRAINEE.test(title) && MANAGERIAL_TITLE.test(title)) {
+    return hit("Managerial role", job.title);
+  }
+
+  if (RESEARCH_PROJECT_TITLE.test(title)) {
+    return hit("Research project role", job.title);
   }
 
   const devops = requiresDevopsYears(title, text);

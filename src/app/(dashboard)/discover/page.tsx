@@ -217,7 +217,11 @@ function DiscoverView() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ countries, category: state.track, query: state.q || undefined }),
       });
-      return res.json();
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok && res.status !== 409) {
+        throw new Error(typeof body?.error === "string" ? body.error : "Could not start the scan");
+      }
+      return body;
     },
     onSuccess: (res) => {
       if (!res.started) toast("A scan is already running");
@@ -225,7 +229,7 @@ function DiscoverView() {
       queryClient.setQueryData(["discovery"], res);
       queryClient.invalidateQueries({ queryKey: ["discovery"] });
     },
-    onError: () => toast.error("Could not start the scan"),
+    onError: (err) => toast.error(err instanceof Error ? err.message : "Could not start the scan"),
   });
 
   // ---- Handlers -------------------------------------------------------------------------

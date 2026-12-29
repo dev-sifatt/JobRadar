@@ -1,4 +1,5 @@
 import {
+  Building2,
   Compass,
   FileText,
   Landmark,
@@ -32,6 +33,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: "Discover", href: "/discover", icon: Compass, description: "Search the job database and scan for new roles" },
       { label: "Govt & bank jobs", href: "/govt-jobs", icon: Landmark, description: "Bangladesh government and bank circulars" },
       { label: "BD direct radar", href: "/direct-jobs", icon: Radio, description: "Posts from Facebook groups, LinkedIn and portals" },
+      { label: "Companies & platforms", href: "/companies", icon: Building2, description: "All companies and job platforms by category with active openings" },
       { label: "Application tracker", href: "/saved", icon: ListChecks, description: "Saved jobs and application status" },
     ],
   },

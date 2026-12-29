@@ -73,6 +73,59 @@ function renderInlineStyledText(text: string, _accent: string) {
   return parts;
 }
 
+function decodeEntities(input: string): string {
+  return input
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&#x27;|&apos;/gi, "'")
+    .replace(/&mdash;/gi, "—")
+    .replace(/&ndash;/gi, "–")
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)));
+}
+
+function normalizeJobHtml(content: string): string {
+  // Decode entities first (handles double-escaped HTML like &lt;h2&gt; and &amp;)
+  let s = decodeEntities(content).replace(/\r\n/g, "\n");
+
+  // Drop scripts/styles entirely
+  s = s.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ");
+
+  // Preserve headings h1-h6 (even with class / data-* attributes) as markdown headings
+  s = s.replace(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/gi, (_, inner: string) => {
+    const clean = inner.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    return clean ? `\n\n## ${clean}\n\n` : "\n";
+  });
+
+  // Preserve list items (even with attributes like <li data-section-id="...">)
+  s = s.replace(/<li[^>]*>/gi, "\n- ");
+  s = s.replace(/<\/li>/gi, "");
+
+  // Convert block / break tags to clean line breaks
+  s = s
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(?:p|div|section|article|header|footer|ul|ol|blockquote|tr|table)>/gi, "\n\n")
+    .replace(/<hr[^>]*\/?>/gi, "\n\n");
+
+  // Preserve inline bold markers cleanly when closed
+  s = s.replace(/<(?:strong|b)(?:\s[^>]*)?>([^<]+)<\/(?:strong|b)>/gi, (_, inner: string) => {
+    const text = inner.trim();
+    return text ? `**${text}**` : "";
+  });
+
+  // Strip ALL remaining HTML tags (including attributes)
+  s = s.replace(/<\/?[a-z][a-z0-9-]*(?:\s[^>]*)?\/?>/gi, "");
+
+  // Strip any truncated mid-tag fragment at the very end (e.g. '<strong data-start="32')
+  s = s.replace(/<\/?[a-z][a-z0-9-]*(?:\s[^>]*)?$/i, "");
+
+  // Clean up redundant whitespace
+  s = s.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n");
+  return s.trim();
+}
+
 export function FormattedJobContent({
   content,
   className = "",
@@ -82,14 +135,7 @@ export function FormattedJobContent({
     return <p className="text-xs text-slate-400 italic">No description details provided.</p>;
   }
 
-  // Pre-normalize HTML break tags & carriage returns
-  const normalized = content
-    .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/<\/p>/gi, "\n\n")
-    .replace(/<li>/gi, "\n- ")
-    .replace(/<\/li>/gi, "")
-    .replace(/<\/?(?:ul|ol|p|div|span|strong|b|em|i)[^>]*>/gi, "")
-    .replace(/\r\n/g, "\n");
+  const normalized = normalizeJobHtml(content);
 
   const rawLines = normalized.split("\n");
 

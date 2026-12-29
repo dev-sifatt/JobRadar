@@ -1,5 +1,6 @@
 import { spawn } from "child_process";
 import path from "path";
+import { pythonExecutable } from "@/server/python";
 import { RawDiscoveredJob } from "@/types/job";
 
 export interface DDGSearchParams {
@@ -53,7 +54,7 @@ export async function fetchDDGJobs(params: DDGSearchParams = {}): Promise<RawDis
         args.push("--budget", String(Math.round(params.budgetSec)));
       }
 
-      const pythonProcess = spawn("python", args);
+      const pythonProcess = spawn(pythonExecutable(), args);
 
       let stdoutData = "";
       let stderrData = "";

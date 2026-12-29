@@ -7,7 +7,15 @@ import { cn } from "@/lib/utils";
 // ---------------------------------------------------------------------------
 
 export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("rounded-xl border border-line bg-surface shadow-card", className)} {...props} />;
+  return (
+    <div
+      className={cn(
+        "rounded-xl border border-line bg-surface shadow-card transition-[transform,box-shadow,border-color] duration-200 ease-out hover:border-line-strong hover:shadow-[var(--jr-shadow-hover)]",
+        className
+      )}
+      {...props}
+    />
+  );
 }
 
 export function CardHeader({
@@ -261,8 +269,8 @@ export function PageHeader({
     <div className={cn("flex flex-col gap-4 md:flex-row md:items-end md:justify-between", className)}>
       <div className="min-w-0">
         {eyebrow && <div className="mb-2">{eyebrow}</div>}
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{title}</h1>
-        {description && <p className="mt-1 text-sm text-fg-muted max-w-2xl">{description}</p>}
+        <h1 className="font-display text-2xl sm:text-[1.75rem] font-bold tracking-tight text-fg leading-tight">{title}</h1>
+        {description && <p className="mt-1.5 text-sm text-fg-muted max-w-2xl leading-relaxed">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2 shrink-0">{actions}</div>}
     </div>

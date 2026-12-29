@@ -12,46 +12,52 @@
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --jr-canvas: #0a0c10;
-  --jr-surface: #11141a;
-  --jr-surface-2: #161a22;
-  --jr-surface-3: #1e232d;
-  --jr-line: #232936;
-  --jr-line-strong: #333b4c;
-  --jr-fg: #e8ecf3;
-  --jr-fg-muted: #9aa4b5;
-  --jr-fg-subtle: #6b7486;
-  --jr-accent: #5b82ff;
-  --jr-accent-hover: #7596ff;
+  --jr-canvas: #090b12;
+  --jr-surface: #111520;
+  --jr-surface-2: #171c2b;
+  --jr-surface-3: #20273b;
+  --jr-line: #232b40;
+  --jr-line-strong: #34405c;
+  --jr-fg: #eef1f8;
+  --jr-fg-muted: #9ea8be;
+  --jr-fg-subtle: #6d7790;
+  --jr-accent: #6366f1;
+  --jr-accent-hover: #818cf8;
   --jr-accent-fg: #ffffff;
-  --jr-success: #34d399;
-  --jr-warning: #fbbf24;
-  --jr-danger: #f87171;
-  --jr-info: #22d3ee;
-  --jr-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
-  --jr-ring: rgb(91 130 255 / 0.45);
+  --jr-success: #10b981;
+  --jr-warning: #f59e0b;
+  --jr-danger: #f43f5e;
+  --jr-info: #06b6d4;
+  --jr-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 8px 24px -14px rgb(0 0 0 / 0.65);
+  --jr-shadow-hover: 0 10px 28px -12px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(99 102 241 / 0.25);
+  --jr-ring: rgb(99 102 241 / 0.45);
+  --jr-glow-1: rgb(99 102 241 / 0.12);
+  --jr-glow-2: rgb(6 182 212 / 0.08);
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --jr-canvas: #f5f6f8;
+  --jr-canvas: #f6f7fb;
   --jr-surface: #ffffff;
-  --jr-surface-2: #f2f4f7;
-  --jr-surface-3: #e8ebf0;
-  --jr-line: #e2e5eb;
-  --jr-line-strong: #cbd1db;
-  --jr-fg: #0f1729;
-  --jr-fg-muted: #4b5568;
-  --jr-fg-subtle: #7a8394;
-  --jr-accent: #3b63f3;
-  --jr-accent-hover: #2f54dd;
+  --jr-surface-2: #f1f3f9;
+  --jr-surface-3: #e7ebf4;
+  --jr-line: #e2e6f0;
+  --jr-line-strong: #c8d0e0;
+  --jr-fg: #0e1320;
+  --jr-fg-muted: #4b556b;
+  --jr-fg-subtle: #78829a;
+  --jr-accent: #4f46e5;
+  --jr-accent-hover: #4338ca;
   --jr-accent-fg: #ffffff;
   --jr-success: #059669;
-  --jr-warning: #b45309;
-  --jr-danger: #dc2626;
-  --jr-info: #0e7490;
-  --jr-shadow: 0 1px 2px rgb(15 23 41 / 0.06), 0 8px 24px -12px rgb(15 23 41 / 0.12);
-  --jr-ring: rgb(59 99 243 / 0.35);
+  --jr-warning: #d97706;
+  --jr-danger: #e11d48;
+  --jr-info: #0891b2;
+  --jr-shadow: 0 1px 2px rgb(14 19 32 / 0.05), 0 6px 20px -12px rgb(14 19 32 / 0.1);
+  --jr-shadow-hover: 0 10px 28px -12px rgb(79 70 229 / 0.18), 0 2px 6px -2px rgb(14 19 32 / 0.06);
+  --jr-ring: rgb(79 70 229 / 0.35);
+  --jr-glow-1: rgb(79 70 229 / 0.07);
+  --jr-glow-2: rgb(8 145 178 / 0.05);
 }
 
 @theme inline {
@@ -72,12 +78,15 @@
   --color-danger: var(--jr-danger);
   --color-info: var(--jr-info);
   --shadow-card: var(--jr-shadow);
-  --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --shadow-card-hover: var(--jr-shadow-hover);
+  --font-sans: var(--font-inter), "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --animate-fade-in: fade-in 0.2s ease-out both;
-  --animate-slide-up: slide-up 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  --animate-slide-in-right: slide-in-right 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  --animate-slide-in-left: slide-in-left 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-slide-up: slide-up 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-slide-in-right: slide-in-right 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-slide-in-left: slide-in-left 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes fade-in {
@@ -99,11 +108,19 @@
 
 @layer base {
   body {
-    background: var(--jr-canvas);
+    background-color: var(--jr-canvas);
+    background-image:
+      radial-gradient(60% 35% at 18% 0%, var(--jr-glow-1), transparent 70%),
+      radial-gradient(50% 30% at 88% 4%, var(--jr-glow-2), transparent 70%);
+    background-attachment: fixed;
     color: var(--jr-fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
   :focus-visible {
     outline: 2px solid var(--jr-ring);

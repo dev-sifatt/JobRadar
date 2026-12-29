@@ -26,9 +26,9 @@ export interface AiScreenVerdict {
   reason: string;
 }
 
-// Requirements and location rules often sit at the end of a posting, so long ones keep both ends
-const DESC_HEAD_CHARS = 3200;
-const DESC_TAIL_CHARS = 1200;
+// Requirements and location rules often sit in the middle or at the end of a posting, so keep generous head & tail windows
+const DESC_HEAD_CHARS = 5000;
+const DESC_TAIL_CHARS = 2500;
 
 function clipDescription(description: string): string {
   if (description.length <= DESC_HEAD_CHARS + DESC_TAIL_CHARS) return description;
@@ -44,8 +44,11 @@ function buildPrompt(batch: AiScreenInput[]): string {
     id: i + 1,
     title: j.title,
     company: j.company,
-    // A bare "Bangladesh" is a missing location; left as is, the model reads it as "anywhere in the country"
-    location: j.isBangladesh && /^\s*(?:bangladesh|বাংলাদেশ)\s*$/i.test(j.location) ? "Not stated" : j.location,
+    // A bare "Bangladesh" (or synthetic "Bangladesh (Hybrid / Remote)") is a missing/unverified location
+    location:
+      j.isBangladesh && /^\s*(?:bangladesh(?:\s*\(hybrid\s*\/\s*remote\))?|বাংলাদেশ)\s*$/i.test(j.location)
+        ? "Not stated"
+        : j.location,
     category: getCategoryMeta(j.category).label,
     based_in_bangladesh: j.isBangladesh,
     is_bank: isBankJob(j),
@@ -68,6 +71,7 @@ CHECKS (answer each per job). Do NOT judge how relevant or attractive the job is
    (b) the posting says it hires from anywhere / worldwide / in Asia or Bangladesh, or takes international contractors from any country;
    (c) it explicitly requires Bengali / Bangla speakers, or explicitly offers visa sponsorship to international applicants.
    Otherwise FALSE. A job listed under a specific foreign country or city (e.g. "Campinas, Brazil", "Denver, CO", "Egypt") is restricted to that place unless (b) or (c) applies, even if it is remote. A description that never says where applicants may live does NOT satisfy (b). Also FALSE for US only, EU/UK right to work, India only, pay quoted only in another country's local currency, a team limited to one country ("join our US team"), or security clearance.
+   IMPORTANT: Always trust explicit country restrictions inside the job description (e.g. "India only", "Eligible locations: India", "US residents only") over the location field — if the description restricts the role to another country, geoEligible MUST be FALSE even if based_in_bangladesh is true.
 3. experienceOk: compare the MINIMUM required years with ${ALERT_CANDIDATE.maxRequiredExperienceYears}, never with the candidate's own years (stretch applications are wanted). FALSE only when the minimum is greater than ${ALERT_CANDIDATE.maxRequiredExperienceYears} or the role is explicitly senior/lead/principal/head level.
    Examples: "2 years" → TRUE, "3 years" → TRUE, "at least 3 years" → TRUE, "3-5 years" → TRUE (minimum 3), "3+ years" → TRUE, "4 years" → FALSE, "at least 4 years" → FALSE, "4+ years" → FALSE, "4-6 years" → FALSE, "5+ years" → FALSE.
    Age limits are not experience. "Preferred" experience never fails.
@@ -86,8 +90,13 @@ CHECKS (answer each per job). Do NOT judge how relevant or attractive the job is
    (g) it is a sales or marketing role of any kind: its title or main duties are selling, sales targets, business development, lead generation, digital or field marketing, SEO / paid ads or brand promotion. A developer or data role on a sales or marketing product is NOT in (g);
    (h) the highest monthly salary it states is below Tk ${MIN_MONTHLY_SALARY_BDT} (BDT). A salary that is unstated, negotiable, only a minimum, or in another currency is NOT in (h);
    (i) it is posted by the platform "SME Careers";
-   (j) it is a customer service or customer support role of any kind: customer service / care / support / success / experience, client service, call or contact centre, helpline, live chat or support agent. This applies to bank jobs too.
-   Bank jobs ("is_bank": true) are exempt from (a), (b) and (c).
+   (j) it is a customer service or customer support role of any kind: customer service / care / support / success / experience, client service, call or contact centre, helpline, live chat or support agent. This applies to bank jobs too;
+   (k) it is a teaching profession role (school, college, university, coaching centre, lecturer, teacher, instructor, professor, academic coordinator, teaching assistant, classroom tutor). AI-training "AI Tutor" gigs on Outlier/Mindrift are NOT in (k);
+   (l) it is a cybersecurity role (cyber security, information security, InfoSec, SOC, SIEM, VAPT, pen-testing, AppSec, DevSecOps, IAM, threat hunting, incident response, ISO 27001, vulnerability/security analyst or engineer);
+   (m) it is a managerial role (Manager, Assistant Manager, Deputy Manager, Branch/Project/Product/Operations/Engineering/Relationship Manager, Supervisor, Superintendent, or a role whose primary duty is managing people, budgets, or hiring). Entry-level Management Trainee / MTO / Management Associate programs are NOT in (m);
+   (n) it is a research project role (Research Project, Research Assistant / Associate / Fellow / Officer / Coordinator, Project Fellow, grant-funded or university/NGO study project role, postdoc).
+   Bank jobs ("is_bank": true) are exempt from (a), (b) and (c) only.
+   CRITICAL: Read the ENTIRE description carefully for required years of experience, including middle and end sections ("Qualifications", "Requirements", "What you bring"). If it requires more than ${ALERT_CANDIDATE.maxRequiredExperienceYears} years of experience (e.g. "4+ years", "5+ years", "at least 5 years"), experienceOk MUST be FALSE.
 passed = all seven are TRUE.
 reason = one short sentence naming the blocker, or "Eligible".
 
@@ -156,7 +165,15 @@ export function applyExperienceLimit(verdict: AiScreenVerdict, description: stri
 
 /** The bank exemption covers the industry, parlour and clerical rules only; every other refusal stands. */
 export function applyBankExemption(verdict: AiScreenVerdict, job: AiScreenInput): AiScreenVerdict {
-  if (verdict.wantedOk || !isBankJob(job) || /devops|design|accepting|closed|filled|sales|selling|marketing|business development|salary|sme careers|customer|client service|call cent|contact cent|helpline|support agent/i.test(verdict.reason)) return verdict;
+  if (
+    verdict.wantedOk ||
+    !isBankJob(job) ||
+    /devops|design|accepting|closed|filled|sales|selling|marketing|business development|salary|sme careers|customer|client service|call cent|contact cent|helpline|support agent|teach|lectur|instructor|professor|tutor|cyber|infosec|security|soc\b|siem|vapt|pen[\s-]?test|manager|supervis|research project|research (?:assistant|associate|fellow|officer)|grant|postdoc/i.test(
+      verdict.reason
+    )
+  ) {
+    return verdict;
+  }
   const { isJobVacancy, geoEligible, experienceOk, educationOk, cgpaOk, genderOk } = verdict;
   const passed = isJobVacancy && geoEligible && experienceOk && educationOk && cgpaOk && genderOk;
   return { ...verdict, wantedOk: true, passed, reason: passed ? "Eligible" : verdict.reason };

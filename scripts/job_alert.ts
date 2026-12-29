@@ -45,6 +45,7 @@ import {
 import {
   findCgpaBlock,
   findDegreeMismatch,
+  findExperienceBlock,
   findSeniorTitle,
   RuleHit,
 } from "../src/services/alert/eligibility_rules";
@@ -429,21 +430,31 @@ export function isFastPathBDEligible(job: Job): boolean {
   return false;
 }
 
+const GLOBAL_REMOTE_BOARD_URL =
+  /himalayas\.app|remotive\.com|weworkremotely\.com|remoteok\.com|jobicy\.com|workingnomads\.com|arc\.dev|wellfound\.com|flexjobs\.com|arbeitnow\.com/i;
+
 /**
  * True when the job is located in Bangladesh: BD location, BD job board, or a domestic
- * BD employer, unless the location explicitly names another country (e.g. BRAC International, Uganda).
+ * BD employer, unless it comes from a global remote board or explicitly names another country.
  */
 export function isBangladeshJob(job: Job): boolean {
-  const loc = `${job.location || ""} ${job.country || ""}`.toLowerCase();
-  if (/bangladesh|dhaka|chattogram|chittagong|sylhet|rajshahi|khulna|barishal|rangpur|mymensingh|gazipur|narayanganj|cumilla|comilla|bogura/.test(loc)) {
-    return true;
-  }
-  if (isNonBDCountryRestricted(job.location, job.country)) return false;
-
   const url = (job.sourceUrl || "").toLowerCase();
   if (/bdjobs\.com|teletalk\.com\.bd|careerjet\.com\.bd|bdtechjobs\.com|\.com\.bd|\.org\.bd|\.gov\.bd|\.edu\.bd/.test(url)) {
     return true;
   }
+  if (isNonBDCountryRestricted(job.location, job.country)) return false;
+
+  // Global remote boards (e.g. Himalayas) often get mislabeled "Bangladesh (Hybrid / Remote)" by web search.
+  // Never treat them as domestic BD jobs — force them through full-page enrichment, geo checks & AI screening.
+  if (GLOBAL_REMOTE_BOARD_URL.test(url)) {
+    return false;
+  }
+
+  const loc = `${job.location || ""} ${job.country || ""}`.toLowerCase();
+  if (/bangladesh|dhaka|chattogram|chittagong|sylhet|rajshahi|khulna|barishal|rangpur|mymensingh|gazipur|narayanganj|cumilla|comilla|bogura/.test(loc)) {
+    return true;
+  }
+
   const company = (job.company || "").toLowerCase();
   if (BD_DOMESTIC_COMPANIES.some((c) => c.length > 3 && company.includes(c))) return true;
   if (BD_GLOBAL_MNCS.some((c) => company.includes(c)) && /bangladesh|\bbd\b|dhaka/.test(company)) return true;
@@ -689,6 +700,44 @@ export async function fetchLeverFullDescription(url: string): Promise<string | n
   return null;
 }
 
+function extractJsonLdLocationHint(html: string): string {
+  const blocks = html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi);
+  const parts: string[] = [];
+  const collectNames = (node: unknown): string[] => {
+    if (!node) return [];
+    if (typeof node === "string") return [node.trim()];
+    if (Array.isArray(node)) return node.flatMap(collectNames);
+    if (typeof node === "object") {
+      const obj = node as Record<string, unknown>;
+      if (typeof obj.name === "string") return [obj.name.trim()];
+      if (obj.address && typeof obj.address === "object") {
+        const addr = obj.address as Record<string, unknown>;
+        return [addr.addressLocality, addr.addressRegion, addr.addressCountry]
+          .filter((v): v is string => typeof v === "string" && v.trim().length > 0)
+          .map((v) => v.trim());
+      }
+    }
+    return [];
+  };
+
+  for (const m of blocks) {
+    try {
+      const parsed = JSON.parse(m[1].trim());
+      const items = Array.isArray(parsed) ? parsed : parsed?.["@graph"] ? parsed["@graph"] : [parsed];
+      for (const item of items) {
+        if (!item || typeof item !== "object") continue;
+        const type = String((item as Record<string, unknown>)["@type"] || "");
+        if (!/JobPosting/i.test(type)) continue;
+        const reqs = collectNames((item as Record<string, unknown>).applicantLocationRequirements);
+        if (reqs.length > 0) parts.push(`Eligible applicant locations: ${[...new Set(reqs)].join(", ")}`);
+        const jobLoc = collectNames((item as Record<string, unknown>).jobLocation);
+        if (jobLoc.length > 0) parts.push(`Job location: ${[...new Set(jobLoc)].join(", ")}`);
+      }
+    } catch {}
+  }
+  return parts.length > 0 ? `[Verified page location: ${parts.join(" | ")}]\n\n` : "";
+}
+
 export async function fetchGenericWebDescription(url: string): Promise<string | null> {
   try {
     const controller = new AbortController();
@@ -706,13 +755,15 @@ export async function fetchGenericWebDescription(url: string): Promise<string | 
     const html = await res.text();
     if (!html || html.length < 200) return null;
 
+    const locationHint = extractJsonLdLocationHint(html);
+
     const cleaned = html
       .replace(/<script[\s\S]*?<\/script>/gi, " ")
       .replace(/<style[\s\S]*?<\/style>/gi, " ")
       .replace(/<nav[\s\S]*?<\/nav>/gi, " ")
-      .replace(/<footer[\s\S]*?<\/footer>/gi, " ")
-      .replace(/<header[\s\S]*?<\/header>/gi, " ");
+      .replace(/<footer[\s\S]*?<\/footer>/gi, " ");
 
+    // Keep <header> inside <main>/<article> so location badges like "India only" on Himalayas are preserved
     const mainMatch = cleaned.match(/<(?:main|article)[^>]*>([\s\S]*?)<\/(?:main|article)>/i);
     const targetHtml = mainMatch ? mainMatch[1] : cleaned;
 
@@ -727,7 +778,7 @@ export async function fetchGenericWebDescription(url: string): Promise<string | 
       .replace(/\s+/g, " ")
       .trim();
 
-    return text.slice(0, 6000);
+    return `${locationHint}${text}`.slice(0, 6000);
   } catch {
     return null;
   }
@@ -741,10 +792,14 @@ export async function fetchGenericWebDescription(url: string): Promise<string | 
 export async function enrichJobDescriptionIfNeeded(job: Job): Promise<string> {
   const currentDesc = job.description || "";
   const url = job.sourceUrl || "";
+  const needsRemoteBoardVerification =
+    GLOBAL_REMOTE_BOARD_URL.test(url) && !currentDesc.includes("[Verified page location:");
 
-  // If already comprehensive (> 500 chars) and not boilerplate, use it
+  // If already comprehensive (>= 1200 chars), not boilerplate, and verified (if global remote board), use it.
+  // Shorter excerpts (400-1199 chars) often cut off the Requirements / Experience section.
   if (
-    currentDesc.length >= 500 &&
+    !needsRemoteBoardVerification &&
+    currentDesc.length >= 1200 &&
     !currentDesc.startsWith("Verified LinkedIn opening:") &&
     !currentDesc.startsWith("Direct opening at ") &&
     !currentDesc.startsWith("Direct verified opening at ")
@@ -770,8 +825,8 @@ export async function enrichJobDescriptionIfNeeded(job: Job): Promise<string> {
     if (fetched && fetched.length > 100) return fetched;
   }
 
-  // 4. Any other platform or external link if description is sparse
-  if (url.startsWith("http") && currentDesc.length < 400) {
+  // 4. Any other platform or global remote board needing full description / location verification
+  if (url.startsWith("http") && (currentDesc.length < 1200 || needsRemoteBoardVerification)) {
     const fetched = await fetchGenericWebDescription(url);
     if (fetched && fetched.length > 150) return fetched;
   }
@@ -825,7 +880,7 @@ export function findDeterministicBlocker(job: Job, category?: AlertCategoryId): 
   }
 
   const text = `${job.title}\n${job.description || ""}`;
-  for (const check of [findCgpaBlock, findDegreeMismatch]) {
+  for (const check of [findExperienceBlock, findCgpaBlock, findDegreeMismatch]) {
     const hit = check(text);
     if (hit.blocked) return hit;
   }
@@ -1314,7 +1369,13 @@ export async function runJobAlertScan() {
       if (/^(Bdjobs|Teletalk)/.test(c.job.sourceName || "")) return; // structured sources already carry requirements
       try {
         const full = await enrichJobDescriptionIfNeeded(c.job);
-        if (full && full.length > (c.job.description || "").length) c.job.description = full;
+        if (
+          full &&
+          (full.length > (c.job.description || "").length ||
+            (full.startsWith("[Verified page location:") && !(c.job.description || "").includes("[Verified page location:")))
+        ) {
+          c.job.description = full;
+        }
       } catch {}
     });
 

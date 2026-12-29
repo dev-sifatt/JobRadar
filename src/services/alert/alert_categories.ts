@@ -24,7 +24,7 @@ export interface AlertCategoryMeta {
 export const ALERT_CATEGORIES: AlertCategoryMeta[] = [
   { id: "ai_ml", label: "AI / ML / Data Science", emoji: "🤖" },
   { id: "software_it", label: "Software & IT", emoji: "💻" },
-  { id: "cyber_infra", label: "Cybersecurity, SOC & Enterprise IT", emoji: "🛡️" },
+  { id: "cyber_infra", label: "Enterprise IT & Infrastructure", emoji: "🖥️" },
   { id: "data_analytics", label: "Data & Analytics", emoji: "📊" },
   { id: "mto_trainee", label: "MNC & Bank MTO / Graduate Programs", emoji: "🎓" },
   { id: "banking", label: "Bank Jobs", emoji: "🏦" },
@@ -83,21 +83,25 @@ const TRADE_TITLE =
 
 // ── Teaching posts (schools, colleges, universities, coaching centres): the candidate does not want these
 const TEACHING_TITLE =
-  /\b(teachers?|teaching|lecturer|instructor|tutor|educator|faculty|demonstrator|academic coordinator|professor|headmaster|head teacher)\b|শিক্ষক|শিক্ষিকা|প্রভাষক|প্রশিক্ষক|অধ্যাপক/i;
+  /\b(teachers?|teaching|lecturer|instructor|tutor|educator|faculty|demonstrator|academic coordinator|academic officer|professor|headmaster|head teacher|principal|vice principal|dean|teaching assistant|coaching)\b|শিক্ষক|শিক্ষিকা|প্রভাষক|প্রশিক্ষক|অধ্যাপক|টিউটর/i;
 // "AI Tutor" / "Physics Tutor" on Outlier, Mindrift etc. is AI-training work, not teaching
 const AI_TRAINING_TUTOR = /\bai\b|\bllm\b|rlhf|model|annotat/i;
 
 const MTO_TITLE =
   /management trainee|\bmto\b|graduate trainee|trainee officer|probationary officer|young professional|graduate (?:program|programme|development|scheme)|international graduate|leadership (?:development )?program|leadership trainee|future leaders?|next business leader|\bnbl\b|\buflp\b|management development (?:program|programme)|\bmdp\b|executive trainee|trainee executive|management associate|associate trainee|trainee analyst|\bgtp\b|\bmt\b(?: program| programme)/i;
 
+// ── Cybersecurity roles: the candidate does not want these in Telegram alerts
+const CYBERSECURITY_TITLE =
+  /cyber|information security|info ?sec|\bit security|security (?:analyst|engineer|architect|specialist|operations|consultant|researcher|administrator|auditor|officer|manager)|\bsoc\b|security operations|\bsiem\b|penetration|pen[\s-]?test|\bvapt\b|ethical hack|appsec|application security|devsecops|iso ?27001|pci[\s-]?dss|threat (?:intel|hunt|analyst)|incident response|vulnerability|\biam\b|identity (?:and|&) access|ai security|ai safety|red team|blue team|forensic|network security|cloud security|\bciso\b|সাইবার/i;
+
 const CYBER_INFRA_TITLE =
-  /cyber|information security|info ?sec|\bit security|security (?:analyst|engineer|architect|specialist|operations|consultant|researcher|administrator|auditor)|\bsoc\b|security operations|\bsiem\b|penetration|pen[\s-]?test|\bvapt\b|ethical hack|appsec|application security|devsecops|\bgrc\b|governance,? risk|risk (?:and|&) compliance|\bit compliance|technology (?:risk|compliance)|\bit risk|\bit audit|information systems audit|iso ?27001|pci[\s-]?dss|threat (?:intel|hunt|analyst)|incident response|vulnerability|\biam\b|identity (?:and|&) access|network (?:engineer|administrator|admin|support|security|operations|specialist)|system(?:s)? (?:administrator|admin|engineer)|sysadmin|infrastructure|\bnoc\b|network operations|data cent(?:er|re)|cloud (?:engineer|support|administrator|operations|security|architect)|database administrator|\bdba\b|ai security|ai safety|red team|blue team|forensic|fraud (?:analyst|detection|monitoring)|enterprise it\b|\bit operations|help ?desk|service desk|desktop support|technical support|\bit support/i;
+  /\bgrc\b|governance,? risk|risk (?:and|&) compliance|\bit compliance|technology (?:risk|compliance)|\bit risk|\bit audit|information systems audit|network (?:engineer|administrator|admin|support|operations|specialist)|system(?:s)? (?:administrator|admin|engineer)|sysadmin|infrastructure|\bnoc\b|network operations|data cent(?:er|re)|cloud (?:engineer|support|administrator|operations|architect)|database administrator|\bdba\b|fraud (?:analyst|detection|monitoring)|enterprise it\b|\bit operations|help ?desk|service desk|desktop support|technical support|\bit support/i;
 
 const AI_ML_TITLE =
   /\bai\b|a\.i\.|artificial intelligence|machine learning|\bml\b|deep learning|\bllms?\b|large language|generative|gen ?ai|\bnlp\b|natural language|computer vision|data scien|prompt engineer|mlops|research scientist|applied scientist|ai research|\brag\b|chatbot|conversational ai|ai\/ml|ml\/ai|neural|reinforcement learning/i;
 
 const DATA_ANALYTICS_TITLE =
-  /data analy|analytics|business analy|\bbi\b|business intelligence|power ?bi|tableau|\bmis\b|reporting (?:analyst|executive|officer|specialist)|insights?\b|research analyst|statistic|quantitative|data engineer|\betl\b|data warehouse|sql developer|database (?:engineer|developer|officer)|product analyst|operations analyst|risk analyst|data (?:officer|executive|specialist|associate|management|steward|governance)|monitoring (?:and|&) evaluation|\bm&e\b|\bmeal\b|research associate|research assistant/i;
+  /data analy|analytics|business analy|\bbi\b|business intelligence|power ?bi|tableau|\bmis\b|reporting (?:analyst|executive|officer|specialist)|insights?\b|research analyst|statistic|quantitative|data engineer|\betl\b|data warehouse|sql developer|database (?:engineer|developer|officer)|product analyst|operations analyst|risk analyst|data (?:officer|executive|specialist|associate|management|steward|governance)|monitoring (?:and|&) evaluation|\bm&e\b|\bmeal\b/i;
 
 const FINANCE_ANALYST = /(?:financial|credit|investment|equity|tax|accounts?|treasury|audit) analyst/i;
 
@@ -177,6 +181,11 @@ export function classifyAlertCategory(job: ClassifiableJob, hint?: AlertCategory
   // 1. Teaching posts are never alerted
   if (TEACHING_TITLE.test(title) && !AI_TRAINING_TUTOR.test(title) && !REMOTE_GIG_PLATFORM.test(sourceText)) {
     return { category: null, rejection: "Teaching post" };
+  }
+
+  // 1b. Cybersecurity roles are never alerted
+  if (CYBERSECURITY_TITLE.test(title)) {
+    return { category: null, rejection: "Cybersecurity role" };
   }
 
   // 2. Remote AI-training / annotation / language gigs (before AI so "AI Trainer" lands here)
