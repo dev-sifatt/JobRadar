@@ -16266,5 +16266,67 @@
     "sourceUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-cloud-platform-engineer-betrieb-bonn-23235",
     "notifiedAt": "2026-12-31T17:37:15.447Z",
     "status": "rejected"
+  },
+  {
+    "hash": "9333dabb3934e3d952f3665c5a6aae58a6110f2517fdf188d57dc1d2e8be6678",
+    "title": "Database Engineer",
+    "company": "Neural Semiconductor | Dhaka",
+    "sourceUrl": "https://www.facebook.com/NeuralSemi/",
+    "notifiedAt": "2026-12-31T19:09:32.996Z"
+  },
+  {
+    "hash": "86c8044838d65d0d1c53cd3a78f084eba7a90b7648792b027b84a0f11d9c53b3",
+    "title": "AI Service Engineer • Remote (Work from Home ...",
+    "company": "ICS.AI",
+    "sourceUrl": "https://himalayas.app/companies/ics-ai/jobs/ai-service-engineer",
+    "notifiedAt": "2026-12-31T19:09:34.875Z"
+  },
+  {
+    "hash": "3ef84ad73fd045752bd7c8c34d97f3a30002f47dd49bb43bf777dec24abf877d",
+    "title": "AI Engineer (Forward Deployment Engineering)",
+    "company": "NestAI",
+    "sourceUrl": "https://se.linkedin.com/jobs/view/ai-engineer-forward-deployment-engineering-at-nestai-4503953807",
+    "notifiedAt": "2026-12-31T19:09:25.256Z",
+    "status": "rejected"
+  },
+  {
+    "hash": "2aee8ba0e07e2e56f09943a0d77cc356e05a21ef1bf41a057e062bbe5ddba1b2",
+    "title": "Generative AI & RAG Engineer",
+    "company": "Infosys",
+    "sourceUrl": "https://in.linkedin.com/jobs/view/generative-ai-rag-engineer-at-infosys-4503393196",
+    "notifiedAt": "2026-12-31T19:09:25.257Z",
+    "status": "rejected"
+  },
+  {
+    "hash": "8e8ff45618b27ae6e4913376e50a2dbdf7daa1255abcea193873a94f076270cb",
+    "title": "Business Intelligence Engineer",
+    "company": "CrossCountry Consulting",
+    "sourceUrl": "https://www.linkedin.com/jobs/view/business-intelligence-engineer-at-crosscountry-consulting-4488198073",
+    "notifiedAt": "2026-12-31T19:09:25.260Z",
+    "status": "rejected"
+  },
+  {
+    "hash": "8b7271c523b6c71d0cbb25939bdb252a5fdd896d5351616505533b28035a3f8d",
+    "title": "DevOps Engineer",
+    "company": "Langan Engineering & Environmental Services",
+    "sourceUrl": "https://pa.linkedin.com/jobs/view/devops-engineer-at-langan-engineering-environmental-services-4462044884",
+    "notifiedAt": "2026-12-31T19:09:26.370Z",
+    "status": "rejected"
+  },
+  {
+    "hash": "44fc8fc635534122b1bfb30ca48c1b1ac4b7f1bd19fdcb54f03239f942834e1a",
+    "title": "1031_Senior Data Scientist, Autonomous Driving",
+    "company": "TIER IV",
+    "sourceUrl": "https://jp.linkedin.com/jobs/view/1031-senior-data-scientist-autonomous-driving-at-tier-iv-4488132941",
+    "notifiedAt": "2026-12-31T19:09:26.370Z",
+    "status": "rejected"
+  },
+  {
+    "hash": "550e8452830ca45448ed7adab791e37152ce0e407673699be9b50b3e02e41b46",
+    "title": "Data Engineer with Microsoft Azure",
+    "company": "Sii Poland",
+    "sourceUrl": "https://pl.linkedin.com/jobs/view/data-engineer-with-microsoft-azure-at-sii-poland-4505390203",
+    "notifiedAt": "2026-12-31T19:09:31.289Z",
+    "status": "rejected"
   }
 ]
