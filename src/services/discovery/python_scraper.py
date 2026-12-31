@@ -2447,6 +2447,7 @@ def main():
     parser.add_argument("--limit", type=int, default=60, help="Max jobs to return")
     parser.add_argument("--track", type=str, default="all", help="Job track / category")
     parser.add_argument("--queries", type=str, default="", help="'||'-separated search queries that replace the track matrix")
+    parser.add_argument("--queries-file", type=str, default="", help="UTF-8 JSON file containing search queries")
     parser.add_argument("--broad", action="store_true", help="Accept non-tech roles (teaching, banking, trainee, annotation)")
     parser.add_argument("--budget", type=float, default=0, help="Soft time budget in seconds (0 = unlimited)")
     args = parser.parse_args()
@@ -2458,6 +2459,14 @@ def main():
     countries_list = [c.strip() for c in args.countries.split(",") if c.strip()]
     domains_list = [d.strip().lower() for d in args.domains.split(",") if d.strip()]
     queries_list = [q.strip() for q in args.queries.split("||") if q.strip()]
+    if args.queries_file:
+        try:
+            with open(args.queries_file, "r", encoding="utf-8") as query_file:
+                file_queries = json.load(query_file)
+            if isinstance(file_queries, list):
+                queries_list = [str(q).strip() for q in file_queries if str(q).strip()]
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"[python_scraper] Could not read query file: {exc}", file=sys.stderr)
 
     jobs = discover_jobs(
         skills_list, countries_list, domains_list, args.limit, args.track,

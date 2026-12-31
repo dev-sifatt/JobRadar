@@ -4,6 +4,8 @@ import { AlertCategoryId, getCategoryMeta, isBankEmployer } from "./alert_catego
 import { detectRequiredExperienceYears } from "./eligibility_rules";
 import { MIN_MONTHLY_SALARY_BDT } from "../jobs/blocked_jobs";
 
+const MAX_ALERT_REQUIRED_EXPERIENCE_YEARS = Math.min(2, ALERT_CANDIDATE.maxRequiredExperienceYears);
+
 export interface AiScreenInput {
   key: string;
   title: string;
@@ -15,6 +17,7 @@ export interface AiScreenInput {
 }
 
 export interface AiScreenVerdict {
+  roleRelevant: boolean;
   isJobVacancy: boolean;
   geoEligible: boolean;
   experienceOk: boolean;
@@ -55,16 +58,16 @@ function buildPrompt(batch: AiScreenInput[]): string {
     description: clipDescription(j.description || ""),
   }));
 
-  return `You screen job postings for ONE specific candidate and decide whether the candidate is ALLOWED TO APPLY.
-Be inclusive: the candidate wants every job they are eligible for, including ones that need a little learning.
-Only fail a job for a concrete, explicit blocker written in the posting.
+  return `You screen job postings for ONE specific candidate and decide whether each job is in the candidate's target fields and eligible to apply for.
+Read the job description and judge the actual duties. A matching word in the title or skills list alone is not enough.
 
 CANDIDATE
 ${describeCandidateForPrompt()}
 
-CHECKS (answer each per job). Do NOT judge how relevant or attractive the job is; only these seven checks matter.
-1. isJobVacancy: an employer is hiring for a real position (not an article, course, guide, listing page, or ad for a product).
-2. geoEligible: someone who lives in Dhaka city and CANNOT work outside it can get this job.
+CHECKS (answer each per job).
+1. roleRelevant: TRUE only when the job's main duties are directly related to AI engineering / applied AI, LLM or RAG engineering, AI agents, backend software engineering, data engineering, data analytics / BI, data science, or machine learning. Full-stack roles qualify only when backend engineering is a substantial part of the work. Read the responsibilities and required skills in the description. FALSE for unrelated banking/finance, business operations, sales, support, teaching, security, frontend-only, mobile-only, QA-only, generic DevOps/cloud, data entry, data labeling/annotation, or AI-training/evaluator jobs. A role is not relevant just because the description mentions AI, Python, SQL, or another target skill in passing. If the description is missing or too thin to establish the work, FALSE.
+2. isJobVacancy: an employer is hiring for a real position (not an article, course, guide, listing page, or ad for a product).
+3. geoEligible: someone who lives in Dhaka city and CANNOT work outside it can get this job.
    For jobs in Bangladesh: TRUE if the work is in Dhaka city or from home. Also TRUE for "Anywhere in Bangladesh" / nationwide postings (the placement may be in Dhaka), and when the location is "Not stated" and the description names no work place: never fail a job just because its location is missing. FALSE if the job must be based, posted or regularly travelled for outside Dhaka city (Gazipur, Narayanganj, Savar and Tongi count as outside).
    For jobs outside Bangladesh, TRUE only when at least one of these holds:
    (a) the location names no specific country or city ("Remote", "Worldwide", "Anywhere", "Global") and the posting sets no country restriction;
@@ -72,15 +75,15 @@ CHECKS (answer each per job). Do NOT judge how relevant or attractive the job is
    (c) it explicitly requires Bengali / Bangla speakers, or explicitly offers visa sponsorship to international applicants.
    Otherwise FALSE. A job listed under a specific foreign country or city (e.g. "Campinas, Brazil", "Denver, CO", "Egypt") is restricted to that place unless (b) or (c) applies, even if it is remote. A description that never says where applicants may live does NOT satisfy (b). Also FALSE for US only, EU/UK right to work, India only, pay quoted only in another country's local currency, a team limited to one country ("join our US team"), or security clearance.
    IMPORTANT: Always trust explicit country restrictions inside the job description (e.g. "India only", "Eligible locations: India", "US residents only") over the location field — if the description restricts the role to another country, geoEligible MUST be FALSE even if based_in_bangladesh is true.
-3. experienceOk: compare the MINIMUM required years with ${ALERT_CANDIDATE.maxRequiredExperienceYears}, never with the candidate's own years (stretch applications are wanted). FALSE only when the minimum is greater than ${ALERT_CANDIDATE.maxRequiredExperienceYears} or the role is explicitly senior/lead/principal/head level.
-   Examples: "2 years" → TRUE, "3 years" → TRUE, "at least 3 years" → TRUE, "3-5 years" → TRUE (minimum 3), "3+ years" → TRUE, "4 years" → FALSE, "at least 4 years" → FALSE, "4+ years" → FALSE, "4-6 years" → FALSE, "5+ years" → FALSE.
+4. experienceOk: compare the MINIMUM required years with ${MAX_ALERT_REQUIRED_EXPERIENCE_YEARS}, never with the candidate's own years. FALSE when the minimum is greater than ${MAX_ALERT_REQUIRED_EXPERIENCE_YEARS} or the role is explicitly senior/lead/principal/head level.
+   Examples: "2 years" → TRUE, "3 years" → FALSE, "at least 3 years" → FALSE, "3-5 years" → FALSE, "3+ years" → FALSE, "4 years" → FALSE, "5+ years" → FALSE.
    Age limits are not experience. "Preferred" experience never fails.
-4. educationOk: FALSE only if the posting REQUIRES a field the candidate clearly lacks and leaves no room for Physics or Computer Science (e.g. "BBA/MBA in Finance", "B.Pharm", "MBBS", "B.Sc. in Civil Engineering", "LLB", "CA/ACCA", "Diploma in Engineering only", "Hifz").
+5. educationOk: FALSE only if the posting REQUIRES a field the candidate clearly lacks and leaves no room for Physics or Computer Science (e.g. "BBA/MBA in Finance", "B.Pharm", "MBBS", "B.Sc. in Civil Engineering", "LLB", "CA/ACCA", "Diploma in Engineering only", "Hifz").
    TRUE for: any discipline; any Bachelor's/Master's; science / STEM / "Science or Mathematics" (Physics IS a science); Physics; CSE / CS / IT / ICT / Software / EEE / ETE / "Computer Science & Engineering", including "B.Sc. in CSE" or "Bachelor's in CSE/EEE" (the candidate's M.Sc. in Computer Science is accepted for these by most employers); "or related / equivalent field".
-5. cgpaOk: FALSE only if a MANDATORY minimum CGPA of ${ALERT_CANDIDATE.education.bachelorCgpaBelow.toFixed(2)} or higher (4.00 scale), or First Class / First Division, is required for the Bachelor's degree specifically or for ALL academic levels / every exam.
+6. cgpaOk: FALSE only if a MANDATORY minimum CGPA of ${ALERT_CANDIDATE.education.bachelorCgpaBelow.toFixed(2)} or higher (4.00 scale), or First Class / First Division, is required for the Bachelor's degree specifically or for ALL academic levels / every exam.
    TRUE for: SSC/HSC GPA rules (5.00 scale); Master's-only CGPA rules; "no third class/division"; "at least one / two first divisions" (the candidate's SSC/HSC results can satisfy these); "preferred" CGPA; a CGPA below ${ALERT_CANDIDATE.education.bachelorCgpaBelow.toFixed(2)} (e.g. 2.50, 2.75).
-6. genderOk: FALSE only if the posting accepts female applicants only. "Male/Female", "female candidates are encouraged / preferred" or no mention → TRUE.
-7. wantedOk: the candidate refuses some jobs. FALSE if any of these apply:
+7. genderOk: FALSE only if the posting accepts female applicants only. "Male/Female", "female candidates are encouraged / preferred" or no mention → TRUE.
+8. wantedOk: the candidate refuses some jobs. FALSE if any of these apply:
    (a) the employer is in the garments / apparel, textile, poultry or power-generation industry, or a background in one is asked;
    (b) beauty parlour or salon work;
    (c) routine clerical or counter work: data entry, computer operator or typist, office assistant, receptionist / front desk, call centre or telecalling, showroom or retail counter sales, medical information officer, or a job whose ONLY stated skill is MS Word / Excel. These are NOT in (c) and stay TRUE: MIS / data / reporting, HR, admin, operations and trainee officer roles. When unsure, TRUE;
@@ -97,14 +100,14 @@ CHECKS (answer each per job). Do NOT judge how relevant or attractive the job is
    (n) it is a research project role (Research Project, Research Assistant / Associate / Fellow / Officer / Coordinator, Project Fellow, grant-funded or university/NGO study project role, postdoc).
    Bank jobs ("is_bank": true) are exempt from (a), (b) and (c) only.
    CRITICAL: Read the ENTIRE description carefully for required years of experience, including middle and end sections ("Qualifications", "Requirements", "What you bring"). If it requires more than ${ALERT_CANDIDATE.maxRequiredExperienceYears} years of experience (e.g. "4+ years", "5+ years", "at least 5 years"), experienceOk MUST be FALSE.
-passed = all seven are TRUE.
+passed = all eight are TRUE.
 reason = one short sentence naming the blocker, or "Eligible".
 
 JOBS
 ${JSON.stringify(jobs, null, 1)}
 
 Respond with a JSON array only, one object per job in the same order:
-[{"id":1,"isJobVacancy":true,"geoEligible":true,"experienceOk":true,"educationOk":true,"cgpaOk":true,"genderOk":true,"wantedOk":true,"passed":true,"reason":"Eligible"}]`;
+[{"id":1,"roleRelevant":true,"isJobVacancy":true,"geoEligible":true,"experienceOk":true,"educationOk":true,"cgpaOk":true,"genderOk":true,"wantedOk":true,"passed":true,"reason":"Eligible"}]`;
 }
 
 function parseVerdicts(raw: string, size: number): Array<AiScreenVerdict | null> {
@@ -133,9 +136,11 @@ function parseVerdicts(raw: string, size: number): Array<AiScreenVerdict | null>
     const cgpaOk = bool(item.cgpaOk);
     const genderOk = bool(item.genderOk);
     const wantedOk = bool(item.wantedOk);
+    const roleRelevant = bool(item.roleRelevant, false);
     const passed =
-      isJobVacancy && geoEligible && experienceOk && educationOk && cgpaOk && genderOk && wantedOk && bool(item.passed);
+      roleRelevant && isJobVacancy && geoEligible && experienceOk && educationOk && cgpaOk && genderOk && wantedOk && bool(item.passed);
     out[idx] = {
+      roleRelevant,
       isJobVacancy,
       geoEligible,
       experienceOk,
@@ -157,9 +162,9 @@ function parseVerdicts(raw: string, size: number): Array<AiScreenVerdict | null>
 export function applyExperienceLimit(verdict: AiScreenVerdict, description: string): AiScreenVerdict {
   if (verdict.experienceOk) return verdict;
   const required = detectRequiredExperienceYears(description);
-  if (!required || required.years > ALERT_CANDIDATE.maxRequiredExperienceYears) return verdict;
-  const { isJobVacancy, geoEligible, educationOk, cgpaOk, genderOk, wantedOk } = verdict;
-  const passed = isJobVacancy && geoEligible && educationOk && cgpaOk && genderOk && wantedOk;
+  if (!required || required.years > MAX_ALERT_REQUIRED_EXPERIENCE_YEARS) return verdict;
+  const { roleRelevant, isJobVacancy, geoEligible, educationOk, cgpaOk, genderOk, wantedOk } = verdict;
+  const passed = roleRelevant && isJobVacancy && geoEligible && educationOk && cgpaOk && genderOk && wantedOk;
   return { ...verdict, experienceOk: true, passed, reason: passed ? "Eligible" : verdict.reason };
 }
 
@@ -174,8 +179,8 @@ export function applyBankExemption(verdict: AiScreenVerdict, job: AiScreenInput)
   ) {
     return verdict;
   }
-  const { isJobVacancy, geoEligible, experienceOk, educationOk, cgpaOk, genderOk } = verdict;
-  const passed = isJobVacancy && geoEligible && experienceOk && educationOk && cgpaOk && genderOk;
+  const { roleRelevant, isJobVacancy, geoEligible, experienceOk, educationOk, cgpaOk, genderOk } = verdict;
+  const passed = roleRelevant && isJobVacancy && geoEligible && experienceOk && educationOk && cgpaOk && genderOk;
   return { ...verdict, wantedOk: true, passed, reason: passed ? "Eligible" : verdict.reason };
 }
 

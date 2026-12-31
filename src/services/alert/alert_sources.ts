@@ -1,15 +1,14 @@
 import { RawDiscoveredJob } from "@/types/job";
 import { fetchBDJobsSweep } from "../jobs/sources/bdjobs";
 import { searchLinkedInGuestJobs, LinkedInGuestQuery } from "../jobs/sources/linkedin";
-import { fetchTeletalkBankCirculars } from "../jobs/sources/teletalk_banks";
 import { fetchDDGJobs } from "../jobs/sources/ddg_search";
 import { AlertCategoryId } from "./alert_categories";
+import { ALERT_SEARCH_KEYWORDS } from "./alert_keywords";
 
 /**
  * Personalized sweeps for the Telegram alert. They cover what the tech-track discovery
- * engine cannot: Bangladeshi banks, management-trainee programs,
- * any-background posts (incl. Facebook groups), cybersecurity / enterprise IT, analytics,
- * and remote AI-training / annotation gigs.
+ * engine cannot: targeted Bangladesh and remote searches for AI, backend, data engineering,
+ * analytics, data science and machine learning roles.
  */
 
 export interface SweepJob {
@@ -18,105 +17,95 @@ export interface SweepJob {
   hint?: AlertCategoryId;
 }
 
-// Bdjobs functional categories swept completely (ids verified against the Bdjobs API)
+// Bdjobs categories most likely to contain the requested engineering and data roles.
 const BDJOBS_CATEGORIES: Array<{ id: number; label: string; hint?: AlertCategoryId }> = [
-  { id: 2, label: "Bank / Non-Bank Financial Institution", hint: "banking" },
   { id: 8, label: "IT & Telecommunication" },
   { id: 13, label: "Research / Consultancy" },
-  { id: 15, label: "Data Entry / Operator / BPO" },
-  { id: 27, label: "Commercial / Export-Import" },
-  { id: 3, label: "Supply Chain / Procurement" },
 ];
 
-// Cross-category keyword searches on Bdjobs (MTO programs and analytics roles sit in many categories)
+// Cross-category Bdjobs searches for target roles.
 const BDJOBS_KEYWORDS = [
-  "management trainee", "trainee", "graduate", "any discipline", "fresher", "probationary officer",
-  "data analyst", "business analyst", "MIS", "analytics", "data scientist", "machine learning", "AI",
-  "cyber security", "information security", "SOC", "network engineer", "system administrator", "IT officer",
-  "ICT",
-  // Export trade & physical commerce
-  "export", "import", "merchandiser", "e-commerce", "international trade",
+  "AI engineer", "LLM engineer", "machine learning engineer", "data scientist", "data engineer",
+  "backend engineer", "backend developer", "full stack developer", "data analyst", "analytics engineer",
+  "business intelligence", "BI analyst", "Python developer",
 ];
 
 const LINKEDIN_BD_KEYWORDS = [
-  // Management trainee & graduate programs
-  "Management Trainee", "Graduate Trainee", "Trainee Officer", "Probationary Officer", "Young Professional",
-  // Banking
-  "Bank Officer", "Trainee Assistant Officer", "Cash Officer",
-  // Data & analytics
-  "Data Analyst", "Business Analyst", "MIS Executive", "Data Scientist", "BI Analyst",
-  // Cybersecurity & enterprise IT
-  "SOC Analyst", "Cyber Security", "Information Security", "Network Engineer", "System Administrator",
-  "IT Compliance", "IT Audit", "IT Officer", "Cloud Engineer",
-  // Open to any background
-  "Fresh Graduate", "Entry Level",
-  // Export trade & physical commerce
-  "Export Executive", "Commercial Executive", "Merchandiser", "Supply Chain Officer", "E-commerce Executive",
+  // AI engineering, LLM, agent, RAG and related application roles
+  "AI Engineer", "Applied AI Engineer", "AI Developer", "AI Application Engineer", "AI Software Engineer",
+  "Generative AI Engineer", "GenAI Engineer", "LLM Engineer", "LLM Application Engineer", "LLM Application Developer",
+  "Large Language Model Engineer", "AI Agent Engineer", "AI Agent Developer", "Agentic AI Engineer",
+  "Agent Developer", "Multi-Agent Systems Engineer", "RAG Engineer", "RAG Developer", "Retrieval Engineer",
+  "AI Search Engineer", "MCP Developer", "MCP Engineer", "AI Integration Engineer", "AI Tooling Engineer",
+  "LangChain Developer",
+  // Backend engineering
+  "Backend Developer", "Backend Engineer", "Python Developer", "Python Backend Engineer", "API Developer",
+  "Full Stack Developer", "Full Stack Engineer", "Software Engineer", "Java Developer", "Node.js Developer",
+  // Data engineering, analytics and BI
+  "Data Engineer", "Analytics Engineer", "Database Engineer", "Data Analyst",
+  "Business Intelligence Analyst", "BI Engineer", "Business Analyst", "Research Analyst",
+  // Data science and machine learning
+  "Data Scientist", "Machine Learning Engineer", "ML Engineer", "Applied Machine Learning Engineer",
+  "Deep Learning Engineer", "Computer Vision Engineer", "NLP Engineer", "MLOps Engineer", "Inference Engineer",
 ];
 
 const LINKEDIN_REMOTE_KEYWORDS = [
-  "Data Annotator", "AI Trainer", "Physics Expert", "Mathematics Expert", "Bengali Language",
-  "Transcription", "Search Quality Rater", "SOC Analyst", "Cyber Security Analyst", "Data Analyst",
-  "AI Security", "Junior Data Scientist",
-  // AI STEM & Bangla evaluation
-  "LLM Evaluator", "AI Tutor", "STEM Expert", "Bengali AI", "Bangla",
+  // Global remote roles in the same target fields
+  "AI Engineer", "Applied AI Engineer", "AI Developer", "AI Application Engineer", "AI Software Engineer",
+  "Generative AI Engineer", "GenAI Engineer", "LLM Engineer", "LLM Application Engineer", "Large Language Model Engineer",
+  "AI Agent Engineer", "AI Agent Developer", "Agentic AI Engineer", "Agent Developer", "Multi-Agent Systems Engineer",
+  "RAG Engineer", "RAG Developer", "Retrieval Engineer", "AI Search Engineer", "MCP Developer", "MCP Engineer",
+  "AI Integration Engineer", "LangChain Developer",
+  "Backend Engineer", "Python Backend Engineer", "API Developer", "Full Stack Engineer", "Software Engineer",
+  "Data Engineer", "Database Engineer", "Analytics Engineer", "Data Analyst", "Business Intelligence Analyst",
+  "BI Engineer", "Data Scientist",
+  "Machine Learning Engineer", "ML Engineer", "Applied Machine Learning Engineer",
+  "Deep Learning Engineer", "Neural Network Engineer", "Computer Vision Engineer", "NLP Engineer",
+  "MLOps Engineer", "AI Platform Engineer", "Inference Engineer",
 ];
 
+// Search the focused role vocabulary in bounded OR groups to avoid command/query-length limits.
+function buildKeywordSearchQueries(keywords: readonly string[]): string[] {
+  const groups: string[][] = [];
+  let current: string[] = [];
+  let length = 0;
+  for (const keyword of keywords) {
+    const term = `"${keyword.replace(/"/g, "")}"`;
+    const extra = term.length + (current.length > 0 ? 4 : 0);
+    if (current.length > 0 && length + extra > 1500) {
+      groups.push(current);
+      current = [];
+      length = 0;
+    }
+    current.push(term);
+    length += term.length + (current.length > 1 ? 4 : 0);
+  }
+  if (current.length > 0) groups.push(current);
+
+  return groups.map(
+    (group) => `("Bangladesh" OR "Dhaka" OR "remote worldwide" OR "remote anywhere") (${group.join(" OR ")}) (jobs OR hiring OR careers)`
+  );
+}
+
 const BROAD_WEB_QUERIES = [
-  // Facebook groups & pages (Bangladesh)
-  'site:facebook.com "management trainee" Bangladesh 2026',
-  'site:facebook.com "any discipline" job Dhaka 2026',
-  'site:facebook.com "যেকোনো বিষয়" নিয়োগ বিজ্ঞপ্তি 2026',
-  'site:facebook.com/groups "we are hiring" Dhaka "fresh graduate"',
-  'site:facebook.com/groups hiring "data analyst" Dhaka',
-  'site:facebook.com/groups hiring "SOC analyst" OR "cyber security" Bangladesh',
-  'site:linkedin.com/posts "hiring" "management trainee" Bangladesh',
-  // Bank circulars (public & private)
-  '"bank" "job circular" 2026 officer Bangladesh',
-  '"Bankers Selection Committee" circular 2026',
-  '"Trainee Assistant Officer" bank 2026',
-  '"Probationary Officer" bank Bangladesh 2026',
-  '"Management Trainee Officer" bank Bangladesh 2026',
-  '"Senior Officer" "Sonali Bank" OR "Janata Bank" OR "Agrani Bank" OR "Rupali Bank" circular 2026',
-  // Telecom / MNC graduate programs and analytics
-  '"Grameenphone" OR "Robi" OR "Banglalink" "management trainee" 2026',
-  '"Unilever" OR "BAT" OR "Nestle" OR "Reckitt" "management trainee" Bangladesh 2026',
-  '"data analyst" Dhaka hiring 2026',
-  '"SOC analyst" Dhaka 2026',
-  // Remote AI training / annotation open to Bangladesh
-  'site:outlier.ai physics OR mathematics OR coding',
-  'site:mindrift.ai physics OR mathematics OR coding',
-  'site:alignerr.com physics OR math OR "computer science"',
-  'site:dataannotation.tech remote',
-  '"Bengali" "AI trainer" OR "language expert" remote 2026',
-  '"Bengali speakers" remote annotation OR transcription 2026',
-  'site:jobs.lever.co "Bengali" remote',
-  'site:boards.greenhouse.io "Bengali"',
-  '"physics expert" "AI training" remote 2026',
-  // Remote cybersecurity & analytics
-  'site:himalayas.app "Security Analyst"',
-  'site:himalayas.app "Data Analyst"',
-  'site:weworkremotely.com "Data Analyst"',
-  '"SOC Analyst" remote worldwide 2026',
-  '"AI Security Engineer" remote 2026',
-  // AI STEM & Bangla evaluation gigs
-  '"Bengali" OR "Bangla" "AI" evaluator OR rater OR reviewer remote 2026',
-  '"STEM" "AI tutor" OR "AI trainer" remote physics OR mathematics 2026',
-  'site:jobs.ashbyhq.com "Bengali" OR "Bangla"',
-  'site:welocalize.com OR site:rws.com "Bengali" remote',
-  'site:mercor.com physics OR mathematics OR "computer science"',
-  // MNC & bank MTO / graduate programs in Bangladesh
-  '"Unilever Future Leaders" OR "UFLP" Bangladesh 2026',
-  '"BAT Bangladesh" OR "British American Tobacco Bangladesh" "management trainee" 2026',
-  '"Nestle Bangladesh" OR "Reckitt" OR "Marico Bangladesh" "management trainee" 2026',
-  '"bKash" OR "BRAC Bank" OR "City Bank" OR "Eastern Bank" "management trainee" 2026',
-  '"Standard Chartered" "International Graduate Programme" Bangladesh 2026',
-  '"Grameenphone" "Next Business Leader" OR "management trainee" 2026',
-  // Export trade & physical commerce (Bangladesh)
-  '"export" "commercial executive" OR "export executive" Dhaka 2026',
-  '"merchandiser" OR "buying house" job Dhaka 2026',
-  '"Amazon" "virtual assistant" OR "account manager" e-commerce Bangladesh 2026',
+  // AI, LLM, RAG and agent engineering
+  'Bangladesh hiring ("AI Engineer" OR "Applied AI Engineer" OR "Generative AI Engineer" OR "LLM Engineer")',
+  'Bangladesh hiring ("AI Agent Engineer" OR "RAG Engineer" OR "MCP Engineer" OR "AI Integration Engineer")',
+  // Backend engineering
+  'Bangladesh hiring ("Backend Engineer" OR "Python Backend Engineer" OR "API Developer" OR "Backend Developer")',
+  'Bangladesh hiring ("Full Stack Engineer" OR "Full Stack Developer" OR "Software Engineer") backend',
+  // Data engineering, analytics and data science / ML
+  'Bangladesh hiring ("Data Engineer" OR "Analytics Engineer" OR "Database Engineer")',
+  'Bangladesh hiring ("Data Analyst" OR "BI Analyst" OR "Business Intelligence Analyst" OR "Data Analytics")',
+  'Bangladesh hiring ("Data Scientist" OR "Machine Learning Engineer" OR "ML Engineer" OR "Applied Scientist")',
+  'Bangladesh hiring ("Deep Learning Engineer" OR "Computer Vision Engineer" OR "NLP Engineer" OR "MLOps Engineer")',
+  // Global remote roles; country and applicant eligibility are checked before alerting
+  'remote worldwide ("AI Engineer" OR "LLM Engineer" OR "RAG Engineer" OR "AI Agent Engineer") jobs',
+  'remote worldwide ("Backend Engineer" OR "Python Developer" OR "Data Engineer" OR "Data Scientist") jobs',
+  'remote worldwide ("Data Analyst" OR "Analytics Engineer" OR "Machine Learning Engineer") jobs',
 ];
+
+const KEYWORD_WEB_QUERIES = buildKeywordSearchQueries(ALERT_SEARCH_KEYWORDS);
 
 export interface SweepOptions {
   sinceDays: number;
@@ -153,22 +142,18 @@ export async function runPersonalizedSweeps(options: SweepOptions): Promise<Swee
     ];
   })();
 
-  const teletalkTask = fetchTeletalkBankCirculars({ sinceDays: options.sinceDays }).then((jobs) =>
-    jobs.map((raw) => ({ raw, origin: "Teletalk Alljobs", hint: "banking" as AlertCategoryId }) as SweepJob)
-  );
-
   const webTask = fetchDDGJobs({
-    queries: BROAD_WEB_QUERIES,
+    queries: [...KEYWORD_WEB_QUERIES, ...BROAD_WEB_QUERIES],
     broad: true,
     countries: ["Bangladesh", "Worldwide"],
     domains: ["*"],
     limit: 150,
     track: "all",
-    budgetSec: options.searchBudgetSec,
-  }).then((jobs) => jobs.map((raw) => ({ raw, origin: "Web & Facebook search" }) as SweepJob));
+    budgetSec: Math.max(options.searchBudgetSec, 300),
+  }).then((jobs) => jobs.map((raw) => ({ raw, origin: "Web keyword search" }) as SweepJob));
 
-  const labels = ["Bdjobs sweep", "LinkedIn personalized", "Teletalk banks", "Web & Facebook search"];
-  const settled = await Promise.allSettled([bdjobsTask, linkedInTask, teletalkTask, webTask]);
+  const labels = ["Bdjobs target-role sweep", "LinkedIn target-role search", "Web keyword search"];
+  const settled = await Promise.allSettled([bdjobsTask, linkedInTask, webTask]);
 
   const out: SweepJob[] = [];
   settled.forEach((s, i) => {

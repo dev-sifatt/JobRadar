@@ -1,5 +1,8 @@
 import { spawn } from "child_process";
+import fs from "fs";
+import os from "os";
 import path from "path";
+import { randomUUID } from "crypto";
 import { pythonExecutable } from "@/server/python";
 import { RawDiscoveredJob } from "@/types/job";
 
@@ -22,9 +25,15 @@ const HARD_KILL_MS = 300000; // 5 minute absolute ceiling for the Python worker
 export async function fetchDDGJobs(params: DDGSearchParams = {}): Promise<RawDiscoveredJob[]> {
   return new Promise((resolve) => {
     let settled = false;
+    let queryFilePath: string | undefined;
     const finish = (jobs: RawDiscoveredJob[]) => {
       if (settled) return;
       settled = true;
+      if (queryFilePath) {
+        try {
+          fs.rmSync(queryFilePath, { force: true });
+        } catch {}
+      }
       resolve(jobs);
     };
 
@@ -45,7 +54,9 @@ export async function fetchDDGJobs(params: DDGSearchParams = {}): Promise<RawDis
         "--track", trackArg
       ];
       if (params.queries && params.queries.length > 0) {
-        args.push("--queries", params.queries.join("||"));
+        queryFilePath = path.join(os.tmpdir(), `jobradar-ddg-${process.pid}-${randomUUID()}.json`);
+        fs.writeFileSync(queryFilePath, JSON.stringify(params.queries), "utf8");
+        args.push("--queries-file", queryFilePath);
       }
       if (params.broad) {
         args.push("--broad");

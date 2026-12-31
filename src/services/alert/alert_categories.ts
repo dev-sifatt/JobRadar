@@ -183,7 +183,7 @@ export function classifyAlertCategory(job: ClassifiableJob, hint?: AlertCategory
     return { category: null, rejection: "Teaching post" };
   }
 
-  // 1b. Cybersecurity roles are never alerted
+  // Cybersecurity roles are excluded from Telegram alerts.
   if (CYBERSECURITY_TITLE.test(title)) {
     return { category: null, rejection: "Cybersecurity role" };
   }

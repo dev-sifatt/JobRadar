@@ -44,6 +44,7 @@ import {
 } from "../src/services/alert/alert_categories";
 import {
   findCgpaBlock,
+  detectRequiredExperienceYears,
   findDegreeMismatch,
   findExperienceBlock,
   findSeniorTitle,
@@ -76,10 +77,9 @@ const TECH_TRACKS: RoleCategory[] = [
   "ai_engineering",
   "machine_learning",
   "data_engineering",
-  "devops",
-  "annotation",
 ];
 const TECH_TRACK_CONCURRENCY = 2;
+const TARGET_ALERT_CATEGORIES = new Set<AlertCategoryId>(["ai_ml", "software_it", "data_analytics"]);
 
 // Time budget: GitHub Actions kills the job at 30 minutes, so discovery + screening must finish well before
 const RUN_STARTED_AT = Date.now();
@@ -861,7 +861,7 @@ export function unwrapAggregatorRepost(job: Job): void {
 
 /** Runs every deterministic blocker over the job text; returns the first one that fires. */
 export function findDeterministicBlocker(job: Job, category?: AlertCategoryId): RuleHit | null {
-  // SME Careers, sales / marketing, customer service, female-only, 4+ years of experience and
+  // SME Careers, sales / marketing, customer service, female-only, 3+ years of experience and
   // low salary: the same rules the web dashboard applies
   const never = findBlockedJob(job);
   if (never.blocked) return never;
@@ -880,6 +880,16 @@ export function findDeterministicBlocker(job: Job, category?: AlertCategoryId): 
   }
 
   const text = `${job.title}\n${job.description || ""}`;
+  // Telegram alerts are limited to roles requiring under 3 years. The shared eligibility helper
+  // uses the candidate profile ceiling, so enforce the alert's explicit 3+ cutoff here as well.
+  const requiredExperience = detectRequiredExperienceYears(text);
+  if (requiredExperience && requiredExperience.years >= 3) {
+    return {
+      blocked: true,
+      reason: `Requires ${requiredExperience.years}+ years of experience (Telegram alert limit is under 3)`,
+      evidence: requiredExperience.evidence,
+    };
+  }
   for (const check of [findExperienceBlock, findCgpaBlock, findDegreeMismatch]) {
     const hit = check(text);
     if (hit.blocked) return hit;
@@ -1220,7 +1230,7 @@ export async function runJobAlertScan() {
 
   // ── Phase 1: discovery. Personalized sweeps run first: running them alongside the tech tracks
   // made LinkedIn throttle the personalized queries (0 results in testing).
-  console.log("\n🔎 [Phase 1a] Personalized sweeps (Bdjobs, LinkedIn, Teletalk, EURAXESS, web & Facebook)...");
+  console.log("\n🔎 [Phase 1a] Target-role sweeps (Bdjobs, LinkedIn, web keywords)...");
   const personal = await collectPersonalizedJobs();
   console.log("\n🔎 [Phase 1b] Tech-track discovery...");
   const tech = await collectTechTrackJobs();
@@ -1286,6 +1296,10 @@ export async function runJobAlertScan() {
       reject(decision.rejection || "No category", job);
       continue;
     }
+    if (!TARGET_ALERT_CATEGORIES.has(decision.category)) {
+      reject("Outside the requested AI, backend, data science, ML or analytics job families", job);
+      continue;
+    }
 
     // Filter 4: geography: Bangladesh or remote open to Bangladesh
     const isBD = isBangladeshJob(job);
@@ -1305,7 +1319,7 @@ export async function runJobAlertScan() {
       }
     }
 
-    // Filter 5: deterministic blockers (seniority, >4 yrs experience, CGPA ≥ 3.00, degree mismatch)
+    // Filter 5: deterministic blockers (seniority, 3+ yrs experience, CGPA ≥ 3.00, degree mismatch)
     const blocker = findDeterministicBlocker(job, decision.category);
     if (blocker) {
       reject(blocker.reason || "Ineligible", job, true);
@@ -1336,7 +1350,7 @@ export async function runJobAlertScan() {
   // Remember screened-out jobs so later runs spend their AI budget on new ones. A thin description
   // (failed fetch) is not trusted, so those jobs are checked again next run.
   const rememberRejection = (c: Candidate, certain = false) => {
-    const structured = /^(Bdjobs|Teletalk)/.test(c.job.sourceName || "");
+    const structured = /^Bdjobs/.test(c.job.sourceName || "");
     if (!certain && !structured && (c.job.description || "").length < 400) return;
     rejectedEntries.push({
       hash: c.hash,
@@ -1366,7 +1380,7 @@ export async function runJobAlertScan() {
     screened += slice.length;
 
     await mapWithConcurrency(slice, 4, async (c) => {
-      if (/^(Bdjobs|Teletalk)/.test(c.job.sourceName || "")) return; // structured sources already carry requirements
+      if (/^Bdjobs/.test(c.job.sourceName || "")) return; // structured source already carries requirements
       try {
         const full = await enrichJobDescriptionIfNeeded(c.job);
         if (
@@ -1419,12 +1433,11 @@ export async function runJobAlertScan() {
       { batchSize: 5, deadlineAt: screeningDeadline, delayMs: 300 }
     );
 
-    const passed: Array<{ c: Candidate; unverified?: string }> = [];
+    const passed: Candidate[] = [];
     for (const c of ready) {
       const v = verdicts.get(c.hash) ?? null;
       if (v === null) {
-        if (c.isBD) passed.push({ c, unverified: "AI eligibility check unavailable" });
-        else console.log(`   ⏸️  [AI unavailable, not sent] "${c.job.title}" at ${c.job.company}`);
+        console.log(`AI relevance/eligibility check unavailable, not sent: "${c.job.title}" at ${c.job.company}`);
         continue;
       }
       if (!v.passed) {
@@ -1432,28 +1445,28 @@ export async function runJobAlertScan() {
         rememberRejection(c);
         continue;
       }
-      passed.push({ c });
+      passed.push(c);
     }
 
-    for (const { c, unverified } of passed) {
+    for (const c of passed) {
       const status = await checkApplicationStatus(c.job.sourceUrl);
       if (status === "closed") {
         reject("No longer accepting applications", c.job, true);
         rememberRejection(c, true);
       } else {
-        approve(c, unverified || (status === "unknown" ? "may no longer accept applications" : undefined));
+        approve(c, status === "unknown" ? "may no longer accept applications" : undefined);
       }
     }
   }
 
-  // Time budget spent: the remaining Bangladesh jobs get the rule checks only (no page fetch, no AI)
+  // Jobs without an AI verdict cannot pass the relevance check, including when the time budget is spent.
   for (const c of queues.bd.slice(offsets.bd)) {
     const expired = findStaleBlock(c.job);
     const blocker = expired.blocked ? expired : findDeterministicBlocker(c.job, c.category);
     if (blocker) {
       reject(blocker.reason || "Ineligible", c.job, true);
     } else {
-      approve(c, "scan ran out of time before the full check");
+      console.log(`AI relevance/eligibility check not completed, not sent: "${c.job.title}" at ${c.job.company}`);
     }
   }
 
