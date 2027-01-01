@@ -16328,5 +16328,83 @@
     "sourceUrl": "https://pl.linkedin.com/jobs/view/data-engineer-with-microsoft-azure-at-sii-poland-4505390203",
     "notifiedAt": "2026-12-31T19:09:31.289Z",
     "status": "rejected"
+  },
+  {
+    "hash": "0a8823dfd027327141eec624119a6334d46497d8042875212e9823fd50f59921",
+    "title": "Machine Learning Engineer",
+    "company": "ADN DigiNet Limited",
+    "sourceUrl": "https://skill.jobs/jobs/machine-learning-engineer-BHXxfzhu",
+    "notifiedAt": "2027-01-01T04:09:53.341Z"
+  },
+  {
+    "hash": "b7f4ac375d411f1ea42267dc9b0d5c1b180a7ecc087914e19ee3aaee859a39c1",
+    "title": "Full Stack Developer",
+    "company": "Wambi",
+    "sourceUrl": "https://himalayas.app/companies/wambi/jobs/full-stack-developer-remote",
+    "notifiedAt": "2027-01-01T04:09:55.192Z"
+  },
+  {
+    "hash": "e803fe31a863efffc6ca7469d1d35613ba05c429502b0e24a1f8eebfd1717cd0",
+    "title": "AI Engineer/Forward engineer",
+    "company": "Tata Consultancy Services",
+    "sourceUrl": "https://www.linkedin.com/jobs/view/ai-engineer-forward-engineer-at-tata-consultancy-services-4453023193",
+    "notifiedAt": "2027-01-01T04:09:49.391Z",
+    "status": "rejected"
+  },
+  {
+    "hash": "b9ba7baccc103e89363231c309b25090d756d8c2b277c0aa5d63a388eadfecd1",
+    "title": "AI/ML Engineer",
+    "company": "Booz Allen Hamilton",
+    "sourceUrl": "https://www.linkedin.com/jobs/view/ai-ml-engineer-at-booz-allen-hamilton-4490521597",
+    "notifiedAt": "2027-01-01T04:09:49.391Z",
+    "status": "rejected"
+  },
+  {
+    "hash": "7ccb7722ab4970e7e3a730e7eb5e4ec4a29197c93d06f1dbf599cf172cc27e23",
+    "title": "Applied AI Engineer - Software Specialist Engineer II",
+    "company": "Deloitte",
+    "sourceUrl": "https://in.linkedin.com/jobs/view/applied-ai-engineer-software-specialist-engineer-ii-at-deloitte-4462928455",
+    "notifiedAt": "2027-01-01T04:09:49.391Z",
+    "status": "rejected"
+  },
+  {
+    "hash": "9c72f92ce9bbe3367a185732c6b2b9ef79e8a7e095b8c77a69e46f76312f44f8",
+    "title": "Member of Technical Staff, Applied Machine Learning Engineer, Singapore",
+    "company": "Fireworks AI",
+    "sourceUrl": "https://sg.linkedin.com/jobs/view/member-of-technical-staff-applied-machine-learning-engineer-singapore-at-fireworks-ai-4456402462",
+    "notifiedAt": "2027-01-01T04:09:49.392Z",
+    "status": "rejected"
+  },
+  {
+    "hash": "b9cdf1c9ca3c80843cf77a801e619cd8a91784ecee264422715cdb97b517639a",
+    "title": "AI Engineer – IA Générative & Agents IA (H/F)",
+    "company": "ALTEN",
+    "sourceUrl": "https://fr.linkedin.com/jobs/view/ai-engineer-%E2%80%93-ia-g%C3%A9n%C3%A9rative-agents-ia-h-f-at-alten-4504796996",
+    "notifiedAt": "2027-01-01T04:09:49.392Z",
+    "status": "rejected"
+  },
+  {
+    "hash": "e1a3a7831b1951990b9c25de9750f790157c2cc920324dc344705d0669471521",
+    "title": "AM&C-Gen AI, Software Engineer III",
+    "company": "Deloitte",
+    "sourceUrl": "https://in.linkedin.com/jobs/view/am-c-gen-ai-software-engineer-iii-at-deloitte-4498428081",
+    "notifiedAt": "2027-01-01T04:09:49.393Z",
+    "status": "rejected"
+  },
+  {
+    "hash": "58f21a940d145dfc7c1639fd330c9ff26f14862163ae35f40c30791211481203",
+    "title": "Quality Engineer – Software Testing & Abnahme (w/m/d)",
+    "company": "Timetoact Group",
+    "sourceUrl": "https://www.arbeitnow.com/jobs/companies/timetoact-group/remote-quality-engineer-software-testing-abnahme-koln-152464",
+    "notifiedAt": "2027-01-01T04:09:52.175Z",
+    "status": "rejected"
+  },
+  {
+    "hash": "8b6303787933381989fc7e2fff6b3bda697cbbe22581f6fdbddccd826f79c001",
+    "title": "Data Analytics Engineer (m/w/d)",
+    "company": "virtual7 GmbH",
+    "sourceUrl": "https://www.arbeitnow.com/jobs/companies/virtual7-gmbh/remote-data-analytics-engineer-bonn-237718",
+    "notifiedAt": "2027-01-01T04:09:52.175Z",
+    "status": "rejected"
   }
 ]
