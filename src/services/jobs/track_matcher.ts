@@ -164,7 +164,8 @@ export function isJobInTrack(
       "data engineer", "data engineering", "data platform", "etl developer", "etl engineer",
       "big data", "data pipeline", "database engineer", "data warehouse", "analytics engineer",
       "bi engineer", "spark developer", "snowflake engineer", "databricks engineer",
-      "airflow", "dbt developer", "kafka engineer", "hadoop engineer", "data lake", "sql developer"
+      "airflow", "dbt developer", "kafka engineer", "hadoop engineer", "data lake", "sql developer",
+      "data analyst", "data analytics", "business intelligence", "bi analyst"
     ];
 
     const hasDataTitle = dataKeywords.some((kw) => titleLower.includes(kw));
@@ -186,7 +187,8 @@ export function isJobInTrack(
       "machine learning", "ml engineer", "mlops", "deep learning", "computer vision",
       "cv engineer", "nlp engineer", "natural language processing", "ml researcher",
       "applied scientist", "research scientist", "model training", "reinforcement learning",
-      "ml scientist", "neural network", "speech recognition"
+      "ml scientist", "neural network", "speech recognition",
+      "data scientist", "data science", "applied machine learning"
     ];
 
     const hasMlTitle = mlKeywords.some((kw) => titleLower.includes(kw));

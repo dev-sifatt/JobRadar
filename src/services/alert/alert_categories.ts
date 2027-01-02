@@ -58,6 +58,11 @@ export interface CategoryDecision {
 const REMOTE_GIG_TITLE =
   /annotat|label(?:l)?(?:er|ing)\b|ai trainer|ai tutor|ai training|model trainer|\brater\b|evaluator|evaluation (?:specialist|analyst|expert|associate)|\bgrader\b|llm (?:evaluat|review|train)|(?:bengali|bangla) (?:content|data|ai|prompt|quality|editor|evaluat|specialist)|\brlhf\b|transcri|search quality|content moderat|\bmoderator\b|data collection|speech data|voice (?:data|recording|actor)|(?:bengali|bangla) (?:language|speaker|linguist|expert|translator|writer|annotator|reviewer)|linguist|translator|translation|localization|prompt writer|ai writer|subject matter expert|\bsme\b|expert (?:reviewer|contributor)|(?:physics|math(?:ematics)?|stem|coding|python|computer science) (?:expert|specialist|tutor|reviewer)|online tutor|remote tutor|micro ?task|crowd ?work/i;
 
+// Real engineering titles are never re-labelled as annotation/training gigs just because they
+// use a word like "evaluation" or come from a platform such as Scale AI / micro1 / Turing.
+const ENGINEERING_TITLE = /\b(?:engineer|developer|programmer|scientist|architect)s?\b/i;
+const CORE_TECH_TITLE = /\b(?:engineer|developer|programmer|scientist|architect|sde|swe|analyst)\b/i;
+
 // Platforms the candidate never wants alerts from (their posts still show on the web dashboard)
 const BLOCKED_ALERT_PLATFORM = /super[\s._-]?annotate/i;
 
@@ -189,7 +194,10 @@ export function classifyAlertCategory(job: ClassifiableJob, hint?: AlertCategory
   }
 
   // 2. Remote AI-training / annotation / language gigs (before AI so "AI Trainer" lands here)
-  if (REMOTE_GIG_TITLE.test(title) || (REMOTE_GIG_PLATFORM.test(sourceText) && !SOFTWARE_IT_TITLE.test(title))) {
+  if (
+    (REMOTE_GIG_TITLE.test(title) && !ENGINEERING_TITLE.test(title)) ||
+    (REMOTE_GIG_PLATFORM.test(sourceText) && !SOFTWARE_IT_TITLE.test(title) && !CORE_TECH_TITLE.test(title))
+  ) {
     if (OTHER_LANGUAGE_GIG.test(title)) {
       return { category: null, rejection: "Language gig for a language other than Bengali / English" };
     }

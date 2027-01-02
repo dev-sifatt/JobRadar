@@ -65,14 +65,24 @@ const LINKEDIN_REMOTE_KEYWORDS = [
 ];
 
 // Search the focused role vocabulary in bounded OR groups to avoid command/query-length limits.
+// Keep each group small (~12 terms): DuckDuckGo returns almost nothing for very long OR queries.
 function buildKeywordSearchQueries(keywords: readonly string[]): string[] {
+  const unique: string[] = [];
+  const seen = new Set<string>();
+  for (const keyword of keywords) {
+    const key = keyword.toLowerCase().trim();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    unique.push(keyword);
+  }
+
   const groups: string[][] = [];
   let current: string[] = [];
   let length = 0;
-  for (const keyword of keywords) {
+  for (const keyword of unique) {
     const term = `"${keyword.replace(/"/g, "")}"`;
     const extra = term.length + (current.length > 0 ? 4 : 0);
-    if (current.length > 0 && length + extra > 1500) {
+    if (current.length > 0 && (length + extra > 420 || current.length >= 12)) {
       groups.push(current);
       current = [];
       length = 0;

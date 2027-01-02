@@ -107,7 +107,7 @@ export async function fetchDDGJobs(params: DDGSearchParams = {}): Promise<RawDis
       });
 
       // Absolute ceiling (the Python worker normally honours --budget well before this)
-      const killMs = params.budgetSec ? Math.min(HARD_KILL_MS, (params.budgetSec + 60) * 1000) : HARD_KILL_MS;
+      const killMs = params.budgetSec ? (params.budgetSec + 90) * 1000 : HARD_KILL_MS;
       const killTimer = setTimeout(() => {
         try {
           pythonProcess.kill();

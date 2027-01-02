@@ -28,6 +28,7 @@ const MAX_AGE_MS = MAX_JOB_AGE_MS;
 
 function isExpiredFromDescription(fullText: string): boolean {
   const lower = fullText.toLowerCase();
+  const currentYear = new Date().getFullYear();
   const deadlinePatterns = [
     /deadline\s*:?\s*(\d{1,2})\s+([a-z]+),?\s+(\d{4})/i,
     /deadline\s*:?\s*([a-z]+)\s+(\d{1,2}),?\s+(\d{4})/i,
@@ -38,13 +39,14 @@ function isExpiredFromDescription(fullText: string): boolean {
     const m = lower.match(pat);
     if (m) {
       for (const g of m.slice(1)) {
-        if (["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"].includes(g)) {
+        if (/^\d{4}$/.test(g) && Number(g) < currentYear) {
           return true;
         }
       }
     }
   }
-  if (["2020", "2021", "2022", "2023", "2024", "2025"].some((y) => lower.includes(y)) && !lower.includes("2026")) {
+  const oldYears = Array.from({ length: currentYear - 2020 - 1 }, (_, i) => String(2020 + i));
+  if (oldYears.some((y) => lower.includes(y)) && !lower.includes(String(currentYear)) && !lower.includes(String(currentYear - 1))) {
     return true;
   }
   return false;

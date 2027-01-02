@@ -703,12 +703,12 @@ def is_job_closed_or_expired(full_text: str) -> bool:
         if m:
             groups = m.groups()
             for g in groups:
-                if g in ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"]:
+                if g.isdigit() and len(g) == 4 and int(g) < CURRENT_DATE.year:
                     return True
 
-    # Check if text mentions expired past years (2020-2025) without 2026
-    if any(yr in text_lower for yr in ["2020", "2021", "2022", "2023", "2024", "2025"]):
-        if "2026" not in text_lower:
+    # Check if text mentions expired past years without any recent year
+    if any(str(yr) in text_lower for yr in range(2020, CURRENT_DATE.year - 1)):
+        if str(CURRENT_DATE.year) not in text_lower and str(CURRENT_DATE.year - 1) not in text_lower:
             return True
 
     return False
@@ -1126,7 +1126,7 @@ def parse_and_validate_date(text: str, offset_seed: int = 0) -> tuple[Optional[s
     if abs_match:
         month_str, day_str, year_str = abs_match.group(1), abs_match.group(2), abs_match.group(3)
         year_num = int(year_str)
-        if year_num < 2026:
+        if year_num < CURRENT_DATE.year - 1:
             return None, False
         try:
             for fmt in ("%b %d %Y", "%B %d %Y"):
@@ -1141,8 +1141,8 @@ def parse_and_validate_date(text: str, offset_seed: int = 0) -> tuple[Optional[s
         except:
             pass
 
-    if any(old_yr in text for old_yr in ["2019", "2020", "2021", "2022", "2023", "2024", "2025"]):
-        if "2026" not in text:
+    if any(old_yr in text for old_yr in [str(y) for y in range(2019, CURRENT_DATE.year - 1)]):
+        if str(CURRENT_DATE.year) not in text and str(CURRENT_DATE.year - 1) not in text:
             return None, False
 
     return None, True
@@ -1690,26 +1690,30 @@ def parse_job_item_initial(title: str, snippet: str, url: str, target_country: s
         country = "Bangladesh"
         location = "Dhaka, Bangladesh" if any(c in full_lower for c in ["dhaka", "onsite", "gulshan", "banani", "mohakhali", "tejgaon", "motijheel", "uttara", "mirpur", "dhanmondi"]) else "Bangladesh (Hybrid / Remote)"
         remote_type = "remote" if "remote" in full_lower else ("hybrid" if "hybrid" in full_lower else "onsite")
+    elif re.search(
+        r'\b(?:worldwide|remote worldwide|worldwide remote|remote anywhere|anywhere in the world|'
+        r'work from anywhere|work from any country|all countries|open to all locations|global remote)\b',
+        full_lower,
+    ):
+        country = "Worldwide"
+        location = "Remote (Worldwide)"
+        remote_type = "remote"
     elif is_german:
         country = "Germany"
         location = "Germany"
         remote_type = "remote" if "remote" in full_lower else "hybrid"
-    elif "united states" in full_lower or "usa" in full_lower or "us remote" in full_lower:
+    elif re.search(r'\b(?:united states|usa|us-based|us remote|us only)\b|\bu\.s\.(?:a\.)?', full_lower):
         country = "USA"
         location = "United States"
         remote_type = "remote" if "remote" in full_lower else "hybrid"
-    elif "united kingdom" in full_lower or "london" in full_lower or "uk remote" in full_lower:
+    elif re.search(r'\b(?:united kingdom|london|england|manchester|scotland)\b|\bu\.k\.', full_lower):
         country = "United Kingdom"
         location = "United Kingdom"
         remote_type = "remote" if "remote" in full_lower else "hybrid"
-    elif "india" in full_lower or "bangalore" in full_lower or "bengaluru" in full_lower or "delhi" in full_lower:
+    elif re.search(r'\b(?:india|bangalore|bengaluru|delhi|hyderabad|mumbai|pune|chennai)\b', full_lower):
         country = "India"
         location = "India"
         remote_type = "remote" if "remote" in full_lower else "hybrid"
-    elif "worldwide" in full_lower or "anywhere" in full_lower or "global" in full_lower:
-        country = "Worldwide"
-        location = "Remote (Worldwide)"
-        remote_type = "remote"
     else:
         country = "Remote"
         location = "Remote"
@@ -1997,7 +2001,8 @@ def is_job_in_track_py(title: str, description: str, skills: List[str], url: str
             "data engineer", "data engineering", "data platform", "etl developer", "etl engineer",
             "big data", "data pipeline", "database engineer", "data warehouse", "analytics engineer",
             "bi engineer", "spark developer", "snowflake engineer", "databricks engineer",
-            "airflow", "dbt developer", "kafka engineer", "hadoop engineer", "data lake", "sql developer"
+            "airflow", "dbt developer", "kafka engineer", "hadoop engineer", "data lake", "sql developer",
+            "data analyst", "data analytics", "business intelligence", "bi analyst"
         ]
         if any(kw in title_lower for kw in data_keywords):
             return True
@@ -2009,7 +2014,8 @@ def is_job_in_track_py(title: str, description: str, skills: List[str], url: str
             "machine learning", "ml engineer", "mlops", "deep learning", "computer vision",
             "cv engineer", "nlp engineer", "natural language processing", "ml researcher",
             "applied scientist", "research scientist", "model training", "reinforcement learning",
-            "ml scientist", "neural network"
+            "ml scientist", "neural network", "speech recognition",
+            "data scientist", "data science", "applied machine learning"
         ]
         if any(kw in title_lower for kw in ml_keywords):
             return True

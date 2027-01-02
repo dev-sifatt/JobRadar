@@ -239,14 +239,24 @@ function parseLinkedInCard(card: string, query: LinkedInGuestQuery, fallbackSkil
 
   // Detect country
   let country = query.location || "Worldwide";
-  if (locLower.includes("bangladesh") || locLower.includes("dhaka") || locLower.includes("chattogram") || locLower.includes("sylhet")) {
+  if (/\b(?:bangladesh|dhaka|chattogram|chittagong|sylhet)\b/.test(locLower)) {
     country = "Bangladesh";
-  } else if (locLower.includes("united states") || locLower.includes("usa") || locLower.includes(", ca") || locLower.includes(", ny") || locLower.includes(", tx")) {
+  } else if (/\b(?:united states|usa)\b|,\s*(?:ca|ny|tx|wa|ma|il|nc|fl|ga|co|az|or|pa|nj|va|mi|oh|mn|wi|mo|md|tn|in)\s*$/.test(locLower)) {
     country = "United States";
-  } else if (locLower.includes("germany") || locLower.includes("berlin") || locLower.includes("munich")) {
+  } else if (/\b(?:germany|berlin|munich)\b/.test(locLower)) {
     country = "Germany";
-  } else if (locLower.includes("united kingdom") || locLower.includes("london") || locLower.includes("uk")) {
+  } else if (/\b(?:united kingdom|london)\b/.test(locLower)) {
     country = "United Kingdom";
+  } else if (/\b(?:canada|toronto|vancouver|montreal)\b/.test(locLower)) {
+    country = "Canada";
+  } else if (/\b(?:australia|sydney|melbourne)\b/.test(locLower)) {
+    country = "Australia";
+  } else if (/\b(?:india|bangalore|bengaluru|delhi|hyderabad|mumbai|pune|chennai)\b/.test(locLower)) {
+    country = "India";
+  } else if (/\b(?:united arab emirates|uae|dubai|abu dhabi)\b/.test(locLower)) {
+    country = "United Arab Emirates";
+  } else if (/\bsingapore\b/.test(locLower)) {
+    country = "Singapore";
   } else if (remoteType === "remote") {
     country = query.location || "Remote / Worldwide";
   }

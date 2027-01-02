@@ -17,21 +17,21 @@ export function normalizeDiscoveredJob(raw: RawDiscoveredJob): Job {
 
   let country = raw.country;
   if (!country) {
-    if (locLower.includes("bangladesh") || locLower.includes("dhaka") || locLower.includes("chittagong")) {
+    if (/\b(?:bangladesh|dhaka|chittagong|chattogram)\b/.test(locLower)) {
       country = "Bangladesh";
-    } else if (locLower.includes("germany") || locLower.includes("berlin") || locLower.includes("munich")) {
+    } else if (/\b(?:germany|berlin|munich)\b/.test(locLower)) {
       country = "Germany";
-    } else if (locLower.includes("uk") || locLower.includes("united kingdom") || locLower.includes("london")) {
+    } else if (/\b(?:uk|united kingdom|london)\b/.test(locLower)) {
       country = "United Kingdom";
-    } else if (locLower.includes("canada") || locLower.includes("toronto") || locLower.includes("vancouver")) {
+    } else if (/\b(?:canada|toronto|vancouver)\b/.test(locLower)) {
       country = "Canada";
-    } else if (locLower.includes("india") || locLower.includes("bangalore") || locLower.includes("delhi")) {
+    } else if (/\b(?:india|bangalore|bengaluru|delhi)\b/.test(locLower)) {
       country = "India";
-    } else if (locLower.includes("singapore")) {
+    } else if (/\bsingapore\b/.test(locLower)) {
       country = "Singapore";
-    } else if (locLower.includes("remote") || locLower.includes("worldwide") || locLower.includes("anywhere") || locLower.includes("global")) {
+    } else if (/\b(?:remote|worldwide|anywhere|global)\b/.test(locLower)) {
       country = "Remote";
-    } else if (locLower.includes("us") || locLower.includes("united states") || locLower.includes("new york") || locLower.includes("san francisco")) {
+    } else if (/\b(?:usa|united states|new york|san francisco)\b/.test(locLower)) {
       country = "USA";
     } else {
       country = "Worldwide / Remote";

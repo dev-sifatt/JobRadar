@@ -916,7 +916,11 @@ function isSpecificForeignPlace(location?: string | null): boolean {
 
 /** True when a posting is tied to a foreign place but its description could not be loaded. */
 export function isUnverifiedForeignListing(job: Job): boolean {
-  return (job.description || "").length < MIN_CHARS_TO_JUDGE_LOCATION && isSpecificForeignPlace(job.location);
+  if ((job.description || "").length >= MIN_CHARS_TO_JUDGE_LOCATION) return false;
+  if (!isSpecificForeignPlace(job.location)) return false;
+  // Short postings that explicitly say they hire from anywhere / international applicants can
+  // still be judged by the AI screen instead of being skipped.
+  return !OPEN_TO_ABROAD_EVIDENCE.test(`${job.title} ${job.location} ${job.description || ""}`);
 }
 
 /** True when a fully fetched posting is tied to a foreign place and never hints that it hires from abroad. */
